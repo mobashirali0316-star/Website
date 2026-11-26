@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://mobashirali.in/</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://mobashirali.in/assets/hero-open-house.webp</image:loc>
+      <image:title>Florida Open House Listing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mobashirali.in/assets/cape-coral-open-house.webp</image:loc>
+      <image:title>Cape Coral Open House Meta Ad Preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mobashirali.in/assets/listing-cape-coral-pool.webp</image:loc>
+      <image:title>Cape Coral Pool Home Open House Ad</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mobashirali.in/assets/listing-port-st-lucie.webp</image:loc>
+      <image:title>Port St. Lucie Just Listed Ad</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mobashirali.in/assets/listing-miami-hammocks.webp</image:loc>
+      <image:title>The Hammocks Miami Price Drop Ad</image:title>
+    </image:image>
+  </url>
+</urlset>
