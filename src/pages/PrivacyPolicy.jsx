@@ -1,12 +1,13 @@
 import SEO from '../components/SEO.jsx'
 import { BRAND, EMAIL } from '../constants.js'
+import { GA_MEASUREMENT_ID } from '../utils/analytics.js'
 
 export default function PrivacyPolicy() {
   return (
     <>
       <SEO
-        title={`Privacy Policy | ${BRAND}`}
-        description="Transparent privacy policy detailing what contact, booking, and analytics data is collected and how it is protected."
+        title="Privacy Policy"
+        description="Privacy Policy explaining how Mobashir Ali handles contact form inquiries, consent-gated analytics, cookies, and data requests."
       />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
@@ -16,54 +17,61 @@ export default function PrivacyPolicy() {
               Legal
             </p>
             <h1 className="display-section text-white">Privacy Policy</h1>
-            <p className="mt-3 font-mono text-xs text-white/45">Last updated: December 2, 2026</p>
+            <p className="mt-3 font-mono text-xs text-white/70">Last updated: December 2, 2026</p>
           </div>
 
-          <div className="space-y-9 text-[15px] md:text-base text-white/70 leading-relaxed">
+          <div className="space-y-9 text-[15px] md:text-base text-white/75 leading-relaxed">
             <div>
-              <h2 className="text-xl font-medium text-white mb-2.5">1. Transparent Policy</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">1. Overview</h2>
               <p>
-                This policy explains how personal information is handled on {BRAND}. We collect only the minimum data needed to respond to inquiries, run scheduling calls, and measure basic page performance.
+                This Privacy Policy describes how personal information is handled on {BRAND} (mobashirali.in). Only the minimum information needed to respond to messages, coordinate calls, and measure aggregated site performance is processed.
               </p>
             </div>
 
             <div>
               <h2 className="text-xl font-medium text-white mb-2.5">2. Information Collected</h2>
-              <ul className="list-disc list-inside space-y-2">
+              <ul className="list-disc list-inside space-y-2.5">
                 <li>
-                  <strong className="font-medium text-white">Contact inquiries:</strong> Your name, email address, and project message when submitted so we can reply directly.
+                  <strong className="font-medium text-white">Contact form inquiries (Formspree):</strong> When you submit the contact form, your name, email address, and message are transmitted securely via Formspree solely so I can reply to your inquiry.
                 </li>
                 <li>
-                  <strong className="font-medium text-white">Calendly scheduling:</strong> Name, email, and chosen slot time when you book a call.
+                  <strong className="font-medium text-white">Scheduling (Calendly):</strong> If you choose to schedule a call via Calendly, your name, email address, and chosen time slot are processed according to your booking request.
                 </li>
                 <li>
-                  <strong className="font-medium text-white">Anonymous analytics:</strong> Google Analytics logs aggregate traffic patterns such as page views and device type to measure site speed.
+                  <strong className="font-medium text-white">Consent-gated analytics (Google Analytics):</strong> Optional usage measurement ({GA_MEASUREMENT_ID}) loads only after you explicitly accept analytics cookies in the cookie banner. Essential preference storage records your consent choice locally in your browser.
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="text-xl font-medium text-white mb-2.5">3. No Selling or Sharing</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">3. Cookies &amp; Consent Choices</h2>
               <p>
-                Your details are never sold, rented, or disclosed to third-party brokers or advertising networks. Data is used strictly to communicate about your project.
+                Non-essential analytics cookies are disabled until you grant consent. You can update or withdraw your consent preference at any time:
+              </p>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+                className="mt-3 inline-flex items-center rounded-full border border-white/25 hover:border-white px-4 py-2 text-xs font-medium text-white transition-colors"
+              >
+                Manage cookie preferences
+              </button>
+            </div>
+
+            <div>
+              <h2 className="text-xl font-medium text-white mb-2.5">4. Data Sharing &amp; Security</h2>
+              <p>
+                Your details are never sold, rented, or disclosed to advertising brokers. All traffic to mobashirali.in is served over encrypted HTTPS/TLS connections.
               </p>
             </div>
 
             <div>
-              <h2 className="text-xl font-medium text-white mb-2.5">4. Security</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">5. Data Access &amp; Deletion</h2>
               <p>
-                Traffic is encrypted via HTTPS/TLS on Vercel edge infrastructure, and inquiry records are never exposed on public databases.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-xl font-medium text-white mb-2.5">5. Data Deletion</h2>
-              <p>
-                To delete any prior inquiry or email correspondence, email{' '}
+                You can request access to or deletion of any inquiry correspondence at any time by emailing{' '}
                 <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">
                   {EMAIL}
-                </a>{' '}
-                and it will be removed immediately.
+                </a>
+                .
               </p>
             </div>
           </div>

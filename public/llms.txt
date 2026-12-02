@@ -1,33 +1,37 @@
-# Mobashir Ali — AI Receptionist & Web Systems Engineering
+# Mobashir Ali - Web Development & Practical AI Solutions
 
-> Personal portfolio and services site for Mobashir Ali, an AI Systems & Full-Stack Engineer specializing in AI voice & chat receptionists for US dental clinics, custom web development, and SaaS applications.
+> Personal portfolio for Mobashir Ali, a developer building modern websites and exploring practical AI-powered solutions that help businesses improve their digital presence and workflows.
 
 ## About
 - **Name:** Mobashir Ali
-- **Website:** https://mobashirali.in
+- **Website:** https://www.mobashirali.in
 - **Email:** mobashirali0316@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/mobashir-ali-3ba4ba36a/
 - **GitHub:** https://github.com/mobashirali0316-star
-- **Core Focus:** AI Receptionists, Intelligent Automation, High-Conversion Web Apps, Full-Stack Development.
+- **Core Focus:** Modern Web Development, React/Astro Interfaces, Practical AI Workflows, Python Automation Utilities.
 
-## Core Services
-1. **AI Receptionist for Dental Clinics & Local Businesses:**
-   - 24/7 autonomous call answering, patient triage, automated appointment scheduling into PMS/calendars, insurance inquiry handling, and SMS follow-ups.
-2. **Custom Web Application Engineering:**
-   - High-performance, SEO-optimized web systems built with React, Vite, Next.js, and Astro.
-3. **Desktop Automation & OCR Utilities:**
-   - Real-time directory monitoring, document categorization, PDF/Image OCR extraction, and local database indexing.
+## Core Focus Areas
+1. **Practical AI Voice & Workflow Systems:**
+   - Conversational intake prototypes connecting calls and requests with structured calendar scheduling and confirmation workflows.
+2. **Modern Web Development:**
+   - Responsive, accessible web applications and sites built with React, Vite, Astro, and Tailwind CSS.
+3. **Automation & OCR Utilities:**
+   - Directory monitoring, file organization, PDF/Image OCR parsing, and SQLite indexing utilities.
 
-## Key Projects & Case Studies
-- **RentDivider (https://rentdivider.com):** Algorithmic fair rent splitting SaaS based on room dimensions, amenities, and private facilities.
-- **Smart Automated File Organizer (https://github.com/mobashirali0316-star/smart-file-organizer):** Cross-platform Python desktop application with real-time watchdog monitoring, PyMuPDF text parsing, Tesseract OCR, and SQLite search indexing.
-- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Aesthetic dentistry and facial cosmetic clinic portal with patient intake workflows and smile design gallery.
-- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Dental surgery practice web portal with treatment showcase and appointment conversion funnel.
-- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Cosmetic and family dentistry portal optimized for local search discovery and patient intake.
-- **Presento (https://presentov2.vercel.app/):** Student attendance and presence analytics system with real-time reporting.
-- **Campus360 AI (https://campus360-ai.vercel.app):** Resource scheduling and classroom capacity optimizer.
+## Selected Projects
+- **RentDivider (https://rentdivider.com):** Algorithmic fair rent splitting web app based on room dimensions, amenities, and private facilities.
+- **Smart Automated File Organizer (https://github.com/mobashirali0316-star/smart-file-organizer):** Cross-platform Python utility with real-time watchdog monitoring, PyMuPDF text parsing, Tesseract OCR, and SQLite search indexing.
+- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Dental clinic portal with patient intake workflows and smile design showcase.
+- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Dental surgery web portal with service structure and appointment funnel.
+- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Cosmetic and family dentistry portal structured for local discovery and patient intake.
+- **Presento (https://presentov2.vercel.app/):** Student attendance tracking interface with interactive reporting.
+- **Campus360 AI (https://campus360-ai.vercel.app):** Resource scheduling and classroom capacity planner.
 
 ## Important Links
-- Portfolio: https://mobashirali.in/portfolio
-- Services: https://mobashirali.in/services
-- Contact & Booking: https://mobashirali.in/contact
+- Portfolio: https://www.mobashirali.in/portfolio
+- Services: https://www.mobashirali.in/services
+- About: https://www.mobashirali.in/about
+- FAQ: https://www.mobashirali.in/faq
+- Privacy Policy: https://www.mobashirali.in/privacy-policy
+- Terms & Conditions: https://www.mobashirali.in/terms
+- Contact: https://www.mobashirali.in/contact

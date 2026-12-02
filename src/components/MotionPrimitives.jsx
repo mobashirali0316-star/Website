@@ -16,9 +16,10 @@ export function RollButton({
   className = '',
   external = true,
   type = 'button',
+  disabled = false,
 }) {
   const heightCls = size === 'sm' ? 'h-10 px-5 text-[14px]' : 'h-[52px] px-7 text-[15px]'
-  const baseCls = `mmh-btn relative inline-flex items-center justify-center rounded-full bg-white text-black font-medium tracking-[-0.01em] whitespace-nowrap select-none transition-transform duration-300 ease-cinema active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3 ${heightCls} ${className}`
+  const baseCls = `mmh-btn relative inline-flex items-center justify-center rounded-full bg-white text-black font-medium tracking-[-0.01em] whitespace-nowrap select-none transition-transform duration-300 ease-cinema active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3 ${heightCls} ${className}`
 
   const inner = (
     <span className="mmh-roll">
@@ -38,8 +39,8 @@ export function RollButton({
     return (
       <a
         href={href}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
+        target={external && !href.startsWith('#') ? '_blank' : undefined}
+        rel={external && !href.startsWith('#') ? 'noopener noreferrer' : undefined}
         onClick={onClick}
         className={baseCls}
       >
@@ -49,7 +50,7 @@ export function RollButton({
   }
 
   return (
-    <button type={type} onClick={onClick} className={baseCls}>
+    <button type={type} disabled={disabled} onClick={onClick} className={baseCls}>
       {inner}
     </button>
   )
@@ -118,21 +119,22 @@ export function DitherGhostButton({ label, onClick, href, to, className = '', ic
   }
 
   const frames = getBayerFrames()
-  const maskStyle = level > 0 && frames[level]
-    ? {
-        opacity: 1,
-        WebkitMaskImage: frames[level],
-        maskImage: frames[level],
-        WebkitMaskSize: '8px 8px',
-        maskSize: '8px 8px',
-      }
-    : { opacity: 0 }
+  const maskStyle =
+    level > 0 && frames[level]
+      ? {
+          opacity: 1,
+          WebkitMaskImage: frames[level],
+          maskImage: frames[level],
+          WebkitMaskSize: '8px 8px',
+          maskSize: '8px 8px',
+        }
+      : { opacity: 0 }
 
   const filled = level >= 9
   const cls = `relative isolate overflow-hidden inline-flex items-center justify-center gap-2 h-[52px] min-w-[152px] px-7 rounded-full text-[15px] font-medium tracking-[-0.01em] whitespace-nowrap select-none backdrop-blur-sm transition-[color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3 ${
     filled
       ? 'text-black shadow-[inset_0_0_0_1px_rgba(255,255,255,1)]'
-      : 'text-white bg-black/25 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.48)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.95)]'
+      : 'text-white bg-black/30 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.52)] hover:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.95)]'
   } ${className}`
 
   const overlay = (
@@ -201,10 +203,10 @@ export function SpiralRevealIntro({ onComplete }) {
     }
 
     const T0 = performance.now()
-    const OPEN_AT = 560
-    const STEP = 36
-    const HOLD = 32
-    const FADE = 210
+    const OPEN_AT = 500
+    const STEP = 34
+    const HOLD = 30
+    const FADE = 190
     const ORDER = [
       [1, 1],
       [2, 1],
@@ -241,7 +243,7 @@ export function SpiralRevealIntro({ onComplete }) {
       onComplete?.()
     }
 
-    const safety = setTimeout(finish, 2400)
+    const safety = setTimeout(finish, 2000)
 
     const frame = (now) => {
       const t = now - T0
@@ -266,7 +268,8 @@ export function SpiralRevealIntro({ onComplete }) {
         }
       }
 
-      const lineAlpha = 0.16 * easeOut(clamp01((t - 220) / 220)) * (1 - clamp01((t - OPEN_AT) / 260))
+      const lineAlpha =
+        0.16 * easeOut(clamp01((t - 200) / 200)) * (1 - clamp01((t - OPEN_AT) / 240))
       if (lineAlpha > 0.002) {
         ctx.fillStyle = `rgba(255,255,255,${lineAlpha})`
         const hw = 1 / dpr
@@ -277,7 +280,7 @@ export function SpiralRevealIntro({ onComplete }) {
       }
 
       if (t < OPEN_AT) {
-        const grow = easeOut(clamp01(t / 320))
+        const grow = easeOut(clamp01(t / 280))
         const cx = W / 2
         const cy = H / 2
         const arm = Math.min(28, W * 0.04) * grow
@@ -285,7 +288,6 @@ export function SpiralRevealIntro({ onComplete }) {
         ctx.save()
         ctx.translate(cx, cy)
         ctx.fillStyle = '#ffffff'
-        // Minimal 3-stroke M monogram snap
         ctx.fillRect(-arm, -arm * 0.75, thick, arm * 1.5)
         ctx.fillRect(arm - thick, -arm * 0.75, thick, arm * 1.5)
         ctx.beginPath()
@@ -347,23 +349,23 @@ export function AmbientFieldCanvas({ className = '' }) {
       return seed / 2147483647
     }
 
-    const stars = Array.from({ length: 120 }, () => ({
+    const stars = Array.from({ length: 110 }, () => ({
       u: rnd(),
       v: rnd(),
       size: rnd() < 0.18 ? 3 : 2,
       phase: rnd() * Math.PI * 2,
-      speed: 0.7 + rnd() * 1.8,
+      speed: 0.7 + rnd() * 1.6,
       cobalt: rnd() < 0.28,
-      alpha: 0.12 + rnd() * 0.42,
+      alpha: 0.12 + rnd() * 0.38,
     }))
 
-    const orbitalSpecks = Array.from({ length: 180 }, (_, idx) => ({
+    const orbitalSpecks = Array.from({ length: 165 }, (_, idx) => ({
       arm: idx % 2 === 0 ? 0 : Math.PI,
       u: 0.1 + rnd() * 0.9,
       jitter: (rnd() - 0.5) * 0.35,
-      speed: 0.012 + rnd() * 0.022,
+      speed: 0.012 + rnd() * 0.02,
       cobalt: rnd() < 0.55,
-      alpha: 0.25 + rnd() * 0.55,
+      alpha: 0.22 + rnd() * 0.5,
     }))
 
     const resize = () => {
@@ -383,21 +385,20 @@ export function AmbientFieldCanvas({ className = '' }) {
     }
     window.addEventListener('pointermove', onMove, { passive: true })
 
-    let start = performance.now()
+    const start = performance.now()
     const draw = (now) => {
       const t = (now - start) / 1000
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, W, H)
 
-      const px = (pointerRef.current.x - 0.5) * 26
-      const py = (pointerRef.current.y - 0.5) * 18
+      const px = (pointerRef.current.x - 0.5) * 24
+      const py = (pointerRef.current.y - 0.5) * 16
       const cx = W * 0.5 + px
       const cy = H * 0.48 + py
       const unit = Math.min(W, H) * 0.44
       const cell = Math.max(2, Math.round(Math.min(W, H) / 280))
       const snap = (v) => Math.round(v / cell) * cell
 
-      // Subtle deep cobalt radial core behind dark vignette
       const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 1.25)
       grad.addColorStop(0, 'rgba(77, 107, 255, 0.20)')
       grad.addColorStop(0.45, 'rgba(77, 107, 255, 0.07)')
@@ -405,7 +406,6 @@ export function AmbientFieldCanvas({ className = '' }) {
       ctx.fillStyle = grad
       ctx.fillRect(0, 0, W, H)
 
-      // Distant crisp pixel stars
       for (const s of stars) {
         const tw = 0.55 + 0.45 * Math.sin(t * s.speed + s.phase)
         ctx.globalAlpha = s.alpha * tw
@@ -413,11 +413,10 @@ export function AmbientFieldCanvas({ className = '' }) {
         ctx.fillRect(snap(s.u * W + px * 0.3), snap(s.v * H + py * 0.3), s.size, s.size)
       }
 
-      // Dotted orbital voice/telemetry rings
       const tilt = -0.22
       const cs = Math.cos(tilt)
       const sn = Math.sin(tilt)
-      const spin = t * 0.07
+      const spin = t * 0.06
 
       for (const p of orbitalSpecks) {
         const u = ((p.u + t * p.speed) % 0.95) + 0.08
@@ -433,12 +432,11 @@ export function AmbientFieldCanvas({ className = '' }) {
         ctx.fillRect(snap(x), snap(y), cell * 1.15, cell * 1.15)
       }
 
-      // Acoustic pulse ring
       for (let rIdx = 0; rIdx < 2; rIdx += 1) {
-        const phase = ((t * 0.18 + rIdx * 0.5) % 1)
+        const phase = (t * 0.18 + rIdx * 0.5) % 1
         const radius = unit * (0.28 + phase * 0.72)
         const count = Math.round((Math.PI * 2 * radius) / (cell * 4.5))
-        ctx.globalAlpha = (1 - phase) * 0.28
+        ctx.globalAlpha = (1 - phase) * 0.25
         ctx.fillStyle = rIdx === 0 ? '#4d6bff' : '#ffffff'
         for (let k = 0; k < count; k += 1) {
           const a = (k / count) * Math.PI * 2 + spin * 0.5
@@ -495,7 +493,7 @@ export function LoomTheaterModal({ open, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close video player"
-            className="fixed top-5 right-5 z-[85] inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/20 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="fixed top-5 right-5 z-[85] inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span>Close</span>
             <X size={14} weight="bold" />
@@ -520,8 +518,8 @@ export function LoomTheaterModal({ open, onClose }) {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-base font-medium text-white">AI Voice Receptionist Walkthrough</p>
-                <p className="text-sm text-white/55">
-                  Answers practice calls, checks calendar slots, and sends confirmation SMS automatically.
+                <p className="text-sm text-white/70">
+                  Demonstration of inbound call handling, FAQ answers, and calendar booking sync.
                 </p>
               </div>
               <RollButton label="Book a call" href={CALENDLY_URL} size="sm" />
@@ -557,14 +555,16 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
           transition={{ duration: 0.45, ease: EASE_CINEMA }}
           className="fixed inset-0 z-[75] overflow-y-auto bg-[#030305] text-white"
         >
-          {/* Fixed blurred ambient background preview */}
           <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <img
-              src={project.imagePng}
-              alt=""
-              aria-hidden="true"
-              className="absolute top-0 right-0 h-full w-full md:w-[68%] object-cover object-top opacity-25 mmh-scene-img"
-            />
+            <picture>
+              <source srcSet={project.imageWebp} type="image/webp" />
+              <img
+                src={project.imagePng}
+                alt=""
+                aria-hidden="true"
+                className="absolute top-0 right-0 h-full w-full md:w-[68%] object-cover object-top opacity-25 mmh-scene-img"
+              />
+            </picture>
             <div
               className="absolute inset-0"
               style={{
@@ -575,12 +575,11 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
           </div>
 
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-10 pb-24">
-            {/* Sticky back header */}
             <div className="sticky top-0 z-20 flex items-center justify-between gap-4 py-5 bg-gradient-to-b from-[#030305]/95 via-[#030305]/80 to-transparent">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md text-white text-sm font-medium border border-white/15 transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md text-white text-sm font-medium border border-white/20 transition-colors"
               >
                 <ArrowLeft size={14} weight="regular" />
                 <span>{backLabel}</span>
@@ -590,73 +589,83 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors whitespace-nowrap"
               >
                 <span>Visit live site</span>
                 <ArrowUpRight size={14} weight="bold" />
               </a>
             </div>
 
-            {/* Cover */}
-            <div className="pt-12 md:pt-20 pb-14 border-b border-white/10">
+            <div className="pt-12 md:pt-20 pb-14 border-b border-white/12">
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   {project.type}
                 </span>
-                <span className="px-3 py-1 rounded-full border border-white/25 text-[11px] uppercase tracking-[0.12em] text-white/80">
+                <span className="px-3 py-1 rounded-full border border-white/25 text-[11px] uppercase tracking-[0.12em] text-white/85">
                   {project.category}
                 </span>
               </div>
-              <h2 className="display-section text-white max-w-[16ch] text-balance">{project.headline}</h2>
-              <div className="mt-10 flex flex-wrap items-baseline gap-6">
-                <span className="tabular-nums font-medium text-[clamp(3rem,7vw,6.25rem)] leading-none tracking-[-0.05em] text-white">
-                  {project.metric}
+              <h2 className="display-section text-white max-w-[18ch] text-balance">
+                {project.headline}
+              </h2>
+              <div className="mt-8 flex flex-wrap items-baseline gap-4">
+                <span className="font-medium text-2xl md:text-3xl tracking-[-0.03em] text-white">
+                  {project.focusLabel}
                 </span>
-                <span className="text-sm md:text-base text-white/60 max-w-[34ch]">{project.metricLabel}</span>
+                <span className="text-sm md:text-base text-white/70 max-w-[46ch]">
+                  {project.focusDesc}
+                </span>
               </div>
             </div>
 
-            {/* Problem & What Was Built */}
-            <div className="py-16 md:py-20 grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 border-b border-white/10 items-start">
+            <div className="py-16 md:py-20 grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 border-b border-white/12 items-start">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">The bottleneck</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+                  Project context
+                </p>
                 <p className="text-xl md:text-2xl font-medium tracking-[-0.025em] leading-[1.3] text-white/90 text-pretty">
                   {project.problem}
                 </p>
               </div>
               <div className="pl-5 border-l-2 border-accent">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">What we built</p>
-                <p className="text-base md:text-lg leading-relaxed text-white/75 text-pretty">{project.solution}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">
+                  Implementation
+                </p>
+                <p className="text-base md:text-lg leading-relaxed text-white/80 text-pretty">
+                  {project.solution}
+                </p>
               </div>
             </div>
 
-            {/* Full Visual Screenshot */}
-            <div className="py-14 md:py-20 border-b border-white/10">
+            <div className="py-14 md:py-20 border-b border-white/12">
               <div className="overflow-hidden rounded-[6px] border border-white/15 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
                 <picture>
-                  <source srcSet={project.imageWebp} />
+                  <source srcSet={project.imageWebp} type="image/webp" />
                   <img
                     src={project.imagePng}
-                    alt={`${project.name} live preview`}
+                    alt={`${project.name} website interface screenshot`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full max-h-[620px] object-cover object-top"
                   />
                 </picture>
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-sm text-white/60 max-w-[60ch]">{project.description}</p>
-                <span className="font-mono text-xs text-white/45">{project.linkText}</span>
+                <p className="text-sm text-white/75 max-w-[60ch]">{project.description}</p>
+                <span className="font-mono text-xs text-white/65">{project.linkText}</span>
               </div>
             </div>
 
-            {/* Stack & CTA */}
             <div className="pt-14 md:pt-16 flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/50 mb-4">Architecture</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/65 mb-4">
+                  Technology stack
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/12 font-mono text-xs text-white/80"
+                      className="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-xs text-white/85"
                     >
                       {tech}
                     </span>
@@ -665,7 +674,7 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <RollButton label="Book a call" href={CALENDLY_URL} />
+                <RollButton label="Let's Connect" to="/contact" onClick={onClose} />
                 <button
                   type="button"
                   onClick={onClose}
@@ -683,7 +692,6 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
   )
 }
 
-/* ---------- Demo Video Preview Trigger Badge ---------- */
 export function WatchDemoPill({ onClick, label = 'Watch walkthrough' }) {
   return (
     <button

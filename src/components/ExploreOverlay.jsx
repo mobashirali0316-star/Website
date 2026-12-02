@@ -6,8 +6,8 @@ import { PROJECTS, SERVICES } from '../data/siteData.js'
 import { CaseStudyDrawer, LoomTheaterModal, RollButton } from './MotionPrimitives.jsx'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
-const TYPED_LINE_1 = 'Missed calls cost revenue.'
-const TYPED_LINE_2 = "Don't sweat it."
+const TYPED_LINE_1 = 'Modern web engineering.'
+const TYPED_LINE_2 = 'Practical AI workflows.'
 
 export default function ExploreOverlay({
   open,
@@ -45,7 +45,6 @@ export default function ExploreOverlay({
     }
   }, [open, initialTab, initialServiceIndex, reduce])
 
-  // Lock body scroll while overlay is active
   useEffect(() => {
     if (!open) return undefined
     const prev = document.body.style.overflow
@@ -55,20 +54,18 @@ export default function ExploreOverlay({
     }
   }, [open])
 
-  // Typing manifesto sequence
   useEffect(() => {
     if (!open || !showIntro) return undefined
     const totalChars = TYPED_LINE_1.length + TYPED_LINE_2.length
     if (typedCount >= totalChars) {
-      const doneTimer = setTimeout(() => setShowIntro(false), 750)
+      const doneTimer = setTimeout(() => setShowIntro(false), 700)
       return () => clearTimeout(doneTimer)
     }
-    const delay = typedCount === TYPED_LINE_1.length ? 300 : 32 + (typedCount % 3) * 14
+    const delay = typedCount === TYPED_LINE_1.length ? 260 : 28 + (typedCount % 3) * 12
     const t = setTimeout(() => setTypedCount((c) => c + 1), delay)
     return () => clearTimeout(t)
   }, [open, showIntro, typedCount])
 
-  // Measure sliding tab indicator pill
   useEffect(() => {
     if (!open) return undefined
     const measure = () => {
@@ -82,7 +79,6 @@ export default function ExploreOverlay({
     return () => window.removeEventListener('resize', measure)
   }, [open, tab])
 
-  // Escape navigation hierarchy
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => {
@@ -123,7 +119,6 @@ export default function ExploreOverlay({
       aria-label="Explore Mobashir Ali Systems and Work"
       className="fixed inset-0 z-[65] flex flex-col bg-[#030305] text-white overflow-hidden"
     >
-      {/* Typed Manifesto Intro */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
@@ -138,7 +133,7 @@ export default function ExploreOverlay({
                 <span>{line1Shown}</span>
                 {typedCount >= TYPED_LINE_1.length && <br />}
                 {typedCount > TYPED_LINE_1.length && (
-                  <span className="text-[#5c5c66]">{line2Shown}</span>
+                  <span className="text-white/55">{line2Shown}</span>
                 )}
                 <span
                   aria-hidden="true"
@@ -146,7 +141,7 @@ export default function ExploreOverlay({
                 />
               </p>
             </div>
-            <div className="absolute right-6 sm:right-10 bottom-8 inline-flex items-center gap-2 text-sm text-white/45">
+            <div className="absolute right-6 sm:right-10 bottom-8 inline-flex items-center gap-2 text-sm text-white/65">
               <span>Click to skip</span>
               <ArrowRight size={14} weight="regular" />
             </div>
@@ -154,7 +149,6 @@ export default function ExploreOverlay({
         )}
       </AnimatePresence>
 
-      {/* Top Overlay Header with Centered Pill Switcher */}
       <header className="relative z-30 shrink-0 h-20 flex items-center bg-gradient-to-b from-black/95 via-black/75 to-transparent">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 flex items-center justify-between gap-4">
           <button
@@ -162,15 +156,20 @@ export default function ExploreOverlay({
             onClick={onClose}
             className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.015em] text-white hover:opacity-80 transition-opacity"
           >
-            <img src="/favicon.svg" alt="" className="h-5 w-5 rounded-[4px] object-contain" />
+            <img
+              src="/favicon-96x96.png"
+              alt="Mobashir Ali logo"
+              width={20}
+              height={20}
+              className="h-5 w-5 rounded-[4px] object-contain"
+            />
             <span className="hidden sm:inline">{BRAND}</span>
           </button>
 
-          {/* Glass Tab Pill */}
           <div
             role="tablist"
             aria-label="Explore sections"
-            className="relative inline-flex p-1 rounded-full bg-white/[0.06] backdrop-blur-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
+            className="relative inline-flex p-1 rounded-full bg-white/[0.06] backdrop-blur-xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16)]"
           >
             <span
               aria-hidden="true"
@@ -187,10 +186,10 @@ export default function ExploreOverlay({
                 setOpenService(null)
               }}
               className={`relative z-10 h-10 px-5 sm:px-6 rounded-full text-sm font-medium transition-colors duration-300 ${
-                tab === 'services' ? 'text-black' : 'text-white/65 hover:text-white'
+                tab === 'services' ? 'text-black' : 'text-white/75 hover:text-white'
               }`}
             >
-              Services
+              Focus Areas
             </button>
             <button
               ref={workTabRef}
@@ -202,7 +201,7 @@ export default function ExploreOverlay({
                 setOpenService(null)
               }}
               className={`relative z-10 h-10 px-5 sm:px-6 rounded-full text-sm font-medium transition-colors duration-300 ${
-                tab === 'work' ? 'text-black' : 'text-white/65 hover:text-white'
+                tab === 'work' ? 'text-black' : 'text-white/75 hover:text-white'
               }`}
             >
               Work
@@ -231,7 +230,6 @@ export default function ExploreOverlay({
         </div>
       </header>
 
-      {/* Main Overlay Content */}
       <div className="relative flex-1 min-h-0 overflow-hidden">
         {tab === 'services' && !selectedService && (
           <div
@@ -253,12 +251,16 @@ export default function ExploreOverlay({
                     active ? 'is-active' : ''
                   }`}
                 >
-                  <img
-                    src={svc.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
-                  />
+                  <picture>
+                    <source srcSet={svc.image} type="image/webp" />
+                    <img
+                      src={svc.imageFallback}
+                      alt={svc.shortTitle}
+                      loading="lazy"
+                      decoding="async"
+                      className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
+                    />
+                  </picture>
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/95"
@@ -268,7 +270,7 @@ export default function ExploreOverlay({
                       <span className="tabular-nums text-xs font-medium tracking-[0.1em] text-accent">
                         {svc.index} / 03
                       </span>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
                         {svc.ghost}
                       </span>
                     </div>
@@ -276,7 +278,7 @@ export default function ExploreOverlay({
                       {svc.shortTitle}
                     </h2>
                     <p
-                      className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/75 leading-relaxed transition-all duration-500 ${
+                      className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/80 leading-relaxed transition-all duration-500 ${
                         active ? 'opacity-100 translate-y-0' : 'md:opacity-0 md:translate-y-2'
                       }`}
                     >
@@ -287,7 +289,7 @@ export default function ExploreOverlay({
                         active ? 'opacity-100 translate-y-0' : 'md:opacity-0 md:translate-y-2'
                       }`}
                     >
-                      <span>Open system</span>
+                      <span>View details</span>
                       <ArrowRight size={13} weight="bold" />
                     </div>
                   </div>
@@ -297,16 +299,18 @@ export default function ExploreOverlay({
           </div>
         )}
 
-        {/* Service Detail Inside Overlay */}
         {tab === 'services' && selectedService && (
           <div className="relative h-full overflow-y-auto">
             <div className="pointer-events-none fixed inset-0 z-0 opacity-30">
-              <img
-                src={selectedService.image}
-                alt=""
-                aria-hidden="true"
-                className="h-full w-full object-cover"
-              />
+              <picture>
+                <source srcSet={selectedService.image} type="image/webp" />
+                <img
+                  src={selectedService.imageFallback}
+                  alt=""
+                  aria-hidden="true"
+                  className="h-full w-full object-cover"
+                />
+              </picture>
               <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/80 to-black" />
             </div>
 
@@ -318,23 +322,22 @@ export default function ExploreOverlay({
                 <button
                   type="button"
                   onClick={() => setVideoOpen(true)}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 px-4 py-2 text-sm font-medium text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 px-4 py-2 text-sm font-medium text-white transition-colors"
                 >
                   <span className="w-5 h-5 rounded-full bg-accent text-white inline-flex items-center justify-center">
                     <Play size={10} weight="fill" />
                   </span>
-                  <span>Watch live demo</span>
+                  <span>Watch walkthrough</span>
                 </button>
               </div>
 
-              <h2 className="display-section text-white max-w-[16ch] text-balance">
+              <h2 className="display-section text-white max-w-[18ch] text-balance">
                 {selectedService.heroClaim}
               </h2>
               <p className="mt-5 max-w-[54ch] text-lg text-white/75 leading-relaxed">
                 {selectedService.heroSub}
               </p>
 
-              {/* Specs Grid */}
               <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/12 pt-10">
                 {selectedService.specs.map((spec) => (
                   <div key={spec.code}>
@@ -342,19 +345,18 @@ export default function ExploreOverlay({
                     <h3 className="mt-3 text-xl font-medium tracking-[-0.025em] text-white">
                       {spec.title}
                     </h3>
-                    <p className="mt-2 text-sm text-white/65 leading-relaxed">{spec.detail}</p>
+                    <p className="mt-2 text-sm text-white/70 leading-relaxed">{spec.detail}</p>
                   </div>
                 ))}
               </div>
 
-              {/* Metrics */}
-              <div className="mt-14 border-t border-white/12 pt-10 flex flex-wrap gap-10 md:gap-20">
-                {selectedService.stats.map((st) => (
-                  <div key={st.label}>
-                    <p className="tabular-nums text-[clamp(2.25rem,4.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-white">
-                      {st.value}
+              <div className="mt-14 border-t border-white/12 pt-10 flex flex-wrap gap-10 md:gap-16">
+                {selectedService.highlights.map((hl) => (
+                  <div key={hl.label}>
+                    <p className="text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
+                      {hl.value}
                     </p>
-                    <p className="mt-2 text-sm text-white/55">{st.label}</p>
+                    <p className="mt-1.5 text-sm text-white/65">{hl.label}</p>
                   </div>
                 ))}
               </div>
@@ -366,17 +368,15 @@ export default function ExploreOverlay({
                   onClick={() => setOpenService(null)}
                   className="h-[52px] px-6 rounded-full border border-white/25 hover:border-white/70 text-sm font-medium text-white transition-colors"
                 >
-                  All services
+                  All focus areas
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Work / Clients Ruled List inside Overlay */}
         {tab === 'work' && (
           <div className="relative h-full overflow-y-auto">
-            {/* Hover background scene */}
             <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
               {PROJECTS.map((proj, idx) => (
                 <div
@@ -385,14 +385,17 @@ export default function ExploreOverlay({
                     hotProject === idx ? 'opacity-100' : 'opacity-0'
                   }`}
                 >
-                  <img
-                    src={proj.imagePng}
-                    alt=""
-                    aria-hidden="true"
-                    className={`absolute top-0 right-0 h-full w-full md:w-[72%] object-cover object-top brightness-50 saturate-[0.85] mmh-scene-img ${
-                      hotProject === idx ? 'scale-100' : 'scale-[1.06]'
-                    }`}
-                  />
+                  <picture>
+                    <source srcSet={proj.imageWebp} type="image/webp" />
+                    <img
+                      src={proj.imagePng}
+                      alt=""
+                      aria-hidden="true"
+                      className={`absolute top-0 right-0 h-full w-full md:w-[72%] object-cover object-top brightness-50 saturate-[0.85] mmh-scene-img ${
+                        hotProject === idx ? 'scale-100' : 'scale-[1.06]'
+                      }`}
+                    />
+                  </picture>
                 </div>
               ))}
             </div>
@@ -402,7 +405,7 @@ export default function ExploreOverlay({
               onPointerLeave={() => setHotProject(-1)}
             >
               <p className="font-medium text-[clamp(1.4rem,2.4vw,2.4rem)] leading-[1.12] tracking-[-0.035em] max-w-[26ch] text-white mb-10 text-balance">
-                Systems, dental clinics, and SaaS platforms we built and shipped.
+                Websites, practical AI tools, and full-stack software projects.
               </p>
 
               <ul className="border-t border-white/12">
@@ -422,9 +425,9 @@ export default function ExploreOverlay({
                         <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/85">
                           {proj.workTag}
                         </span>
-                        <span className="text-xs sm:text-sm text-white/55 inline-flex items-center gap-1">
-                          <span>{proj.metric}</span>
-                          <ArrowUpRight size={13} className="opacity-65 group-hover:opacity-100" />
+                        <span className="text-xs sm:text-sm text-white/70 inline-flex items-center gap-1">
+                          <span>{proj.focusLabel}</span>
+                          <ArrowUpRight size={13} className="opacity-75 group-hover:opacity-100" />
                         </span>
                       </span>
                     </button>

@@ -14,8 +14,30 @@ export default defineConfig({
         '/faq',
         '/privacy-policy',
         '/terms',
-        '/contact'
-      ]
-    })
+        '/contact',
+      ],
+      generateRobotsTxt: false,
+      readable: true,
+      priority: {
+        '/': 1.0,
+        '/services': 0.9,
+        '/portfolio': 0.9,
+        '/about': 0.8,
+        '/contact': 0.8,
+        '/faq': 0.7,
+        '/privacy-policy': 0.3,
+        '/terms': 0.3,
+      },
+      changefreq: {
+        '/': 'weekly',
+        '/services': 'weekly',
+        '/portfolio': 'weekly',
+        '/about': 'monthly',
+        '/contact': 'monthly',
+        '/faq': 'monthly',
+        '/privacy-policy': 'yearly',
+        '/terms': 'yearly',
+      },
+    }),
   ],
 })

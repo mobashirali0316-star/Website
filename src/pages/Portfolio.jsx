@@ -5,7 +5,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/siteData.js'
-import { CaseStudyDrawer, RollButton } from '../components/MotionPrimitives.jsx'
+import { CaseStudyDrawer, DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
@@ -39,7 +39,7 @@ export default function Portfolio() {
     <>
       <SEO
         title="Portfolio & Case Studies"
-        description="Browse websites, AI systems, dental clinic portals, and SaaS applications designed and deployed by Mobashir Ali."
+        description="Browse modern websites, web applications, and practical AI workflow builds by Mobashir Ali."
       />
 
       {/* Interactive Ruled Directory + Ambient Preview */}
@@ -53,14 +53,18 @@ export default function Portfolio() {
                 hoveredIdx === idx ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <img
-                src={proj.imagePng}
-                alt=""
-                aria-hidden="true"
-                className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.34] saturate-[0.8] mmh-scene-img ${
-                  hoveredIdx === idx ? 'scale-100' : 'scale-[1.06]'
-                }`}
-              />
+              <picture>
+                <source srcSet={proj.imageWebp} type="image/webp" />
+                <img
+                  src={proj.imagePng}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.34] saturate-[0.8] mmh-scene-img ${
+                    hoveredIdx === idx ? 'scale-100' : 'scale-[1.06]'
+                  }`}
+                />
+              </picture>
             </div>
           ))}
         </div>
@@ -71,10 +75,10 @@ export default function Portfolio() {
               Work
             </p>
             <h1 className="display-section text-white text-balance">
-              Real projects, built with purpose.
+              Web builds and AI workflow projects.
             </h1>
-            <p className="mt-4 text-base md:text-lg text-white/65 leading-relaxed">
-              SaaS tools, dental practice portals, and automation pipelines designed, coded, and shipped to production.
+            <p className="mt-4 text-base md:text-lg text-white/75 leading-relaxed">
+              Web applications, practice interfaces, and AI automation prototypes built to solve real workflow problems.
             </p>
           </div>
 
@@ -86,6 +90,7 @@ export default function Portfolio() {
                 <button
                   key={category}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     setSelectedCategory(category)
                     setHoveredIdx(-1)
@@ -93,7 +98,7 @@ export default function Portfolio() {
                   className={`h-9 px-4 rounded-full text-xs font-medium tracking-[-0.01em] transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-white text-black'
-                      : 'bg-white/[0.05] text-white/65 hover:text-white border border-white/12'
+                      : 'bg-white/[0.05] text-white/75 hover:text-white border border-white/15'
                   }`}
                 >
                   {category}
@@ -116,16 +121,16 @@ export default function Portfolio() {
                   onClick={() => setActiveProject(proj)}
                   className="group w-full py-4 md:py-5 flex items-baseline justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
-                  <span className="display-row text-white/85 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
+                  <span className="display-row text-white/90 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
                     {proj.name}
                   </span>
                   <span className="shrink-0 flex items-center gap-3">
-                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/80">
+                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/25 text-xs text-white/85">
                       {proj.workTag}
                     </span>
-                    <span className="text-xs sm:text-sm text-white/55 inline-flex items-center gap-1 tabular-nums">
-                      <span>{proj.metric}</span>
-                      <ArrowUpRight size={13} className="opacity-70 group-hover:opacity-100" />
+                    <span className="text-xs sm:text-sm text-white/70 inline-flex items-center gap-1 tabular-nums">
+                      <span>{proj.focusLabel}</span>
+                      <ArrowUpRight size={13} className="opacity-80 group-hover:opacity-100" />
                     </span>
                   </span>
                 </button>
@@ -151,19 +156,20 @@ export default function Portfolio() {
                       <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                         {project.type}
                       </span>
-                      <span className="tabular-nums text-xs text-white/50">{project.metric}</span>
+                      <span className="tabular-nums text-xs text-white/70">{project.focusLabel}</span>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => setActiveProject(project)}
+                      aria-label={`Inspect ${project.name} project details`}
                       className="block w-full overflow-hidden rounded-[6px] border border-white/10 bg-black mb-5 text-left"
                     >
                       <picture>
-                        <source srcSet={project.imageWebp} />
+                        <source srcSet={project.imageWebp} type="image/webp" />
                         <img
                           src={project.imagePng}
-                          alt={`${project.name} preview`}
+                          alt={`${project.name} interface preview`}
                           loading="lazy"
                           className="h-52 w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
                         />
@@ -173,7 +179,7 @@ export default function Portfolio() {
                     <h2 className="text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
                       {project.name}
                     </h2>
-                    <p className="mt-2.5 text-sm text-white/65 leading-relaxed">
+                    <p className="mt-2.5 text-sm text-white/75 leading-relaxed">
                       {project.description}
                     </p>
 
@@ -181,7 +187,7 @@ export default function Portfolio() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-white/70"
+                          className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/12 font-mono text-[11px] text-white/80"
                         >
                           {tech}
                         </span>
@@ -195,13 +201,13 @@ export default function Portfolio() {
                       onClick={() => setActiveProject(project)}
                       className="text-sm font-medium text-white hover:text-accent transition-colors"
                     >
-                      Read case study
+                      Inspect details
                     </button>
                     <a
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-white/70 hover:text-white transition-colors truncate"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-white/80 hover:text-white transition-colors truncate"
                     >
                       <span className="truncate">{project.linkText}</span>
                       <ArrowUpRight size={14} className="shrink-0" />
@@ -216,13 +222,16 @@ export default function Portfolio() {
           <div className="mt-20 pt-14 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <h2 className="text-2xl md:text-3xl font-medium tracking-[-0.03em] text-white">
-                Need a system or site built like these?
+                Interested in collaborating on a build?
               </h2>
-              <p className="mt-2 text-sm md:text-base text-white/60">
-                Book a quick 20-minute call to review scope and turnaround.
+              <p className="mt-2 text-sm md:text-base text-white/70">
+                Send a message to discuss your website goals or practical AI workflow idea.
               </p>
             </div>
-            <RollButton label="Book a call" href={CALENDLY_URL} />
+            <div className="flex flex-wrap items-center gap-3">
+              <RollButton label="Let's Connect" to="/contact" />
+              <DitherGhostButton label="Book a call" href={CALENDLY_URL} />
+            </div>
           </div>
         </div>
       </section>

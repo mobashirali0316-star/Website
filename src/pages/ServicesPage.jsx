@@ -27,7 +27,7 @@ export default function ServicesPage() {
     <>
       <SEO
         title="Services & Systems"
-        description="Custom AI voice receptionists and sub-second hand-coded websites built for US dental clinics and local businesses."
+        description="Web development and practical AI workflow solutions built by Mobashir Ali to support modern businesses."
       />
 
       {/* Header */}
@@ -37,10 +37,10 @@ export default function ServicesPage() {
             Systems
           </p>
           <h1 className="display-section text-white max-w-[16ch] text-balance">
-            Concrete business systems, zero fluff.
+            Practical web systems, thoughtfully built.
           </h1>
-          <p className="mt-5 max-w-[54ch] text-base md:text-lg text-white/65 leading-relaxed">
-            Two core systems engineered to eliminate the biggest local practice bottlenecks: missed calls and slow-loading websites.
+          <p className="mt-5 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed">
+            Modern web development and practical AI-powered workflows focused on helping businesses improve their digital presence and day-to-day responsiveness.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function ServicesPage() {
                   <span className="tabular-nums text-xs font-semibold tracking-[0.12em] text-accent">
                     {svc.index} / 03
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                  <span className="text-xs font-medium tracking-[0.06em] text-white/70">
                     {svc.ghost}
                   </span>
                 </div>
@@ -71,7 +71,7 @@ export default function ServicesPage() {
                 <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.04em] leading-[1.02] text-white">
                   {svc.title}
                 </h2>
-                <p className="mt-4 max-w-[52ch] text-base md:text-lg text-white/70 leading-relaxed">
+                <p className="mt-4 max-w-[52ch] text-base md:text-lg text-white/75 leading-relaxed">
                   {svc.heroSub}
                 </p>
 
@@ -82,41 +82,44 @@ export default function ServicesPage() {
                         {spec.code}
                       </span>
                       <h3 className="mt-2 text-base font-medium text-white">{spec.title}</h3>
-                      <p className="mt-1.5 text-sm text-white/55 leading-relaxed">{spec.detail}</p>
+                      <p className="mt-1.5 text-sm text-white/70 leading-relaxed">{spec.detail}</p>
                     </div>
                   ))}
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-8 pt-6 border-t border-white/10">
-                  {svc.stats.map((st) => (
+                  {svc.highlights.map((st) => (
                     <div key={st.label}>
-                      <p className="tabular-nums text-2xl md:text-3xl font-medium tracking-[-0.03em] text-white">
+                      <p className="tabular-nums text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
                         {st.value}
                       </p>
-                      <p className="mt-1 text-xs text-white/50">{st.label}</p>
+                      <p className="mt-1 text-xs text-white/70">{st.label}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="relative overflow-hidden rounded-[6px] border border-white/12 bg-black aspect-[4/3] lg:aspect-[4/4.4]">
-                <img
-                  src={svc.image}
-                  alt={svc.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover opacity-90"
-                />
+                <picture>
+                  <source srcSet={svc.image} type="image/webp" />
+                  <img
+                    src={svc.imageFallback}
+                    alt={`${svc.title} interface visual`}
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-90"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25"
                 />
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs text-white/75">
+                  <span className="font-mono text-xs text-white/80">
                     {idx === 0
-                      ? 'activeHours: 24/7/365'
+                      ? 'mode: voice-automation'
                       : idx === 1
-                        ? 'lighthouse: 99/100'
-                        : 'ownership: 100% custom'}
+                        ? 'stack: react-vite-static'
+                        : 'focus: workflow-ops'}
                   </span>
                   {idx === 0 && (
                     <button
@@ -142,8 +145,8 @@ export default function ServicesPage() {
             <h2 className="display-section text-white text-balance">
               AI Receptionist Walkthrough
             </h2>
-            <p className="mt-4 text-base text-white/65 leading-relaxed">
-              Watch the voice agent answer customer calls, handle dental clinic bookings, and sync calendar entries in real time.
+            <p className="mt-4 text-base text-white/75 leading-relaxed">
+              Watch how a voice agent answers calls, captures scheduling questions, and connects to a live booking flow.
             </p>
           </div>
 
@@ -159,29 +162,29 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Editorial Deep Dive & Local SEO Value */}
+      {/* Architecture Notes */}
       <section className="bg-[#030305] border-t border-white/10 py-20 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px]">
           <h2 className="text-2xl md:text-4xl font-medium tracking-[-0.035em] text-white max-w-[26ch] mb-12">
-            Why local businesses migrate to voice AI and hand-coded web systems
+            How modern web builds and AI workflows fit together
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 text-[15px] text-white/65 leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 text-[15px] text-white/75 leading-relaxed">
             <div className="space-y-8">
               <div>
                 <h3 className="text-lg font-medium text-white mb-2">
-                  Eliminating missed calls after hours
+                  Handling inquiries outside business hours
                 </h3>
                 <p>
-                  When dental clinics, medical offices, or contractors are with patients, incoming calls go to voicemail, where over 60% of callers hang up without leaving a message. An AI receptionist answers immediately in natural voice, answers practice FAQs, and captures caller intent before they dial a competitor.
+                  When small teams or clinics are busy serving customers, unanswered calls often result in missed inquiries. An AI voice agent can greet callers promptly, answer routine service questions, and log follow-up details.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-medium text-white mb-2">
-                  Direct scheduling and SMS confirmation
+                  Direct scheduling and confirmation workflows
                 </h3>
                 <p>
-                  Voice systems connect directly via API into Calendly, Acuity, or clinic CRM calendars. The agent checks open slots, books the appointment, updates your dashboard, and sends an instant confirmation SMS in under 2 seconds.
+                  Automation pipelines can connect directly via webhooks and APIs into tools such as Calendly or CRM calendars, checking open slots and sending structured confirmation notifications.
                 </p>
               </div>
             </div>
@@ -189,21 +192,21 @@ export default function ServicesPage() {
             <div className="space-y-8">
               <div>
                 <h3 className="text-lg font-medium text-white mb-2">
-                  Why custom React and Astro beat page builders
+                  Why custom React and Astro stay lightweight
                 </h3>
                 <p>
-                  WordPress, Elementor, and Wix templates carry heavy plugin overhead and slow server roundtrips that drop mobile conversions. Hand-coded static builds ship flat assets that load in under 1 second, achieving 99+ Google Lighthouse scores and clean local SEO indexing.
+                  Heavy page-builder templates often bundle unnecessary runtime scripts and plugins. Hand-coded static and modular frontend builds keep markup cleaner, improve perceived speed, and make technical SEO straightforward.
                 </p>
               </div>
               <div>
                 <h3 className="text-lg font-medium text-white mb-2">
-                  Delivered with full ownership
+                  Clean source ownership
                 </h3>
                 <ul className="mt-3 space-y-2">
                   {[
-                    'Custom sites delivered within 2 to 3 weeks',
-                    'AI voice agents trained and live within 14 days',
-                    'Full frontend codebase ownership with zero recurring page-builder fees',
+                    'Custom React, Astro, and Tailwind interfaces built for clarity',
+                    'Practical AI voice and workflow integrations tailored to real use cases',
+                    'Full source repository handover with no page-builder lock-in',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5 text-white/75">
                       <Check size={16} weight="bold" className="text-accent mt-1 shrink-0" />
@@ -221,28 +224,33 @@ export default function ServicesPage() {
       <section className="bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-10 md:gap-16 items-start">
           <div className="md:sticky md:top-24">
-            <h2 className="display-section text-white max-w-[10ch] text-balance">
-              Before you <em className="not-italic text-accent">book a call.</em>
+            <h2 className="display-section text-white max-w-[12ch] text-balance">
+              Questions before we <em className="not-italic text-accent">connect.</em>
             </h2>
-            <div className="mt-7">
-              <RollButton label="Book a call" href={CALENDLY_URL} />
+            <div className="mt-7 flex flex-wrap gap-3">
+              <RollButton label="Let's Connect" to="/contact" />
             </div>
           </div>
 
           <div className="space-y-2.5">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx
+              const panelId = `services-faq-panel-${idx}`
+              const headingId = `services-faq-trigger-${idx}`
               return (
                 <div
                   key={item.question}
                   className={`rounded-xl transition-colors ${
                     isOpen
-                      ? 'bg-white/[0.07] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14),inset_3px_0_0_#4d6bff]'
+                      ? 'bg-white/[0.07] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.16),inset_3px_0_0_#4d6bff]'
                       : 'bg-white/[0.035] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] hover:bg-white/[0.055]'
                   }`}
                 >
                   <button
+                    id={headingId}
                     type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                     className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-4 text-left"
                   >
@@ -257,7 +265,7 @@ export default function ServicesPage() {
                       className={`relative h-8 w-8 rounded-full transition-all duration-300 ${
                         isOpen
                           ? 'bg-accent text-white rotate-180'
-                          : 'shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] text-white'
+                          : 'shadow-[inset_0_0_0_1px_rgba(255,255,255,0.32)] text-white'
                       }`}
                     >
                       <span className="absolute left-2.5 top-[15px] h-[2px] w-3 bg-current rounded-full" />
@@ -269,8 +277,8 @@ export default function ServicesPage() {
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 pl-[52px]">
-                      <p className="text-sm md:text-base text-white/70 leading-relaxed max-w-[58ch]">
+                    <div id={panelId} role="region" aria-labelledby={headingId} className="px-5 pb-5 pl-[52px]">
+                      <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-[58ch]">
                         {item.answer}
                       </p>
                     </div>

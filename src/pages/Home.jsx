@@ -38,10 +38,12 @@ export default function Home() {
     if (!hash) return
     if (hash === 'explore' || hash === 'services') {
       setExploreState({ open: true, tab: 'services', serviceIndex: null })
-    } else if (hash === 'clients' || hash === 'work') {
+    } else if (hash === 'work') {
+      document.getElementById('work')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+    } else if (hash === 'clients') {
       setExploreState({ open: true, tab: 'work', serviceIndex: null })
     }
-  }, [])
+  }, [reduce])
 
   const finishIntro = () => {
     setIntroDone(true)
@@ -57,17 +59,21 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="AI Receptionists & Custom Websites"
-        description="24/7 AI voice receptionists and sub-second custom websites built for US dental clinics and local businesses."
+        title="Web Development & Practical AI Solutions"
+        description="I build modern websites and explore practical AI-powered solutions that help businesses improve their digital presence and workflows."
       />
 
       {!introDone && <SpiralRevealIntro onComplete={finishIntro} />}
 
-      {/* 1. FIRST SCREEN: FULL-VIEWPORT CINEMA HERO + CLIENT BELT */}
+      {/* 1. FIRST SCREEN: FULL-VIEWPORT HERO + PROJECT MARQUEE */}
       <div className="relative min-h-[100dvh] grid grid-rows-[1fr_auto] overflow-hidden bg-black">
-        {/* Ambient Halftone Telemetry Canvas + Dark Radial Grade */}
+        {/* Ambient Halftone Telemetry Canvas + Subtle Radial Atmospheric Grade */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <AmbientFieldCanvas />
+          <div
+            aria-hidden="true"
+            className="absolute left-1/2 top-[28%] h-[420px] w-[720px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.11] blur-[120px]"
+          />
           <div
             aria-hidden="true"
             className="absolute inset-0"
@@ -79,44 +85,62 @@ export default function Home() {
         </div>
 
         {/* Hero Center Stage */}
-        <section className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col items-center justify-center px-5 sm:px-8 pt-24 pb-10 text-center">
+        <section
+          aria-labelledby="hero-heading"
+          className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-10 text-center"
+        >
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: introDone ? 0.02 : 0.38, ease: EASE_CINEMA }}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/90"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+            <span>BUILDING FOR THE DIGITAL WORLD</span>
+          </motion.p>
+
           <motion.h1
+            id="hero-heading"
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: introDone ? 0.05 : 0.45, ease: EASE_CINEMA }}
-            className="display-hero text-white text-balance max-w-[12ch]"
+            transition={{ duration: 0.75, delay: introDone ? 0.08 : 0.46, ease: EASE_CINEMA }}
+            className="font-medium text-white tracking-[-0.042em] leading-[1.03] text-[clamp(2.2rem,5.4vw,4.85rem)] text-balance max-w-[18ch]"
           >
-            Your Business
-            <br />
-            on <em className="not-italic text-accent">Autopilot</em>
+            Building Digital Experiences That{' '}
+            <em className="not-italic text-accent">Move Businesses Forward.</em>
           </motion.h1>
 
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: introDone ? 0.14 : 0.55, ease: EASE_CINEMA }}
-            className="mt-6 max-w-[44ch] text-base md:text-lg text-white/70 leading-relaxed text-pretty"
+            transition={{ duration: 0.7, delay: introDone ? 0.16 : 0.56, ease: EASE_CINEMA }}
+            className="mt-6 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed text-pretty"
           >
-            24/7 AI voice receptionists and sub-second websites for dental clinics and local businesses.
+            I build modern websites and explore practical AI-powered solutions that help businesses improve their digital presence and workflows.
           </motion.p>
 
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: introDone ? 0.22 : 0.65, ease: EASE_CINEMA }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3"
+            transition={{ duration: 0.7, delay: introDone ? 0.24 : 0.64, ease: EASE_CINEMA }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
           >
-            <RollButton label="Book a call" href={CALENDLY_URL} />
-            <DitherGhostButton
-              label="Explore"
-              onClick={() => setExploreState({ open: true, tab: 'services', serviceIndex: null })}
+            <RollButton
+              label="Explore My Work"
+              href="#work"
+              external={false}
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('work')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+              }}
             />
+            <DitherGhostButton label="Let's Connect" to="/contact" />
           </motion.div>
         </section>
 
-        {/* Hero Bottom Marquee Belt (Clients & Shipped Systems) */}
+        {/* Hero Bottom Marquee Belt (Selected Builds & Systems) */}
         <section
-          aria-label="Shipped client work"
+          aria-label="Featured projects marquee"
           className="relative z-10 w-full pb-7 pt-3"
         >
           <div className="mmh-marquee-mask w-full">
@@ -133,14 +157,19 @@ export default function Home() {
                         type="button"
                         onClick={() => setActiveCaseStudy(proj)}
                         tabIndex={dup === 1 ? -1 : 0}
-                        className="group inline-flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full py-1"
+                        className="group inline-flex items-center gap-3 opacity-75 hover:opacity-100 transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full py-1"
                       >
-                        <img
-                          src={proj.imagePng}
-                          alt=""
-                          aria-hidden="true"
-                          className="h-7 w-7 rounded-full object-cover grayscale group-hover:grayscale-0 ring-1 ring-white/25 transition-all"
-                        />
+                        <picture>
+                          <source srcSet={proj.imageWebp} type="image/webp" />
+                          <img
+                            src={proj.imagePng}
+                            alt=""
+                            aria-hidden="true"
+                            width={28}
+                            height={28}
+                            className="h-7 w-7 rounded-full object-cover grayscale group-hover:grayscale-0 ring-1 ring-white/25 transition-all"
+                          />
+                        </picture>
                         <span className="text-[17px] md:text-[20px] font-semibold tracking-[-0.03em] text-white whitespace-nowrap">
                           {proj.name}
                         </span>
@@ -155,7 +184,7 @@ export default function Home() {
       </div>
 
       {/* 2. EXPANDING THREE-COLUMN SERVICE CUTS */}
-      <section className="relative bg-[#030305] border-t border-white/10">
+      <section aria-label="Core capabilities" className="relative bg-[#030305] border-t border-white/10">
         <div
           className={`mmh-cuts flex flex-col md:flex-row min-h-[620px] md:h-[78dvh] w-full ${
             activeCut >= 0 ? 'has-active' : ''
@@ -171,12 +200,15 @@ export default function Home() {
                   active ? 'is-active' : ''
                 }`}
               >
-                <img
-                  src={svc.image}
-                  alt={svc.shortTitle}
-                  loading="lazy"
-                  className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
-                />
+                <picture>
+                  <source srcSet={svc.image} type="image/webp" />
+                  <img
+                    src={svc.imageFallback}
+                    alt={`${svc.shortTitle} architectural visualization`}
+                    loading="lazy"
+                    className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
+                  />
+                </picture>
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/95"
@@ -187,7 +219,7 @@ export default function Home() {
                     <span className="tabular-nums text-xs font-medium tracking-[0.08em] text-accent">
                       {svc.index} / 03
                     </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                    <span className="text-xs font-medium tracking-[0.06em] text-white/75">
                       {svc.ghost}
                     </span>
                   </div>
@@ -197,8 +229,8 @@ export default function Home() {
                   </h2>
 
                   <p
-                    className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/75 leading-relaxed transition-all duration-500 ${
-                      active ? 'opacity-100 translate-y-0' : 'md:opacity-70'
+                    className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/80 leading-relaxed transition-all duration-500 ${
+                      active ? 'opacity-100 translate-y-0' : 'md:opacity-75'
                     }`}
                   >
                     {svc.line}
@@ -239,12 +271,12 @@ export default function Home() {
             <h2 className="display-section text-white text-balance">
               See the receptionist <em className="not-italic text-accent">book a patient.</em>
             </h2>
-            <p className="mt-5 text-base md:text-lg text-white/65 leading-relaxed max-w-[54ch]">
-              Watch a real call flow from first ring to live calendar confirmation and automated SMS follow-up.
+            <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed max-w-[54ch]">
+              Watch a sample voice workflow from incoming ring to calendar availability check and SMS confirmation.
             </p>
           </motion.div>
 
-          {/* 4-Step Pipeline (MMH cs-flow style) */}
+          {/* 4-Step Pipeline */}
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { step: '01', title: 'Patient dials practice', active: false },
@@ -256,13 +288,13 @@ export default function Home() {
                 key={item.step}
                 className={`rounded-[6px] p-5 min-h-[116px] flex flex-col justify-between transition-colors ${
                   item.active
-                    ? 'bg-accent text-white'
-                    : 'bg-white/[0.05] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.10)] text-white'
+                    ? 'bg-[#2947E6] text-white'
+                    : 'bg-white/[0.05] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] text-white'
                 }`}
               >
                 <span
-                  className={`tabular-nums text-xs tracking-[0.08em] ${
-                    item.active ? 'text-white/85' : 'text-white/45'
+                  className={`tabular-nums text-xs font-medium tracking-[0.08em] ${
+                    item.active ? 'text-white' : 'text-white/70'
                   }`}
                 >
                   {item.step}
@@ -285,7 +317,7 @@ export default function Home() {
             <div className="relative aspect-video w-full overflow-hidden rounded-[6px] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_28px_80px_rgba(0,0,0,0.65)]">
               <iframe
                 src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789"
-                title="AI Voice Receptionist Demo"
+                title="AI Voice Receptionist Walkthrough Demo"
                 allowFullScreen
                 loading="lazy"
                 className="absolute inset-0 h-full w-full border-0"
@@ -294,35 +326,35 @@ export default function Home() {
 
             <div className="space-y-6">
               <div>
-                <p className="tabular-nums text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white">
-                  &lt; 2 sec
+                <p className="text-2xl md:text-3xl font-medium tracking-[-0.035em] text-white">
+                  Voice to Calendar
                 </p>
-                <p className="mt-1.5 text-sm text-white/55">
-                  Calendar check, slot confirmation, and SMS dispatch in real time.
+                <p className="mt-2 text-sm text-white/70 leading-relaxed">
+                  Captures caller intent, verifies open slots, and triggers follow-up confirmation in one flow.
                 </p>
               </div>
               <div className="border-t border-white/10 pt-6">
-                <p className="tabular-nums text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white">
-                  99 / 100
+                <p className="text-2xl md:text-3xl font-medium tracking-[-0.035em] text-white">
+                  Clean Web Builds
                 </p>
-                <p className="mt-1.5 text-sm text-white/55">
-                  Hand-coded static websites without WordPress or page-builder bloat.
+                <p className="mt-2 text-sm text-white/70 leading-relaxed">
+                  Semantic React and modern web architecture shipped without heavy theme or builder bloat.
                 </p>
               </div>
               <div className="pt-2 flex flex-wrap gap-3">
                 <button
                   type="button"
                   onClick={() => setDemoModalOpen(true)}
-                  className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-sm font-medium text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/25 text-sm font-medium text-white transition-colors"
                 >
                   <Play size={13} weight="fill" className="text-accent" />
                   <span>Expand player</span>
                 </button>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full border border-white/15 hover:border-white/50 text-sm font-medium text-white/80 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full border border-white/20 hover:border-white/55 text-sm font-medium text-white/85 hover:text-white transition-colors"
                 >
-                  <span>Full specs</span>
+                  <span>Explore services</span>
                   <ArrowRight size={13} />
                 </Link>
               </div>
@@ -332,7 +364,10 @@ export default function Home() {
       </section>
 
       {/* 4. SELECTED WORK RULED INDEX WITH BACKGROUND HOVER PREVIEW */}
-      <section className="relative overflow-hidden bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+      <section
+        id="work"
+        className="relative overflow-hidden bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8 scroll-mt-20"
+      >
         {/* Background scene image fading in from the right */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           {featuredWork.map((proj, idx) => (
@@ -342,14 +377,18 @@ export default function Home() {
                 hoveredWork === idx ? 'opacity-100' : 'opacity-0'
               }`}
             >
-              <img
-                src={proj.imagePng}
-                alt=""
-                aria-hidden="true"
-                className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.38] saturate-[0.8] mmh-scene-img ${
-                  hoveredWork === idx ? 'scale-100' : 'scale-[1.06]'
-                }`}
-              />
+              <picture>
+                <source srcSet={proj.imageWebp} type="image/webp" />
+                <img
+                  src={proj.imagePng}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.38] saturate-[0.8] mmh-scene-img ${
+                    hoveredWork === idx ? 'scale-100' : 'scale-[1.06]'
+                  }`}
+                />
+              </picture>
             </div>
           ))}
         </div>
@@ -358,12 +397,12 @@ export default function Home() {
           className="relative z-10 mx-auto max-w-[1240px]"
           onPointerLeave={() => setHoveredWork(-1)}
         >
-          <div className="mb-12 max-w-[40ch]">
+          <div className="mb-12 max-w-[44ch]">
             <h2 className="display-section text-white text-balance">
-              Systems and sites shipped for real clients.
+              Selected web and AI builds.
             </h2>
-            <p className="mt-4 text-base text-white/60 leading-relaxed">
-              Hover any row to preview. Click to inspect the case study.
+            <p className="mt-4 text-base text-white/75 leading-relaxed">
+              Hover any project to preview. Select a row to inspect the build details.
             </p>
           </div>
 
@@ -377,16 +416,16 @@ export default function Home() {
                   onClick={() => setActiveCaseStudy(proj)}
                   className="group w-full py-4 md:py-5 flex items-baseline justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
-                  <span className="display-row text-white/85 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
+                  <span className="display-row text-white/90 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
                     {proj.name}
                   </span>
                   <span className="shrink-0 flex items-center gap-3">
-                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/80">
+                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/25 text-xs text-white/85">
                       {proj.workTag}
                     </span>
-                    <span className="text-xs sm:text-sm text-white/55 inline-flex items-center gap-1 tabular-nums">
-                      <span>{proj.metric}</span>
-                      <ArrowUpRight size={13} className="opacity-70 group-hover:opacity-100" />
+                    <span className="text-xs sm:text-sm text-white/70 inline-flex items-center gap-1 tabular-nums">
+                      <span>{proj.focusLabel}</span>
+                      <ArrowUpRight size={13} className="opacity-80 group-hover:opacity-100" />
                     </span>
                   </span>
                 </button>
@@ -397,9 +436,9 @@ export default function Home() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               to="/portfolio"
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/25 hover:border-white text-sm font-medium text-white transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/30 hover:border-white text-sm font-medium text-white transition-colors"
             >
-              <span>All 10 projects</span>
+              <span>View all projects</span>
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -409,14 +448,15 @@ export default function Home() {
       {/* 5. MINIMAL CLOSING CALL TO ACTION */}
       <section className="relative bg-black border-t border-white/10 py-24 md:py-32 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] flex flex-col items-start">
-          <h2 className="display-section text-white max-w-[15ch] text-balance">
-            Ready to stop missing calls?
+          <h2 className="display-section text-white max-w-[18ch] text-balance">
+            Let&apos;s build something practical.
           </h2>
-          <p className="mt-5 max-w-[46ch] text-base md:text-lg text-white/65 leading-relaxed">
-            Book a 20-minute call to test the AI voice agent and review your current site speed.
+          <p className="mt-5 max-w-[52ch] text-base md:text-lg text-white/75 leading-relaxed">
+            Whether you need a modern business website or want to explore practical AI automation workflows, reach out to discuss your project.
           </p>
-          <div className="mt-8">
-            <RollButton label="Book a call" href={CALENDLY_URL} />
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <RollButton label="Let's Connect" to="/contact" />
+            <DitherGhostButton label="Book a call" href={CALENDLY_URL} />
           </div>
         </div>
       </section>

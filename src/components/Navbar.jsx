@@ -35,7 +35,7 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         solidHeader
-          ? 'bg-black/80 backdrop-blur-xl border-b border-white/10'
+          ? 'bg-black/85 backdrop-blur-xl border-b border-white/10'
           : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent border-b border-transparent'
       }`}
     >
@@ -43,9 +43,15 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.015em] text-white hover:opacity-85 transition-opacity whitespace-nowrap"
+          className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.015em] text-white hover:opacity-85 transition-opacity whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 rounded"
         >
-          <img src="/favicon.svg" alt="" className="h-5 w-5 rounded-[4px] object-contain" />
+          <img
+            src="/favicon-96x96.png"
+            alt="Mobashir Ali logo"
+            width={20}
+            height={20}
+            className="h-5 w-5 rounded-[4px] object-contain"
+          />
           <span>{BRAND}</span>
         </Link>
 
@@ -55,10 +61,10 @@ export default function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `px-3.5 py-1.5 rounded-full text-[14px] font-medium tracking-[-0.01em] transition-colors whitespace-nowrap ${
+                `px-3.5 py-1.5 rounded-full text-[14px] font-medium tracking-[-0.01em] transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                   isActive
-                    ? 'bg-white/12 text-white'
-                    : 'text-white/60 hover:text-white hover:bg-white/[0.06]'
+                    ? 'bg-white/15 text-white'
+                    : 'text-white/70 hover:text-white hover:bg-white/[0.08]'
                 }`
               }
             >
@@ -74,10 +80,10 @@ export default function Navbar() {
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span
               className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-300 ease-cinema ${
@@ -103,7 +109,7 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between bg-black/95 backdrop-blur-2xl px-6 py-8 md:hidden overflow-y-auto"
           >
-            <nav className="flex flex-col border-t border-white/10" aria-label="Mobile navigation">
+            <nav className="flex flex-col border-t border-white/12" aria-label="Mobile navigation">
               {navLinks.map((link, idx) => (
                 <motion.div
                   key={link.to}
@@ -115,13 +121,13 @@ export default function Navbar() {
                     to={link.to}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-4 border-b border-white/10 text-2xl font-medium tracking-[-0.03em] transition-colors ${
-                        isActive ? 'text-white' : 'text-white/65 hover:text-white'
+                      `flex items-center justify-between py-4 border-b border-white/12 text-2xl font-medium tracking-[-0.03em] transition-colors ${
+                        isActive ? 'text-white' : 'text-white/75 hover:text-white'
                       }`
                     }
                   >
                     <span>{link.label}</span>
-                    <span className="font-mono text-xs text-white/35">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-white/60">0{idx + 1}</span>
                   </NavLink>
                 </motion.div>
               ))}

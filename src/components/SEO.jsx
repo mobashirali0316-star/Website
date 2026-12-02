@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-export default function SEO({ title, description }) {
+const DEFAULT_OG_IMAGE = 'https://www.mobashirali.in/og-image.jpg'
+
+export default function SEO({ title, description, noIndex = false }) {
   const location = useLocation()
   const siteUrl = 'https://www.mobashirali.in'
   const canonicalUrl = `${siteUrl}${location.pathname}`
@@ -9,22 +11,6 @@ export default function SEO({ title, description }) {
   useEffect(() => {
     const fullTitle = `${title} | Mobashir Ali`
     document.title = fullTitle
-
-    let metaDescription = document.querySelector('meta[name="description"]')
-    if (!metaDescription) {
-      metaDescription = document.createElement('meta')
-      metaDescription.setAttribute('name', 'description')
-      document.head.appendChild(metaDescription)
-    }
-    metaDescription.setAttribute('content', description)
-
-    let canonicalLink = document.querySelector('link[rel="canonical"]')
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link')
-      canonicalLink.setAttribute('rel', 'canonical')
-      document.head.appendChild(canonicalLink)
-    }
-    canonicalLink.setAttribute('href', canonicalUrl)
 
     const updateMetaTag = (property, value) => {
       let tag =
@@ -42,14 +28,32 @@ export default function SEO({ title, description }) {
       tag.setAttribute('content', value)
     }
 
+    updateMetaTag('description', description)
+    updateMetaTag(
+      'robots',
+      noIndex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    )
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]')
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link')
+      canonicalLink.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonicalLink)
+    }
+    canonicalLink.setAttribute('href', canonicalUrl)
+
     updateMetaTag('og:title', fullTitle)
     updateMetaTag('og:description', description)
     updateMetaTag('og:url', canonicalUrl)
     updateMetaTag('og:type', 'website')
+    updateMetaTag('og:image', DEFAULT_OG_IMAGE)
     updateMetaTag('twitter:card', 'summary_large_image')
     updateMetaTag('twitter:title', fullTitle)
     updateMetaTag('twitter:description', description)
-  }, [title, description, canonicalUrl])
+    updateMetaTag('twitter:image', DEFAULT_OG_IMAGE)
+  }, [title, description, canonicalUrl, noIndex])
 
   return null
 }
