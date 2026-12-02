@@ -66,13 +66,13 @@ export default function Home() {
       {!introDone && <SpiralRevealIntro onComplete={finishIntro} />}
 
       {/* 1. FIRST SCREEN: FULL-VIEWPORT HERO + PROJECT MARQUEE */}
-      <div className="relative min-h-[100dvh] grid grid-rows-[1fr_auto] overflow-hidden bg-black">
+      <div className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-black">
         {/* Ambient Halftone Telemetry Canvas + Subtle Radial Atmospheric Grade */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <AmbientFieldCanvas />
           <div
             aria-hidden="true"
-            className="absolute left-1/2 top-[28%] h-[420px] w-[720px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.11] blur-[120px]"
+            className="absolute left-1/2 top-[34%] h-[440px] w-[760px] max-w-[92vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.14] blur-[120px]"
           />
           <div
             aria-hidden="true"
@@ -87,12 +87,12 @@ export default function Home() {
         {/* Hero Center Stage */}
         <section
           aria-labelledby="hero-heading"
-          className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-10 text-center"
+          className="relative z-10 mx-auto flex w-full min-w-0 max-w-[1240px] flex-1 flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-10 text-center"
         >
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: introDone ? 0.02 : 0.38, ease: EASE_CINEMA }}
+            transition={{ duration: 0.55, delay: introDone ? 0.02 : 0.35, ease: EASE_CINEMA }}
             className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/90"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
@@ -101,28 +101,28 @@ export default function Home() {
 
           <motion.h1
             id="hero-heading"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: introDone ? 0.08 : 0.46, ease: EASE_CINEMA }}
-            className="font-medium text-white tracking-[-0.042em] leading-[1.03] text-[clamp(2.2rem,5.4vw,4.85rem)] text-balance max-w-[18ch]"
+            transition={{ duration: 0.65, delay: introDone ? 0.06 : 0.42, ease: EASE_CINEMA }}
+            className="font-medium text-white tracking-[-0.042em] leading-[1.04] text-[clamp(2.2rem,5.2vw,4.75rem)] text-balance max-w-[18ch]"
           >
             Building Digital Experiences That{' '}
             <em className="not-italic text-accent">Move Businesses Forward.</em>
           </motion.h1>
 
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: introDone ? 0.16 : 0.56, ease: EASE_CINEMA }}
-            className="mt-6 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed text-pretty"
+            transition={{ duration: 0.6, delay: introDone ? 0.12 : 0.5, ease: EASE_CINEMA }}
+            className="mt-6 max-w-[54ch] text-base md:text-lg text-white/80 leading-relaxed text-pretty"
           >
             I build modern websites and explore practical AI-powered solutions that help businesses improve their digital presence and workflows.
           </motion.p>
 
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: introDone ? 0.24 : 0.64, ease: EASE_CINEMA }}
+            transition={{ duration: 0.6, delay: introDone ? 0.18 : 0.56, ease: EASE_CINEMA }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
           >
             <RollButton
@@ -141,7 +141,7 @@ export default function Home() {
         {/* Hero Bottom Marquee Belt (Selected Builds & Systems) */}
         <section
           aria-label="Featured projects marquee"
-          className="relative z-10 w-full pb-7 pt-3"
+          className="relative z-10 w-full min-w-0 shrink-0 overflow-hidden pb-7 pt-3"
         >
           <div className="mmh-marquee-mask w-full">
             <div className="mmh-belt-track">
