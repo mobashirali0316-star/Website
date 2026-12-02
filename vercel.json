@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|portfolio/|services/|og-image\\.jpg|sitemap\\.xml|robots\\.txt|llms\\.txt|site\\.webmanifest|favicon|apple-touch-icon|web-app-manifest|\\.well-known/|.*\\..*).*)",
+      "source": "/((?!assets/|portfolio/.+|services/.+|og-image\\.jpg|sitemap\\.xml|robots\\.txt|llms\\.txt|site\\.webmanifest|favicon|apple-touch-icon|web-app-manifest|\\.well-known/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ],
