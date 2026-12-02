@@ -4,67 +4,60 @@ import { BRAND } from '../constants.js'
 export default function Terms() {
   return (
     <>
-      <SEO 
+      <SEO
         title={`Terms & Conditions | ${BRAND}`}
-        description="Minimal service scope guidelines, payment structures, liability disclaimers, and site usage policies."
+        description="Straightforward service scope guidelines, milestone payments, intellectual property terms, and liability disclaimers."
       />
 
-      <section className="bg-canvas text-ink py-20 px-6 md:px-8 flex flex-col items-center font-sans">
-        <div className="w-full max-w-3xl">
-          <div className="mb-12 border-b border-hairline pb-8">
-            <span className="typography-mono-eyebrow text-mute">// LEGAL AGREEMENTS</span>
-            <h1 className="typography-heading-lg text-ink font-semibold mt-3 mb-4">
-              Terms & Conditions
-            </h1>
-            <p className="text-xs text-mute font-mono">
-              Last Updated: July 22, 2026
+      <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
+        <div className="mx-auto max-w-[760px]">
+          <div className="mb-12 pb-8 border-b border-white/10">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">
+              Legal
             </p>
+            <h1 className="display-section text-white">Terms & Conditions</h1>
+            <p className="mt-3 font-mono text-xs text-white/45">Last updated: December 2, 2026</p>
           </div>
 
-          <div className="space-y-8 typography-body-md text-body leading-relaxed">
+          <div className="space-y-9 text-[15px] md:text-base text-white/70 leading-relaxed">
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">1. Agreement to Terms</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">1. Agreement to Terms</h2>
               <p>
-                By accessing this website ({BRAND}) or hiring me for services, you agree to these minimal, straightforward terms. I believe in mutual respect and clear expectations without bloated legal disclaimers.
+                By accessing this website ({BRAND}) or engaging my services, you agree to these straightforward terms focused on clear scope and mutual respect.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">2. Service Scope</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">2. Service Scope</h2>
               <p>
-                I build and deploy custom React websites, integrate AI receptionists (voice/chat assistants), and configure CRM connections. Exact milestones, integrations, and training guidelines are agreed upon in writing before project kickoff.
+                Services cover custom React and Astro websites, AI voice and chat receptionists, and CRM or calendar integrations. Exact deliverables and timelines are agreed in writing before kickoff.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">3. Payments & Milestones</h2>
-              <p>
-                Unless stated otherwise, client work relies on flat-rate pricing structures:
-              </p>
-              <ul className="list-disc list-inside space-y-1 pl-2 mt-2">
-                <li><strong className="text-ink">50% Deposit:</strong> Paid upfront to secure the project slot and cover initialization.</li>
-                <li><strong className="text-ink">50% Final Payment:</strong> Paid upon final demo signoff and before transfer of code assets or deployment to your hosting server.</li>
+              <h2 className="text-xl font-medium text-white mb-2.5">3. Payments & Milestones</h2>
+              <p>Client builds follow flat-rate project billing:</p>
+              <ul className="list-disc list-inside space-y-1.5 mt-2">
+                <li>
+                  <strong className="font-medium text-white">50% Deposit:</strong> Due upfront to reserve build capacity and initialize development.
+                </li>
+                <li>
+                  <strong className="font-medium text-white">50% Final Payment:</strong> Due upon demo signoff prior to repository handoff or production domain deployment.
+                </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">4. Intellectual Property</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">4. Intellectual Property</h2>
               <p>
-                Once final payment is cleared, you receive full ownership of the frontend code files, visual components, and content assets created specifically for your website. The designs, code framework, and content on this portfolio itself remain my intellectual property.
+                Upon final payment, you receive full ownership of all custom frontend code, components, and deliverables produced for your project. The design and codebase of this portfolio remain my intellectual property.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">5. Uptime & Liability Disclaimer</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">5. Third-Party Infrastructure</h2>
               <p>
-                I configure, integrate, and verify systems carefully. However, since websites and voice systems rely on third-party hosting services (like Vercel, Twilio, Vapi, OpenAI), I cannot guarantee 100% uptime of these vendor networks and cannot be held liable for external platform outages.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">6. Governing Scope</h2>
-              <p>
-                These terms are governed by standard local business practices. Any disputes or revisions will be handled in good faith directly between us.
+                Deployed sites and AI voice pipelines depend on third-party providers such as Vercel, Twilio, Vapi, and model APIs. While every integration is tested for resilience, 100% external vendor uptime cannot be guaranteed.
               </p>
             </div>
           </div>

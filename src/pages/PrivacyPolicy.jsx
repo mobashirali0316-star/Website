@@ -1,67 +1,69 @@
 import SEO from '../components/SEO.jsx'
-import { BRAND } from '../constants.js'
+import { BRAND, EMAIL } from '../constants.js'
 
 export default function PrivacyPolicy() {
   return (
     <>
-      <SEO 
+      <SEO
         title={`Privacy Policy | ${BRAND}`}
-        description="Transparent and honest privacy terms regarding what data we collect (contact forms, bookings, analytics) and how we protect it."
+        description="Transparent privacy policy detailing what contact, booking, and analytics data is collected and how it is protected."
       />
 
-      <section className="bg-canvas text-ink py-20 px-6 md:px-8 flex flex-col items-center font-sans">
-        <div className="w-full max-w-3xl">
-          <div className="mb-12 border-b border-hairline pb-8">
-            <span className="typography-mono-eyebrow text-mute">// LEGAL AGREEMENTS</span>
-            <h1 className="typography-heading-lg text-ink font-semibold mt-3 mb-4">
-              Privacy Policy
-            </h1>
-            <p className="text-xs text-mute font-mono">
-              Last Updated: July 22, 2026
+      <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
+        <div className="mx-auto max-w-[760px]">
+          <div className="mb-12 pb-8 border-b border-white/10">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-3">
+              Legal
             </p>
+            <h1 className="display-section text-white">Privacy Policy</h1>
+            <p className="mt-3 font-mono text-xs text-white/45">Last updated: December 2, 2026</p>
           </div>
 
-          <div className="space-y-8 typography-body-md text-body leading-relaxed">
+          <div className="space-y-9 text-[15px] md:text-base text-white/70 leading-relaxed">
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">1. Honest & Transparent Policy</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">1. Transparent Policy</h2>
               <p>
-                This policy outlines how I handle data on my personal brand portfolio website ({BRAND}). I believe in minimal data collection and honest communication. No confusing corporate jargon or complex legal clauses.
+                This policy explains how personal information is handled on {BRAND}. We collect only the minimum data needed to respond to inquiries, run scheduling calls, and measure basic page performance.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">2. What Data is Collected & Why</h2>
-              <ul className="list-disc list-inside space-y-2 pl-2">
+              <h2 className="text-xl font-medium text-white mb-2.5">2. Information Collected</h2>
+              <ul className="list-disc list-inside space-y-2">
                 <li>
-                  <strong className="text-ink">Contact Form Data:</strong> When you send a message, I collect your name, email, and description details to read, review, and reply directly.
+                  <strong className="font-medium text-white">Contact inquiries:</strong> Your name, email address, and project message when submitted so we can reply directly.
                 </li>
                 <li>
-                  <strong className="text-ink">Calendly Booking Info:</strong> If you schedule a demo call, Calendly processes your name, email, and time choices so we can synchronize our calendars.
+                  <strong className="font-medium text-white">Calendly scheduling:</strong> Name, email, and chosen slot time when you book a call.
                 </li>
                 <li>
-                  <strong className="text-ink">Analytics Logs:</strong> I use standard Google Analytics to log general, anonymous traffic details (like page views, region, browser types) to analyze page speed and performance. No personal identifiers are logged.
+                  <strong className="font-medium text-white">Anonymous analytics:</strong> Google Analytics logs aggregate traffic patterns such as page views and device type to measure site speed.
                 </li>
               </ul>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">3. No Sharing or Selling</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">3. No Selling or Sharing</h2>
               <p>
-                I will <strong className="text-ink">never</strong> sell, share, rent, or lease your personal information to third parties, advertising firms, or marketing companies. Your data is used exclusively to communicate with you about your projects and setups.
+                Your details are never sold, rented, or disclosed to third-party brokers or advertising networks. Data is used strictly to communicate about your project.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">4. Security & Protection</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">4. Security</h2>
               <p>
-                I employ strict hosting guidelines on Vercel and secure connection protocols (HTTPS/SSL) to protect data transmissions. While no web transmission is 100% secure, your forms and inputs are never stored on public databases.
+                Traffic is encrypted via HTTPS/TLS on Vercel edge infrastructure, and inquiry records are never exposed on public databases.
               </p>
             </div>
 
             <div>
-              <h2 className="typography-heading-md text-ink font-semibold mb-3">5. Data Deletion Requests</h2>
+              <h2 className="text-xl font-medium text-white mb-2.5">5. Data Deletion</h2>
               <p>
-                You have complete ownership of your details. If you would like me to delete your contact form records or email communications, simply reach out to me directly at <a href="mailto:mobashirali0316@gmail.com" className="text-link hover:underline">mobashirali0316@gmail.com</a> and I will wipe them immediately.
+                To delete any prior inquiry or email correspondence, email{' '}
+                <a href={`mailto:${EMAIL}`} className="text-accent hover:underline">
+                  {EMAIL}
+                </a>{' '}
+                and it will be removed immediately.
               </p>
             </div>
           </div>

@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CALENDLY_URL, BRAND } from '../constants.js'
+import { BRAND, CALENDLY_URL } from '../constants.js'
+import { RollButton } from './MotionPrimitives.jsx'
 
-const links = [
+const navLinks = [
   { label: 'Services', to: '/services' },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'FAQ', to: '/faq' },
@@ -13,131 +14,127 @@ const links = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [theme, setTheme] = useState('dark')
+  const [scrolled, setScrolled] = useState(false)
+  const location = useLocation()
+  const isHome = location.pathname === '/'
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme') || 'dark'
-    if (saved === 'light') {
-      document.documentElement.classList.add('light')
-      setTheme('light')
-    } else {
-      document.documentElement.classList.remove('light')
-      setTheme('dark')
-    }
+    setMobileOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const toggleTheme = () => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('light')
-      localStorage.setItem('theme', 'light')
-      setTheme('light')
-    } else {
-      document.documentElement.classList.remove('light')
-      localStorage.setItem('theme', 'dark')
-      setTheme('dark')
-    }
-  }
+  const solidHeader = !isHome || scrolled || mobileOpen
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 bg-canvas border-b border-hairline font-sans flex items-center">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 md:px-8">
-        {/* Vercel-style branding */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 h-16 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        solidHeader
+          ? 'bg-black/80 backdrop-blur-xl border-b border-white/10'
+          : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-full w-full max-w-[1320px] items-center justify-between px-5 sm:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.4px] text-ink hover:opacity-80 transition-opacity"
+          className="inline-flex items-center gap-2.5 text-[15px] font-medium tracking-[-0.015em] text-white hover:opacity-85 transition-opacity whitespace-nowrap"
         >
-          {/* Custom brand logo from public folder */}
-          <img src="/favicon.svg" alt="Mobashir Ali Logo" className="w-[18px] h-[18px] object-contain" />
-          <span className="font-semibold uppercase tracking-tight">{BRAND}</span>
+          <img src="/favicon.svg" alt="" className="h-5 w-5 rounded-[4px] object-contain" />
+          <span>{BRAND}</span>
         </Link>
 
-        {/* Center menu links */}
-        <nav className="hidden md:flex items-center gap-1.5">
-          {links.map((link) => (
-            <Link
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+          {navLinks.map((link) => (
+            <NavLink
               key={link.to}
               to={link.to}
-              className="typography-body-md text-body hover:text-ink hover:bg-hairline-soft/80 rounded-full px-3 py-1.5 transition-all"
+              className={({ isActive }) =>
+                `px-3.5 py-1.5 rounded-full text-[14px] font-medium tracking-[-0.01em] transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'bg-white/12 text-white'
+                    : 'text-white/60 hover:text-white hover:bg-white/[0.06]'
+                }`
+              }
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
-        {/* Right Action Button & Theme Toggle */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle dark/light theme"
-            className="btn-active-scale w-8 h-8 rounded-full border border-hairline bg-canvas-elevated hover:bg-hairline-soft/80 flex items-center justify-center text-ink transition-colors"
-          >
-            {theme === 'dark' ? (
-              <svg className="w-[16px] h-[16px] stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg className="w-[16px] h-[16px] stroke-current fill-none" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-          </button>
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
+            <RollButton label="Book a call" href={CALENDLY_URL} size="sm" />
+          </div>
 
-          <a
-            href={CALENDLY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-md rounded-sm px-3.5 py-1.5 transition-colors font-medium border border-primary hidden sm:inline-block"
-          >
-            Book Demo
-          </a>
-
-          {/* Mobile hamburger */}
           <button
-            aria-label="Toggle navigation"
-            onClick={() => setMobileOpen((o) => !o)}
-            className="flex flex-col gap-1.5 justify-center items-center w-8 h-8 md:hidden text-ink"
+            type="button"
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white md:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <span
-              className={`block h-[1.5px] w-5 bg-current transition-transform duration-200 ${
-                mobileOpen ? 'translate-y-[6px] rotate-45' : ''
+              className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-300 ease-cinema ${
+                mobileOpen ? 'rotate-45 translate-y-0' : '-translate-y-[3.5px]'
               }`}
             />
             <span
-              className={`block h-[1.5px] w-5 bg-current transition-opacity duration-200 ${
-                mobileOpen ? 'opacity-0' : ''
-              }`}
-            />
-            <span
-              className={`block h-[1.5px] w-5 bg-current transition-transform duration-200 ${
-                mobileOpen ? '-translate-y-[6px] -rotate-45' : ''
+              className={`absolute h-[1.5px] w-4 bg-current transition-transform duration-300 ease-cinema ${
+                mobileOpen ? '-rotate-45 translate-y-0' : 'translate-y-[3.5px]'
               }`}
             />
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Fullscreen Staggered Glass Mobile Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-16 inset-x-0 overflow-hidden bg-canvas border-b border-hairline md:hidden flex flex-col px-6 py-4 gap-1"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col justify-between bg-black/95 backdrop-blur-2xl px-6 py-8 md:hidden overflow-y-auto"
           >
-            {links.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileOpen(false)}
-                className="py-3 text-[15px] font-medium text-body border-b border-hairline/50 last:border-0 hover:text-ink transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+            <nav className="flex flex-col border-t border-white/10" aria-label="Mobile navigation">
+              {navLinks.map((link, idx) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.04 * idx, ease: [0.2, 0.7, 0.1, 1] }}
+                >
+                  <NavLink
+                    to={link.to}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between py-4 border-b border-white/10 text-2xl font-medium tracking-[-0.03em] transition-colors ${
+                        isActive ? 'text-white' : 'text-white/65 hover:text-white'
+                      }`
+                    }
+                  >
+                    <span>{link.label}</span>
+                    <span className="font-mono text-xs text-white/35">0{idx + 1}</span>
+                  </NavLink>
+                </motion.div>
+              ))}
+            </nav>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.2 }}
+              className="pt-8"
+            >
+              <RollButton label="Book a call" href={CALENDLY_URL} className="w-full" />
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

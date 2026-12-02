@@ -1,172 +1,178 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { ArrowUpRight, Check } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
-import { CALENDLY_URL, EMAIL, LINKEDIN_URL, GITHUB_URL } from '../constants.js'
+import { CALENDLY_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../constants.js'
+import { RollButton } from '../components/MotionPrimitives.jsx'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
+  const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (formData.name && formData.email) {
-      console.log('Form submitted:', formData)
-      setSuccess(true)
-      // Clear form
-      setFormData({ name: '', email: '', message: '' })
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setError('Please complete your name, email address, and project details.')
+      return
     }
+    setError('')
+    setSuccess(true)
+    setFormData({ name: '', email: '', message: '' })
   }
 
   return (
     <>
-      <SEO 
-        title="Contact Mobashir Ali" 
-        description="Get in touch to build AI voice receptionists or custom websites. Access Calendly booking or send a direct email message."
+      <SEO
+        title="Contact Mobashir Ali"
+        description="Get in touch to build AI voice receptionists or custom websites. Book directly via Calendly or send an inquiry."
       />
 
-      <section className="bg-canvas py-24 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-5xl">
-          {/* Header */}
-          <div className="mb-16 text-left">
-            <p className="typography-mono-eyebrow text-mute mb-3">// Contact</p>
-            <h1 className="font-sans typography-heading-lg md:text-5xl text-ink font-semibold">
-              Let's build something together.
+      <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1160px]">
+          <div className="mb-14 max-w-[46ch]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Contact
+            </p>
+            <h1 className="display-section text-white text-balance">
+              Let's build your next system.
             </h1>
-            <p className="typography-body-lg text-body mt-4 max-w-2xl">
-              Have questions about how a custom AI voice receptionist integrates with your phone line, or need a fast personal website? Get in touch.
+            <p className="mt-4 text-base md:text-lg text-white/65 leading-relaxed">
+              Questions about connecting an AI receptionist to your phone line or rebuilding your site for speed? Reach out directly.
             </p>
           </div>
 
-          <div className="grid gap-12 md:grid-cols-12 items-start">
-            {/* Form Column */}
-            <div className="md:col-span-7 bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow">
+          <div className="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-14 items-start">
+            {/* Form */}
+            <div className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-8">
               {success ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center py-12"
+                  className="py-10 text-center"
                 >
-                  <div className="w-12 h-12 rounded-full bg-link-soft text-link flex items-center justify-center mx-auto mb-6">
-                    <svg className="w-6 h-6 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
+                  <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-accent">
+                    <Check size={22} weight="bold" />
                   </div>
-                  <h3 className="typography-heading-md text-ink font-semibold mb-2">Message Sent</h3>
-                  <p className="typography-body-md text-body">
-                    Thanks for reaching out! I'll get back to you personally within 24 hours.
+                  <h2 className="text-2xl font-medium tracking-[-0.03em] text-white">
+                    Message received
+                  </h2>
+                  <p className="mt-2 text-sm text-white/65 max-w-[38ch] mx-auto">
+                    Thank you for reaching out. I will reply personally within 24 hours.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setSuccess(false)}
-                    className="mt-6 text-sm text-link hover:underline font-medium"
+                    className="mt-6 text-sm font-medium text-accent hover:underline"
                   >
-                    Send another message
+                    Send another inquiry
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div>
-                    <label htmlFor="name" className="block typography-label-sm text-ink font-semibold mb-2">
+                    <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
                       Name
                     </label>
                     <input
-                      type="text"
                       id="name"
+                      name="name"
+                      type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Jane Doe"
-                      className="w-full bg-canvas-elevated border border-hairline rounded-sm px-4 py-2.5 typography-body-md text-ink focus:outline-none focus:border-link transition-colors"
+                      placeholder="Sarah Jenkins"
+                      className="w-full rounded-[6px] bg-black border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="block typography-label-sm text-ink font-semibold mb-2">
-                      Email Address
+                    <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
+                      Email address
                     </label>
                     <input
-                      type="email"
                       id="email"
+                      name="email"
+                      type="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="jane@company.com"
-                      className="w-full bg-canvas-elevated border border-hairline rounded-sm px-4 py-2.5 typography-body-md text-ink focus:outline-none focus:border-link transition-colors"
+                      placeholder="sarah@brightsmilesdental.com"
+                      className="w-full rounded-[6px] bg-black border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block typography-label-sm text-ink font-semibold mb-2">
-                      Project Details
+                    <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
+                      Project details
                     </label>
                     <textarea
                       id="message"
-                      required
+                      name="message"
                       rows={5}
+                      required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Briefly describe what system you need built..."
-                      className="w-full bg-canvas-elevated border border-hairline rounded-sm px-4 py-2.5 typography-body-md text-ink focus:outline-none focus:border-link transition-colors resize-none"
+                      placeholder="Tell me about your practice, current phone volume, or website goals..."
+                      className="w-full rounded-[6px] bg-black border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-accent transition-colors resize-none"
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-lg rounded-pill px-8 py-3 transition-colors font-medium border border-primary w-full text-center"
-                  >
-                    Send Message
-                  </button>
+                  {error && (
+                    <p role="alert" className="text-sm text-red-400">
+                      {error}
+                    </p>
+                  )}
+
+                  <RollButton type="submit" label="Send message" className="w-full" />
                 </form>
               )}
             </div>
 
-            {/* Direct Contact Links Column */}
-            <div className="md:col-span-5 space-y-8">
-              {/* Calendly Booking Card */}
-              <div className="bg-canvas-elevated border border-hairline rounded-md p-6 whisper-shadow">
-                <span className="typography-mono-eyebrow text-link">STRATEGY MEETING</span>
-                <h3 className="typography-heading-md text-ink font-semibold mt-4 mb-3">Book Into My Calendar</h3>
-                <p className="typography-body-md text-body mb-6">
-                  Want to skip the form? Select an open slot directly in my calendar for a quick 20-minute strategy call.
+            {/* Direct Channels */}
+            <div className="space-y-6">
+              <div className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-7">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                  Direct booking
+                </span>
+                <h2 className="mt-3 text-xl font-medium tracking-[-0.025em] text-white">
+                  Schedule a 20-minute demo
+                </h2>
+                <p className="mt-2 mb-6 text-sm text-white/65 leading-relaxed">
+                  Pick a slot directly on Calendly to hear the AI receptionist live and map your website build.
                 </p>
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-active-scale bg-canvas-elevated hover:bg-hairline-soft/80 text-ink border border-hairline typography-button-md rounded-sm px-5 py-2.5 transition-colors font-medium inline-block text-center w-full"
-                >
-                  Schedule Strategy Call
-                </a>
+                <RollButton label="Book a call" href={CALENDLY_URL} className="w-full" />
               </div>
 
-              {/* Direct email card */}
-              <div className="bg-canvas-elevated border border-hairline rounded-md p-6 whisper-shadow">
-                <span className="typography-mono-eyebrow text-mute">DIRECT INQUIRIES</span>
-                <h3 className="typography-heading-md text-ink font-semibold mt-4 mb-2">Send an Email</h3>
-                <p className="typography-body-md text-body mb-6">
-                  For support, questions, or custom inquiries, email me directly at:
-                </p>
+              <div className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-7">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                  Direct email
+                </span>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="typography-body-md text-link hover:underline font-semibold block mb-4"
+                  className="mt-3 block text-base font-medium text-white hover:text-accent transition-colors break-all"
                 >
                   {EMAIL}
                 </a>
-                <div className="border-t border-hairline pt-4 flex gap-4 text-sm font-medium">
+
+                <div className="mt-5 pt-5 border-t border-white/10 flex flex-wrap gap-5 text-sm text-white/70">
                   <a
                     href={LINKEDIN_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body hover:text-ink transition-colors inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
                   >
-                    LinkedIn ↗
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={13} />
                   </a>
                   <a
                     href={GITHUB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-body hover:text-ink transition-colors inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
                   >
-                    GitHub ↗
+                    <span>GitHub</span>
+                    <ArrowUpRight size={13} />
                   </a>
                 </div>
               </div>

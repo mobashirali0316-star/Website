@@ -1,41 +1,34 @@
-import { Link } from 'react-router-dom'
+import { Warning } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
+import { RollButton } from '../components/MotionPrimitives.jsx'
 
 export default function NotFound() {
   return (
     <>
-      <SEO 
-        title="404 - Page Not Found" 
-        description="The page you are looking for does not exist or has been moved."
+      <SEO
+        title="404: Page Not Found"
+        description="The page you are looking for does not exist or has moved."
       />
 
-      <div className="min-h-screen bg-canvas text-ink flex flex-col items-center justify-center px-6 text-center font-sans">
+      <section className="min-h-[calc(100dvh-4rem)] bg-black text-white flex items-center justify-center px-5 py-20 text-center">
         <div className="max-w-md w-full flex flex-col items-center">
-          {/* Vercel-style warning monogram */}
-          <div className="w-12 h-12 rounded-sm bg-warning-soft text-warning-deep flex items-center justify-center mb-8 border border-warning/30">
-            <svg className="w-6 h-6 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
+          <div className="mb-7 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.06] border border-white/15 text-accent">
+            <Warning size={22} weight="regular" />
           </div>
 
-          <span className="typography-mono-eyebrow text-mute mb-2">ERROR_CODE: 404_PAGE_NOT_FOUND</span>
-          <h1 className="typography-heading-lg text-ink font-semibold mb-4">
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/45 mb-3">
+            404 Not Found
+          </span>
+          <h1 className="text-3xl md:text-5xl font-medium tracking-[-0.04em] text-white mb-4">
             Page not found
           </h1>
-          <p className="typography-body-md text-body mb-8 leading-relaxed">
-            The page you are looking for does not exist, has been removed, or has moved to a new route.
+          <p className="text-base text-white/60 leading-relaxed mb-8">
+            The route you requested does not exist or has moved.
           </p>
 
-          <Link
-            to="/"
-            className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-lg rounded-pill px-8 py-3.5 transition-colors font-medium border border-primary text-center inline-block"
-          >
-            Back Home
-          </Link>
+          <RollButton label="Back home" to="/" />
         </div>
-      </div>
+      </section>
     </>
   )
 }

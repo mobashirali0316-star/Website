@@ -1,327 +1,438 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, ArrowUpRight, Play } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
+import { PROJECTS, SERVICES } from '../data/siteData.js'
+import {
+  AmbientFieldCanvas,
+  CaseStudyDrawer,
+  DitherGhostButton,
+  LoomTheaterModal,
+  RollButton,
+  SpiralRevealIntro,
+} from '../components/MotionPrimitives.jsx'
+import ExploreOverlay from '../components/ExploreOverlay.jsx'
+
+const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
 export default function Home() {
+  const reduce = useReducedMotion()
+  const [introDone, setIntroDone] = useState(() => {
+    if (typeof window === 'undefined') return true
+    return Boolean(sessionStorage.getItem('mmh_intro_seen') || window.location.hash)
+  })
+  const [exploreState, setExploreState] = useState({
+    open: false,
+    tab: 'services',
+    serviceIndex: null,
+  })
+  const [activeCut, setActiveCut] = useState(0)
+  const [hoveredWork, setHoveredWork] = useState(-1)
+  const [activeCaseStudy, setActiveCaseStudy] = useState(null)
+  const [demoModalOpen, setDemoModalOpen] = useState(false)
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '')
+    if (!hash) return
+    if (hash === 'explore' || hash === 'services') {
+      setExploreState({ open: true, tab: 'services', serviceIndex: null })
+    } else if (hash === 'clients' || hash === 'work') {
+      setExploreState({ open: true, tab: 'work', serviceIndex: null })
+    }
+  }, [])
+
+  const finishIntro = () => {
+    setIntroDone(true)
+    try {
+      sessionStorage.setItem('mmh_intro_seen', '1')
+    } catch {
+      // ignore storage failures
+    }
+  }
+
+  const featuredWork = PROJECTS.slice(0, 7)
+
   return (
     <>
-      <SEO 
-        title="AI Receptionists & Custom Websites" 
-        description="I build custom AI receptionists and high-converting websites for dental clinics and local small businesses to run operations on autopilot."
+      <SEO
+        title="AI Receptionists & Custom Websites"
+        description="24/7 AI voice receptionists and sub-second custom websites built for US dental clinics and local businesses."
       />
 
-      {/* HERO SECTION */}
-      <section className="relative bg-canvas text-ink pt-32 pb-24 px-6 md:px-8 overflow-hidden flex flex-col items-center geist-mesh-gradient border-b border-hairline">
-        <div className="mx-auto max-w-4xl flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="typography-mono-eyebrow text-mute mb-5 flex items-center gap-2"
-          >
-            <span>//</span>
-            <span>Mobashir Ali — Portfolio</span>
-          </motion.div>
+      {!introDone && <SpiralRevealIntro onComplete={finishIntro} />}
 
+      {/* 1. FIRST SCREEN: FULL-VIEWPORT CINEMA HERO + CLIENT BELT */}
+      <div className="relative min-h-[100dvh] grid grid-rows-[1fr_auto] overflow-hidden bg-black">
+        {/* Ambient Halftone Telemetry Canvas + Dark Radial Grade */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <AmbientFieldCanvas />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.68) 100%), linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.22) 34%, rgba(0,0,0,0.34) 64%, rgba(0,0,0,0.94) 100%)',
+            }}
+          />
+        </div>
+
+        {/* Hero Center Stage */}
+        <section className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-col items-center justify-center px-5 sm:px-8 pt-24 pb-10 text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 15 }}
+            initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 1, 0.5, 1] }}
-            className="font-sans typography-display-xl md:text-6xl text-ink font-semibold"
+            transition={{ duration: 0.75, delay: introDone ? 0.05 : 0.45, ease: EASE_CINEMA }}
+            className="display-hero text-white text-balance max-w-[12ch]"
           >
-            I build AI receptionists & custom websites that run your business on autopilot.
+            Your Business
+            <br />
+            on <em className="not-italic text-accent">Autopilot</em>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 1, 0.5, 1] }}
-            className="mt-6 max-w-2xl text-body typography-body-lg text-base md:text-lg leading-relaxed"
+            transition={{ duration: 0.7, delay: introDone ? 0.14 : 0.55, ease: EASE_CINEMA }}
+            className="mt-6 max-w-[44ch] text-base md:text-lg text-white/70 leading-relaxed text-pretty"
           >
-            Hi, I'm Mobashir. I design and code high-converting websites and custom AI voice receptionists for dental clinics and small businesses so they never miss a customer call.
+            24/7 AI voice receptionists and sub-second websites for dental clinics and local businesses.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: [0.25, 1, 0.5, 1] }}
-            className="mt-8 flex flex-col sm:flex-row gap-4 items-center"
+            transition={{ duration: 0.7, delay: introDone ? 0.22 : 0.65, ease: EASE_CINEMA }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-lg rounded-pill px-8 py-3.5 transition-colors w-full sm:w-auto font-medium"
-            >
-              Book a Free Demo
-            </a>
-            <Link
-              to="/portfolio"
-              className="btn-active-scale bg-canvas-elevated hover:bg-hairline-soft/80 text-ink border border-hairline typography-button-lg rounded-pill px-8 py-3.5 transition-colors w-full sm:w-auto font-medium"
-            >
-              See Portfolio
-            </Link>
+            <RollButton label="Book a call" href={CALENDLY_URL} />
+            <DitherGhostButton
+              label="Explore"
+              onClick={() => setExploreState({ open: true, tab: 'services', serviceIndex: null })}
+            />
+          </motion.div>
+        </section>
+
+        {/* Hero Bottom Marquee Belt (Clients & Shipped Systems) */}
+        <section
+          aria-label="Shipped client work"
+          className="relative z-10 w-full pb-7 pt-3"
+        >
+          <div className="mmh-marquee-mask w-full">
+            <div className="mmh-belt-track">
+              {[0, 1].map((dup) => (
+                <ul
+                  key={dup}
+                  aria-hidden={dup === 1 ? 'true' : undefined}
+                  className="flex items-center m-0 p-0 list-none"
+                >
+                  {PROJECTS.map((proj) => (
+                    <li key={`${dup}-${proj.slug}`} className="pr-10 md:pr-14">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCaseStudy(proj)}
+                        tabIndex={dup === 1 ? -1 : 0}
+                        className="group inline-flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded-full py-1"
+                      >
+                        <img
+                          src={proj.imagePng}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-7 w-7 rounded-full object-cover grayscale group-hover:grayscale-0 ring-1 ring-white/25 transition-all"
+                        />
+                        <span className="text-[17px] md:text-[20px] font-semibold tracking-[-0.03em] text-white whitespace-nowrap">
+                          {proj.name}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* 2. EXPANDING THREE-COLUMN SERVICE CUTS */}
+      <section className="relative bg-[#030305] border-t border-white/10">
+        <div
+          className={`mmh-cuts flex flex-col md:flex-row min-h-[620px] md:h-[78dvh] w-full ${
+            activeCut >= 0 ? 'has-active' : ''
+          }`}
+        >
+          {SERVICES.map((svc, idx) => {
+            const active = activeCut === idx
+            return (
+              <div
+                key={svc.id}
+                onPointerEnter={() => setActiveCut(idx)}
+                className={`mmh-cut flex-1 border-b md:border-b-0 md:border-l first:border-l-0 border-white/10 ${
+                  active ? 'is-active' : ''
+                }`}
+              >
+                <img
+                  src={svc.image}
+                  alt={svc.shortTitle}
+                  loading="lazy"
+                  className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/95"
+                />
+
+                <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-6 sm:p-8 lg:p-11">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <span className="tabular-nums text-xs font-medium tracking-[0.08em] text-accent">
+                      {svc.index} / 03
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                      {svc.ghost}
+                    </span>
+                  </div>
+
+                  <h2 className="font-medium text-white tracking-[-0.045em] leading-[0.98] text-[clamp(1.85rem,3.4vw,3.6rem)]">
+                    {svc.shortTitle}
+                  </h2>
+
+                  <p
+                    className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/75 leading-relaxed transition-all duration-500 ${
+                      active ? 'opacity-100 translate-y-0' : 'md:opacity-70'
+                    }`}
+                  >
+                    {svc.line}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExploreState({ open: true, tab: 'services', serviceIndex: idx })
+                      }
+                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-4 py-2 text-xs font-semibold hover:bg-white/90 transition-colors whitespace-nowrap"
+                    >
+                      <span>Open system</span>
+                      <ArrowRight size={13} weight="bold" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      {/* 3. DEMO THEATER & AUTOMATION PIPELINE */}
+      <section className="relative bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EASE_CINEMA }}
+            className="max-w-[42ch]"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Live walkthrough
+            </p>
+            <h2 className="display-section text-white text-balance">
+              See the receptionist <em className="not-italic text-accent">book a patient.</em>
+            </h2>
+            <p className="mt-5 text-base md:text-lg text-white/65 leading-relaxed max-w-[54ch]">
+              Watch a real call flow from first ring to live calendar confirmation and automated SMS follow-up.
+            </p>
+          </motion.div>
+
+          {/* 4-Step Pipeline (MMH cs-flow style) */}
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { step: '01', title: 'Patient dials practice', active: false },
+              { step: '02', title: 'AI answers in natural voice', active: false },
+              { step: '03', title: 'Checks live calendar slots', active: false },
+              { step: '04', title: 'Books slot + sends SMS', active: true },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className={`rounded-[6px] p-5 min-h-[116px] flex flex-col justify-between transition-colors ${
+                  item.active
+                    ? 'bg-accent text-white'
+                    : 'bg-white/[0.05] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.10)] text-white'
+                }`}
+              >
+                <span
+                  className={`tabular-nums text-xs tracking-[0.08em] ${
+                    item.active ? 'text-white/85' : 'text-white/45'
+                  }`}
+                >
+                  {item.step}
+                </span>
+                <p className="text-lg md:text-xl font-medium tracking-[-0.025em] leading-snug">
+                  {item.title}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Embedded Cinema Loom Video Frame */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: EASE_CINEMA }}
+            className="mt-12 grid grid-cols-1 lg:grid-cols-[1.5fr_0.9fr] gap-8 lg:gap-12 items-center"
+          >
+            <div className="relative aspect-video w-full overflow-hidden rounded-[6px] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_28px_80px_rgba(0,0,0,0.65)]">
+              <iframe
+                src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789"
+                title="AI Voice Receptionist Demo"
+                allowFullScreen
+                loading="lazy"
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <p className="tabular-nums text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white">
+                  &lt; 2 sec
+                </p>
+                <p className="mt-1.5 text-sm text-white/55">
+                  Calendar check, slot confirmation, and SMS dispatch in real time.
+                </p>
+              </div>
+              <div className="border-t border-white/10 pt-6">
+                <p className="tabular-nums text-4xl md:text-5xl font-medium tracking-[-0.04em] text-white">
+                  99 / 100
+                </p>
+                <p className="mt-1.5 text-sm text-white/55">
+                  Hand-coded static websites without WordPress or page-builder bloat.
+                </p>
+              </div>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setDemoModalOpen(true)}
+                  className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/20 text-sm font-medium text-white transition-colors"
+                >
+                  <Play size={13} weight="fill" className="text-accent" />
+                  <span>Expand player</span>
+                </button>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full border border-white/15 hover:border-white/50 text-sm font-medium text-white/80 hover:text-white transition-colors"
+                >
+                  <span>Full specs</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
+            </div>
           </motion.div>
         </div>
-
-        {/* Visual System Flowchart Diagram */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.25, 1, 0.5, 1] }}
-          className="w-full max-w-3xl mt-16 bg-canvas-elevated border border-hairline rounded-md floating-shadow overflow-hidden flex flex-col text-left"
-        >
-          {/* Header Panel */}
-          <div className="h-10 bg-canvas border-b border-hairline flex items-center justify-between px-4">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-mute" />
-              <span className="text-xs text-mute font-mono tracking-wide uppercase">// AUTOMATION FLOWPIPELINE</span>
-            </div>
-            <span className="text-xs text-link font-mono flex items-center gap-1">
-              <span className="w-1.5 h-1.5 bg-link rounded-full animate-ping" />
-              ACTIVE SYSTEM
-            </span>
-          </div>
-
-          {/* Flowchart Nodes */}
-          <div className="p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 bg-canvas-elevated">
-            {/* Node 1: Customer Call */}
-            <div className="w-full md:w-1/3 bg-canvas border border-hairline rounded-sm p-5 whisper-shadow text-center flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-hairline-soft border border-hairline flex items-center justify-center text-ink mb-3">
-                <svg className="w-5 h-5 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </div>
-              <h4 className="typography-label-sm text-ink font-semibold mb-1">1. Customer Call</h4>
-              <p className="text-xs text-mute font-sans leading-relaxed">
-                Patient calls practice phone lines. Caught instantly by AI.
-              </p>
-            </div>
-
-            {/* Connection Arrow 1 */}
-            <div className="hidden md:flex flex-col items-center justify-center text-mute select-none px-2">
-              <svg className="w-6 h-6 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </div>
-            <div className="flex md:hidden flex-col items-center justify-center text-mute select-none py-1 animate-pulse">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </div>
-
-            {/* Node 2: AI Voice Router */}
-            <div className="w-full md:w-1/3 bg-canvas border border-hairline rounded-sm p-5 whisper-shadow text-center flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-link-soft/20 border border-hairline flex items-center justify-center text-link mb-3">
-                <svg className="w-5 h-5 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                  <line x1="12" y1="19" x2="12" y2="22" />
-                </svg>
-              </div>
-              <h4 className="typography-label-sm text-ink font-semibold mb-1">2. AI Voice Assistant</h4>
-              <p className="text-xs text-mute font-sans leading-relaxed">
-                Processes questions and intent using low-latency LLMs.
-              </p>
-            </div>
-
-            {/* Connection Arrow 2 */}
-            <div className="hidden md:flex flex-col items-center justify-center text-mute select-none px-2">
-              <svg className="w-6 h-6 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </div>
-            <div className="flex md:hidden flex-col items-center justify-center text-mute select-none py-1 animate-pulse">
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </div>
-
-            {/* Node 3: Calendar Sync */}
-            <div className="w-full md:w-1/3 bg-canvas border border-hairline rounded-sm p-5 whisper-shadow text-center flex flex-col items-center">
-              <div className="w-10 h-10 rounded-full bg-hairline-soft border border-hairline flex items-center justify-center text-green-500 mb-3">
-                <svg className="w-5 h-5 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
-              </div>
-              <h4 className="typography-label-sm text-ink font-semibold mb-1">3. Automated Sync</h4>
-              <p className="text-xs text-mute font-sans leading-relaxed">
-                Books appointment directly to calendar and triggers SMS alerts.
-              </p>
-            </div>
-          </div>
-        </motion.div>
       </section>
 
-      {/* VIDEO DEMO SECTION */}
-      <section className="bg-canvas py-20 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-4xl text-center">
-          <p className="typography-mono-eyebrow text-mute mb-3">// Demonstration</p>
-          <h2 className="font-sans typography-heading-lg text-ink font-semibold mb-6">
-            See the AI receptionist in action
-          </h2>
-          <p className="typography-body-md text-body mb-10 max-w-xl mx-auto leading-relaxed">
-            Watch this quick walkthrough to see how the voice agent answers customer calls, answers FAQs, and books appointments automatically.
-          </p>
-          
-          {/* Browser Mockup */}
-          <div className="bg-canvas border border-hairline rounded-md overflow-hidden floating-shadow mx-auto max-w-[760px] text-left">
-            <div className="h-10 bg-canvas-elevated border-b border-hairline flex items-center px-4 justify-between">
-              <div className="flex items-center gap-1.5 w-1/4">
-                <span className="w-2 h-2 rounded-full bg-red-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-              </div>
-              <div className="bg-canvas border border-hairline rounded-sm text-[10px] text-mute font-mono px-3 py-1 w-2/4 text-center select-none truncate">
-                https://api.mobashir.ali/demo_receptionist
-              </div>
-              <div className="w-1/4" />
-            </div>
-            <div 
-              dangerouslySetInnerHTML={{
-                __html: `<div style="position: relative; padding-bottom: 64.98194945848375%; height: 0;"><iframe src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>`
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES TEASER SECTION */}
-      <section className="bg-canvas py-20 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <p className="typography-mono-eyebrow text-mute mb-3">// Services</p>
-              <h2 className="font-sans typography-heading-lg text-ink font-semibold">
-                What I Build
-              </h2>
-            </div>
-            <Link
-              to="/services"
-              className="text-link hover:text-link-deep transition-colors typography-body-md font-medium mt-4 md:mt-0 inline-flex items-center gap-1"
+      {/* 4. SELECTED WORK RULED INDEX WITH BACKGROUND HOVER PREVIEW */}
+      <section className="relative overflow-hidden bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        {/* Background scene image fading in from the right */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          {featuredWork.map((proj, idx) => (
+            <div
+              key={proj.slug}
+              className={`absolute inset-0 transition-opacity duration-700 ease-cinema ${
+                hoveredWork === idx ? 'opacity-100' : 'opacity-0'
+              }`}
             >
-              View all services <span>→</span>
-            </Link>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow">
-              <h3 className="typography-heading-md text-ink font-semibold mb-3">AI Receptionist</h3>
-              <p className="typography-body-md text-body mb-6">
-                Voice agents that answer practice calls 24/7, answer common questions, and book scheduling slots directly into your CRM.
-              </p>
-              <Link to="/services" className="text-link hover:underline typography-body-md font-medium">
-                Learn more
-              </Link>
+              <img
+                src={proj.imagePng}
+                alt=""
+                aria-hidden="true"
+                className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.38] saturate-[0.8] mmh-scene-img ${
+                  hoveredWork === idx ? 'scale-100' : 'scale-[1.06]'
+                }`}
+              />
             </div>
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow">
-              <h3 className="typography-heading-md text-ink font-semibold mb-3">Custom Websites</h3>
-              <p className="typography-body-md text-body mb-6">
-                Fast, responsive static websites built specifically for dentists, lawyers, and local businesses to maximize visitor conversion.
-              </p>
-              <Link to="/services" className="text-link hover:underline typography-body-md font-medium">
-                Learn more
-              </Link>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
 
-      {/* PORTFOLIO TEASER SECTION */}
-      <section className="bg-canvas py-20 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-7xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <p className="typography-mono-eyebrow text-mute mb-3">// Portfolio</p>
-              <h2 className="font-sans typography-heading-lg text-ink font-semibold">
-                Featured Case Studies
-              </h2>
-            </div>
+        <div
+          className="relative z-10 mx-auto max-w-[1240px]"
+          onPointerLeave={() => setHoveredWork(-1)}
+        >
+          <div className="mb-12 max-w-[40ch]">
+            <h2 className="display-section text-white text-balance">
+              Systems and sites shipped for real clients.
+            </h2>
+            <p className="mt-4 text-base text-white/60 leading-relaxed">
+              Hover any row to preview. Click to inspect the case study.
+            </p>
+          </div>
+
+          <ul className="border-t border-white/12">
+            {featuredWork.map((proj, idx) => (
+              <li key={proj.slug} className="border-b border-white/12">
+                <button
+                  type="button"
+                  onPointerEnter={() => setHoveredWork(idx)}
+                  onFocus={() => setHoveredWork(idx)}
+                  onClick={() => setActiveCaseStudy(proj)}
+                  className="group w-full py-4 md:py-5 flex items-baseline justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className="display-row text-white/85 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
+                    {proj.name}
+                  </span>
+                  <span className="shrink-0 flex items-center gap-3">
+                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/80">
+                      {proj.workTag}
+                    </span>
+                    <span className="text-xs sm:text-sm text-white/55 inline-flex items-center gap-1 tabular-nums">
+                      <span>{proj.metric}</span>
+                      <ArrowUpRight size={13} className="opacity-70 group-hover:opacity-100" />
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               to="/portfolio"
-              className="text-link hover:text-link-deep transition-colors typography-body-md font-medium mt-4 md:mt-0 inline-flex items-center gap-1"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/25 hover:border-white text-sm font-medium text-white transition-colors"
             >
-              See all case studies <span>→</span>
+              <span>All 10 projects</span>
+              <ArrowRight size={14} />
             </Link>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* RentDivider Teaser */}
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow flex flex-col justify-between">
-              <div>
-                <span className="typography-mono-eyebrow text-mute text-[10px]">LIVE SAAS PROJECT</span>
-                <div className="w-full h-40 overflow-hidden rounded-sm border border-hairline my-4 bg-canvas">
-                  <picture>
-                    <source srcSet="/portfolio/rentdivider.webp" type="image/webp" />
-                    <img
-                      src="/portfolio/rentdivider.png"
-                      alt="RentDivider Screenshot"
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
-                    />
-                  </picture>
-                </div>
-                <h3 className="typography-heading-md text-ink font-semibold mb-3">RentDivider</h3>
-                <p className="typography-body-md text-body mb-6">
-                  An algorithm-based helper that calculates how roommates should split rent fairly based on room sizes and facilities.
-                </p>
-              </div>
-              <Link to="/portfolio" className="text-link hover:underline typography-body-md font-medium mt-auto">
-                View project details
-              </Link>
-            </div>
-
-            {/* Good Day Sweets & Bakers Teaser */}
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow flex flex-col justify-between">
-              <div>
-                <span className="typography-mono-eyebrow text-mute text-[10px]">CLIENT E-COMMERCE</span>
-                <div className="w-full h-40 overflow-hidden rounded-sm border border-hairline my-4 bg-canvas">
-                  <picture>
-                    <source srcSet="/portfolio/goodday-v2.png" />
-                    <img
-                      src="/portfolio/goodday-v2.png"
-                      alt="Good Day Sweets & Bakers Screenshot"
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
-                    />
-                  </picture>
-                </div>
-                <h3 className="typography-heading-md text-ink font-semibold mb-3">Good Day Sweets & Bakers</h3>
-                <p className="typography-body-md text-body mb-6">
-                  A modern online catalog and ordering system for a premium sweets and artisan bakery in Gorakhpur, integrated with WhatsApp booking.
-                </p>
-              </div>
-              <Link to="/portfolio" className="text-link hover:underline typography-body-md font-medium mt-auto">
-                View project details
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* CTA BAND */}
-      <section className="bg-canvas text-ink py-20 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-4xl text-center flex flex-col items-center">
-          <p className="typography-mono-eyebrow text-mute mb-5">// Work with me</p>
-          <h2 className="font-sans typography-heading-lg md:text-5xl text-ink font-semibold">
-            Ready to automate your small business?
+      {/* 5. MINIMAL CLOSING CALL TO ACTION */}
+      <section className="relative bg-black border-t border-white/10 py-24 md:py-32 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px] flex flex-col items-start">
+          <h2 className="display-section text-white max-w-[15ch] text-balance">
+            Ready to stop missing calls?
           </h2>
-          <p className="typography-body-lg text-body max-w-xl mt-4">
-            Book a 20-minute strategy session with me to see how we can set up custom receptionists or deploy a fast-loading website.
+          <p className="mt-5 max-w-[46ch] text-base md:text-lg text-white/65 leading-relaxed">
+            Book a 20-minute call to test the AI voice agent and review your current site speed.
           </p>
           <div className="mt-8">
-            <Link
-              to="/contact"
-              className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-lg rounded-pill px-8 py-3.5 transition-colors font-medium border border-primary"
-            >
-              Book a Strategy Call
-            </Link>
+            <RollButton label="Book a call" href={CALENDLY_URL} />
           </div>
         </div>
       </section>
+
+      <ExploreOverlay
+        open={exploreState.open}
+        initialTab={exploreState.tab}
+        initialServiceIndex={exploreState.serviceIndex}
+        onClose={() => setExploreState((s) => ({ ...s, open: false }))}
+      />
+      <CaseStudyDrawer
+        project={activeCaseStudy}
+        onClose={() => setActiveCaseStudy(null)}
+        backLabel="Back home"
+      />
+      <LoomTheaterModal open={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
     </>
   )
 }

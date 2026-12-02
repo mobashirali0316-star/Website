@@ -1,186 +1,288 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Check, Play } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
+import { FAQS, SERVICES } from '../data/siteData.js'
+import { LoomTheaterModal, RollButton } from '../components/MotionPrimitives.jsx'
+
+const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
 export default function ServicesPage() {
+  const reduce = useReducedMotion()
+  const { hash } = useLocation()
+  const [openFaq, setOpenFaq] = useState(0)
+  const [demoOpen, setDemoOpen] = useState(false)
+
+  useEffect(() => {
+    if (!hash) return
+    const target = document.getElementById(hash.replace('#', ''))
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 80)
+    }
+  }, [hash])
+
   return (
     <>
-      <SEO 
-        title="Services & Systems" 
-        description="Explore concrete digital automation systems: custom AI receptionist agents and speed-optimized, high-converting local websites."
+      <SEO
+        title="Services & Systems"
+        description="Custom AI voice receptionists and sub-second hand-coded websites built for US dental clinics and local businesses."
       />
 
-      <section className="bg-canvas py-24 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-5xl">
-          {/* Header */}
-          <div className="mb-16 text-left">
-            <p className="typography-mono-eyebrow text-mute mb-3">// Services</p>
-            <h1 className="font-sans typography-heading-lg md:text-5xl text-ink font-semibold">
-              Concrete business systems, zero fluff.
-            </h1>
-            <p className="typography-body-lg text-body mt-4 max-w-2xl">
-              I specialize in designing and deploying two core systems that solve the most common small business bottlenecks: missed calls and low website conversions.
-            </p>
-          </div>
+      {/* Header */}
+      <section className="bg-black pt-16 pb-14 md:pt-24 md:pb-20 px-5 sm:px-8 border-b border-white/10">
+        <div className="mx-auto max-w-[1240px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+            Systems
+          </p>
+          <h1 className="display-section text-white max-w-[16ch] text-balance">
+            Concrete business systems, zero fluff.
+          </h1>
+          <p className="mt-5 max-w-[54ch] text-base md:text-lg text-white/65 leading-relaxed">
+            Two core systems engineered to eliminate the biggest local practice bottlenecks: missed calls and slow-loading websites.
+          </p>
+        </div>
+      </section>
 
-          {/* Detailed Services Grid */}
-          <div className="grid gap-12">
-            {/* Service 1: AI Receptionist */}
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-8 whisper-shadow grid md:grid-cols-12 gap-8 items-start">
-              <div className="md:col-span-7">
-                <span className="typography-mono-eyebrow text-link bg-link-soft/40 px-2 py-0.5 rounded-sm">AI AUTOMATION</span>
-                <h2 className="typography-heading-md text-ink font-semibold mt-4 mb-4">AI Voice & Chat Receptionist</h2>
-                <p className="typography-body-md text-body leading-relaxed mb-6">
-                  Every missed call is a missed customer. I train custom AI agents to act as your office receptionists. They answer practice phone calls in natural voices, respond to patient questions about your services/hours/policies, and book open slots directly into your calendar.
-                </p>
-                <ul className="text-sm text-body space-y-3 font-sans list-disc list-inside mb-6">
-                  <li>Runs 24/7 to catch after-hours inquiries and emergency bookings</li>
-                  <li>Directly syncs appointments into your scheduling software (Calendly, CRM)</li>
-                  <li>Sends instant follow-up SMS messages with booking confirmations</li>
-                  <li>No extra phone line equipment or staffing overhead required</li>
-                </ul>
-              </div>
-              <div className="md:col-span-5 bg-canvas border border-hairline rounded-md p-5 font-mono text-xs text-mute space-y-3">
-                <p className="text-ink">// receptionist-schema.json</p>
-                <div className="space-y-1">
-                  <p><span className="text-cyan">"activeHours"</span>: <span className="text-link">"24/7/365"</span>,</p>
-                  <p><span className="text-cyan">"voiceProcessing"</span>: <span className="text-link">"low-latency"</span>,</p>
-                  <p><span className="text-cyan">"bookingSystem"</span>: <span className="text-link">"api-integrated"</span>,</p>
-                  <p><span className="text-cyan">"smsAlertOnSuccess"</span>: <span className="text-link">true</span></p>
-                </div>
-              </div>
-            </div>
-
-            {/* Service 2: Custom Websites */}
-            <div className="bg-canvas-elevated border border-hairline rounded-md p-8 whisper-shadow grid md:grid-cols-12 gap-8 items-start">
-              <div className="md:col-span-7">
-                <span className="typography-mono-eyebrow text-violet bg-violet-soft/30 px-2 py-0.5 rounded-sm">WEB DEVELOPMENT</span>
-                <h2 className="typography-heading-md text-ink font-semibold mt-4 mb-4">Speed & SEO Optimized Websites</h2>
-                <p className="typography-body-md text-body leading-relaxed mb-6">
-                  Many business websites look decent but load slowly and fail to convert traffic. I code custom websites by hand without bulky templates. They are optimized for maximum page speed (critical for Google rankings) and structured layout flows to guide visitors into calling or booking.
-                </p>
-                <ul className="text-sm text-body space-y-3 font-sans list-disc list-inside mb-6">
-                  <li>Static-rendered frontend to ensure sub-second page loads</li>
-                  <li>Responsive layout design optimized for mobile bookings</li>
-                  <li>Clean semantic HTML and local SEO structure to rank on search results</li>
-                  <li>Zero bloated page builders, plugins, or security vulnerabilities</li>
-                </ul>
-              </div>
-              <div className="md:col-span-5 bg-canvas border border-hairline rounded-md p-5 font-mono text-xs text-mute space-y-2">
-                <p className="text-ink">// Lighthouse Performance Logs</p>
-                <p className="text-green-600">✓ Page Speed: 99/100</p>
-                <p className="text-green-600">✓ Mobile Responsiveness: 100/100</p>
-                <p className="text-green-600">✓ Search Engine Indexing: 100/100</p>
-                <p className="text-green-600">✓ Accessibility Compliance: 100/100</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Interactive Demo Video Walkthrough */}
-          <div className="mt-16 bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow">
-            <span className="typography-mono-eyebrow text-mute">// LIVE DEMO</span>
-            <h2 className="typography-heading-md text-ink font-semibold mt-2 mb-4">AI Receptionist Demonstration</h2>
-            <p className="typography-body-md text-body mb-8 max-w-2xl">
-              Watch how the voice agent answers customer calls, handles dental clinic bookings, and syncs calendar entries automatically in this 3-minute video walkthrough.
-            </p>
-            
-            {/* Browser Mockup */}
-            <div className="bg-canvas border border-hairline rounded-md overflow-hidden floating-shadow mx-auto max-w-[760px]">
-              <div className="h-10 bg-canvas-elevated border-b border-hairline flex items-center px-4 justify-between">
-                <div className="flex items-center gap-1.5 w-1/4">
-                  <span className="w-2 h-2 rounded-full bg-red-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
-                </div>
-                
-                <div className="bg-canvas border border-hairline rounded-sm text-[10px] text-mute font-mono px-3 py-1 w-2/4 text-center select-none truncate">
-                  https://api.mobashir.ali/demo_receptionist
-                </div>
-                
-                <div className="w-1/4" />
-              </div>
-
-               {/* Loom Video Frame */}
-               <div 
-                 dangerouslySetInnerHTML={{
-                   __html: `<div style="position: relative; padding-bottom: 64.98194945848375%; height: 0;"><iframe src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe></div>`
-                 }}
-               />
-            </div>
-          </div>
-
-          {/* Deep Dive SEO Optimization Copy Section */}
-          <div className="mt-20 border-t border-hairline pt-16">
-            <span className="typography-mono-eyebrow text-mute">// DEEP DIVE & SEO</span>
-            <h2 className="font-sans typography-heading-lg text-ink font-semibold mt-3 mb-8">
-              Why Local Businesses are Migrating to Voice AI and Hand-Coded Web Systems
-            </h2>
-            
-            <div className="grid gap-8 md:grid-cols-2 typography-body-md text-body leading-relaxed font-sans text-left">
-              <div className="space-y-6">
-                <div>
-                  <h3 className="typography-label-md text-ink font-semibold mb-2">
-                    What is an AI Receptionist & What Bottleneck Does It Solve?
-                  </h3>
-                  <p>
-                    For service firms, every missed call is directly equal to missed revenue. When dental clinics, law practices, or local contractors are in appointments or busy handling operations, incoming calls routinely go to voicemail. Statistics show that over 60% of callers hang up rather than leave a message.
-                  </p>
-                  <p className="mt-3">
-                    Deploying an <strong className="text-ink">AI receptionist for small business</strong> transforms this bottleneck. Acting as a <strong className="text-ink">24/7 call answering service</strong>, the conversational voice agent answers calls immediately with zero latency. It speaks in a natural, warm, custom voice, explains your capabilities/FAQs, and captures customer contact logs. Callers get immediate attention, preventing them from dialing your local competitors.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="typography-label-md text-ink font-semibold mb-2">
-                    Seamless Integrations with Scheduling & CRMs
-                  </h3>
-                  <p>
-                    A voice answering service is only useful if it integrates with your daily schedule. Our voice agents don't just speak—they act. By syncing directly via APIs into tools like Calendly, Acuity, or custom clinic management platforms, the AI checks open slots on your live calendar, shares availability options with the caller, books their selection, and updates your CRM instantly.
-                  </p>
-                  <p className="mt-3">
-                    After the appointment is synced, the system automatically fires off a confirmation SMS alert containing booking details and rescheduling links. This ensures your desk staff lands at the office with a fully synced, confirmed calendar of bookings without lifting a finger.
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="typography-label-md text-ink font-semibold mb-2">
-                    What "Custom Website" Truly Means for Speed and SEO
-                  </h3>
-                  <p>
-                    Most agency websites rely on heavy builders (like WordPress, Elementor, Wix, or Squarespace) loaded down with third-party plugins. While easy to drag and drop, these architectures create heavy load delays, causing visitors to bounce and lowering your rankings on search engines.
-                  </p>
-                  <p className="mt-3">
-                    When we build a <strong className="text-ink">custom website for local business</strong>, we hand-code the site layout from scratch using lightweight, static React frameworks. By removing database roundtrips and compiling the site to flat assets, pages load instantly (under 1 second). This gives you perfect Google Lighthouse scores (99+/100) and native local SEO optimization built into the semantic HTML markup, ensuring search engine indexing crawlers rank your practice higher.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="typography-label-md text-ink font-semibold mb-2">
-                    Who Is This Solution Designed For?
-                  </h3>
-                  <p>
-                    These integrations are built explicitly for local service offices and solo practitioners. Dental clinics, legal practices, medical specialists, real estate brokerages, and local trades rely heavily on phone inquiries to grow. If your daily operations suffer from staff scheduling overhead or missed lead calls, migrating to automated answering agents and a high-performance custom website is the fastest way to scale conversions.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick CTA */}
-          <div className="mt-16 text-center">
-            <a
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-active-scale bg-primary hover:bg-ink/90 text-on-primary typography-button-lg rounded-pill px-8 py-3.5 transition-colors font-medium inline-block border border-primary"
+      {/* Core Service Blocks */}
+      <section className="bg-[#030305] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px] divide-y divide-white/10">
+          {SERVICES.map((svc, idx) => (
+            <motion.article
+              key={svc.id}
+              id={svc.id}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.65, ease: EASE_CINEMA }}
+              className="py-16 md:py-24 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center scroll-mt-20"
             >
-              Book a Setup Demo
-            </a>
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="tabular-nums text-xs font-semibold tracking-[0.12em] text-accent">
+                    {svc.index} / 03
+                  </span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
+                    {svc.ghost}
+                  </span>
+                </div>
+
+                <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.04em] leading-[1.02] text-white">
+                  {svc.title}
+                </h2>
+                <p className="mt-4 max-w-[52ch] text-base md:text-lg text-white/70 leading-relaxed">
+                  {svc.heroSub}
+                </p>
+
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-white/10 pt-7">
+                  {svc.specs.map((spec) => (
+                    <div key={spec.code}>
+                      <span className="tabular-nums text-sm font-medium text-accent">
+                        {spec.code}
+                      </span>
+                      <h3 className="mt-2 text-base font-medium text-white">{spec.title}</h3>
+                      <p className="mt-1.5 text-sm text-white/55 leading-relaxed">{spec.detail}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-8 pt-6 border-t border-white/10">
+                  {svc.stats.map((st) => (
+                    <div key={st.label}>
+                      <p className="tabular-nums text-2xl md:text-3xl font-medium tracking-[-0.03em] text-white">
+                        {st.value}
+                      </p>
+                      <p className="mt-1 text-xs text-white/50">{st.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative overflow-hidden rounded-[6px] border border-white/12 bg-black aspect-[4/3] lg:aspect-[4/4.4]">
+                <img
+                  src={svc.image}
+                  alt={svc.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover opacity-90"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25"
+                />
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs text-white/75">
+                    {idx === 0
+                      ? 'activeHours: 24/7/365'
+                      : idx === 1
+                        ? 'lighthouse: 99/100'
+                        : 'ownership: 100% custom'}
+                  </span>
+                  {idx === 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setDemoOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-3.5 py-1.5 text-xs font-semibold hover:bg-white/90 transition-colors"
+                    >
+                      <Play size={11} weight="fill" />
+                      <span>Watch demo</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </section>
+
+      {/* Embedded Video Walkthrough */}
+      <section className="bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1120px]">
+          <div className="max-w-[44ch] mb-10">
+            <h2 className="display-section text-white text-balance">
+              AI Receptionist Walkthrough
+            </h2>
+            <p className="mt-4 text-base text-white/65 leading-relaxed">
+              Watch the voice agent answer customer calls, handle dental clinic bookings, and sync calendar entries in real time.
+            </p>
+          </div>
+
+          <div className="relative aspect-video w-full overflow-hidden rounded-[6px] border border-white/15 bg-black shadow-[0_32px_96px_rgba(0,0,0,0.75)]">
+            <iframe
+              src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789"
+              title="AI Receptionist Loom Walkthrough"
+              allowFullScreen
+              loading="lazy"
+              className="absolute inset-0 h-full w-full border-0"
+            />
           </div>
         </div>
       </section>
+
+      {/* Editorial Deep Dive & Local SEO Value */}
+      <section className="bg-[#030305] border-t border-white/10 py-20 md:py-24 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <h2 className="text-2xl md:text-4xl font-medium tracking-[-0.035em] text-white max-w-[26ch] mb-12">
+            Why local businesses migrate to voice AI and hand-coded web systems
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 text-[15px] text-white/65 leading-relaxed">
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Eliminating missed calls after hours
+                </h3>
+                <p>
+                  When dental clinics, medical offices, or contractors are with patients, incoming calls go to voicemail, where over 60% of callers hang up without leaving a message. An AI receptionist answers immediately in natural voice, answers practice FAQs, and captures caller intent before they dial a competitor.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Direct scheduling and SMS confirmation
+                </h3>
+                <p>
+                  Voice systems connect directly via API into Calendly, Acuity, or clinic CRM calendars. The agent checks open slots, books the appointment, updates your dashboard, and sends an instant confirmation SMS in under 2 seconds.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Why custom React and Astro beat page builders
+                </h3>
+                <p>
+                  WordPress, Elementor, and Wix templates carry heavy plugin overhead and slow server roundtrips that drop mobile conversions. Hand-coded static builds ship flat assets that load in under 1 second, achieving 99+ Google Lighthouse scores and clean local SEO indexing.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-medium text-white mb-2">
+                  Delivered with full ownership
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {[
+                    'Custom sites delivered within 2 to 3 weeks',
+                    'AI voice agents trained and live within 14 days',
+                    'Full frontend codebase ownership with zero recurring page-builder fees',
+                  ].map((pt) => (
+                    <li key={pt} className="flex items-start gap-2.5 text-white/75">
+                      <Check size={16} weight="bold" className="text-accent mt-1 shrink-0" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky FAQ Block (MMH sp-faq-grid pattern) */}
+      <section className="bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px] grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-10 md:gap-16 items-start">
+          <div className="md:sticky md:top-24">
+            <h2 className="display-section text-white max-w-[10ch] text-balance">
+              Before you <em className="not-italic text-accent">book a call.</em>
+            </h2>
+            <div className="mt-7">
+              <RollButton label="Book a call" href={CALENDLY_URL} />
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx
+              return (
+                <div
+                  key={item.question}
+                  className={`rounded-xl transition-colors ${
+                    isOpen
+                      ? 'bg-white/[0.07] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14),inset_3px_0_0_#4d6bff]'
+                      : 'bg-white/[0.035] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)] hover:bg-white/[0.055]'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-4 px-5 py-4 text-left"
+                  >
+                    <span className="tabular-nums text-xs font-semibold tracking-[0.08em] text-accent">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-base md:text-lg font-medium tracking-[-0.02em] text-white">
+                      {item.question}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`relative h-8 w-8 rounded-full transition-all duration-300 ${
+                        isOpen
+                          ? 'bg-accent text-white rotate-180'
+                          : 'shadow-[inset_0_0_0_1px_rgba(255,255,255,0.28)] text-white'
+                      }`}
+                    >
+                      <span className="absolute left-2.5 top-[15px] h-[2px] w-3 bg-current rounded-full" />
+                      <span
+                        className={`absolute left-2.5 top-[15px] h-[2px] w-3 bg-current rounded-full transition-transform duration-300 ${
+                          isOpen ? 'rotate-0' : 'rotate-90'
+                        }`}
+                      />
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 pl-[52px]">
+                      <p className="text-sm md:text-base text-white/70 leading-relaxed max-w-[58ch]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <LoomTheaterModal open={demoOpen} onClose={() => setDemoOpen(false)} />
     </>
   )
 }

@@ -1,110 +1,155 @@
 import { Link } from 'react-router-dom'
-import { EMAIL, BRAND, LINKEDIN_URL, GITHUB_URL } from '../constants.js'
+import { ArrowUpRight } from '@phosphor-icons/react'
+import { BRAND, CALENDLY_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../constants.js'
+import { PROJECTS, SERVICES } from '../data/siteData.js'
+import { RollButton } from './MotionPrimitives.jsx'
 
 export default function Footer() {
+  const workShortcuts = PROJECTS.slice(0, 7)
+
   return (
-    <footer className="bg-canvas text-body border-t border-hairline pt-16 pb-12 px-6 md:px-8 font-sans">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-hairline">
-          {/* Column 1: Navigation */}
-          <div>
-            <h4 className="typography-label-sm text-ink font-semibold mb-4">Explore</h4>
-            <ul className="flex flex-col gap-2.5">
+    <footer className="relative bg-black text-white border-t border-white/10">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 py-14 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-10 md:gap-x-16 lg:gap-x-24 items-start">
+          {/* Brand & Summary */}
+          <div className="pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-white hover:opacity-85 transition-opacity"
+            >
+              <img src="/favicon.svg" alt="" className="h-6 w-6 rounded-[4px] object-contain" />
+              <span>{BRAND}</span>
+            </Link>
+            <div className="mt-4 space-y-1 text-[16px] text-white/50 leading-snug">
+              <p>AI receptionists and custom websites.</p>
+              <p>For dental clinics and local businesses.</p>
+              <p className="hidden md:block pt-2">
+                <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
+                  {EMAIL}
+                </a>
+              </p>
+            </div>
+            <div className="mt-5 md:hidden">
+              <RollButton label="Book a call" href={CALENDLY_URL} className="w-full" />
+            </div>
+          </div>
+
+          {/* Services */}
+          <nav aria-label="Services" className="pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
+            <h3 className="text-xs md:text-[16px] font-semibold md:font-medium uppercase md:normal-case tracking-[0.14em] md:tracking-[-0.01em] text-white/45 md:text-white mb-4 md:mb-6">
+              Services
+            </h3>
+            <ul className="space-y-3 text-[16px] text-white/55">
+              {SERVICES.map((svc) => (
+                <li key={svc.id}>
+                  <Link to={`/services#${svc.id}`} className="hover:text-white transition-colors">
+                    {svc.shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Clients & Work (2 compact columns on desktop, chips on mobile like MMH) */}
+          <nav aria-label="Work" className="pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
+            <h3 className="text-xs md:text-[16px] font-semibold md:font-medium uppercase md:normal-case tracking-[0.14em] md:tracking-[-0.01em] text-white/45 md:text-white mb-4 md:mb-6">
+              Selected Work
+            </h3>
+            <ul className="flex flex-wrap gap-2 md:grid md:grid-flow-col md:grid-rows-4 md:gap-y-3 md:gap-x-10 text-[14px] md:text-[16px] text-white/75 md:text-white/55">
+              {workShortcuts.map((proj) => (
+                <li key={proj.slug}>
+                  <Link
+                    to={`/portfolio?project=${proj.slug}`}
+                    className="inline-block px-3.5 py-1.5 rounded-full border border-white/15 md:border-0 md:p-0 md:rounded-none hover:text-white transition-colors"
+                  >
+                    {proj.name}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <Link to="/services" className="typography-body-md text-body hover:text-ink transition-colors">
-                  Services
+                <Link
+                  to="/portfolio"
+                  className="inline-block px-3.5 py-1.5 rounded-full border border-white/15 md:border-0 md:p-0 md:rounded-none text-white/90 hover:text-white transition-colors"
+                >
+                  All projects
                 </Link>
               </li>
-              <li>
-                <Link to="/portfolio" className="typography-body-md text-body hover:text-ink transition-colors">
-                  Portfolio
-                </Link>
+            </ul>
+          </nav>
+
+          {/* Connect */}
+          <nav aria-label="Connect">
+            <h3 className="text-xs md:text-[16px] font-semibold md:font-medium uppercase md:normal-case tracking-[0.14em] md:tracking-[-0.01em] text-white/45 md:text-white mb-4 md:mb-6">
+              Connect
+            </h3>
+            <ul className="flex flex-wrap gap-x-6 gap-y-3 md:flex-col md:gap-3 text-[16px] text-white/55">
+              <li className="hidden md:block">
+                <a
+                  href={CALENDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>Book a call</span>
+                  <ArrowUpRight size={13} className="opacity-70" />
+                </a>
               </li>
               <li>
-                <Link to="/faq" className="typography-body-md text-body hover:text-ink transition-colors">
-                  FAQ
-                </Link>
+                <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
+                  Email
+                </a>
               </li>
               <li>
-                <Link to="/about" className="typography-body-md text-body hover:text-ink transition-colors">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={13} className="opacity-70" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={13} className="opacity-70" />
+                </a>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-white transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="typography-body-md text-body hover:text-ink transition-colors">
+                <Link to="/faq" className="hover:text-white transition-colors">
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>
             </ul>
-          </div>
-
-          {/* Column 2: Direct CTAs & Socials */}
-          <div>
-            <h4 className="typography-label-sm text-ink font-semibold mb-4 font-sans">Connect</h4>
-            <ul className="flex flex-col gap-2.5">
-              <li>
-                <a 
-                  href={LINKEDIN_URL} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="typography-body-md text-body hover:text-ink transition-colors inline-flex items-center gap-1.5"
-                >
-                  LinkedIn
-                  <svg className="w-3 h-3 fill-none stroke-current opacity-70" viewBox="0 0 24 24" strokeWidth="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a 
-                  href={GITHUB_URL} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="typography-body-md text-body hover:text-ink transition-colors inline-flex items-center gap-1.5"
-                >
-                  GitHub
-                  <svg className="w-3 h-3 fill-none stroke-current opacity-70" viewBox="0 0 24 24" strokeWidth="2">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${EMAIL}`} className="typography-body-md text-body hover:text-ink transition-colors">
-                  {EMAIL}
-                </a>
-              </li>
-              <li>
-                <Link to="/contact" className="typography-body-md text-body hover:text-ink transition-colors">
-                  Book Strategy Call
-                </Link>
-              </li>
-            </ul>
-          </div>
-          
-          {/* Remaining columns empty to align structure or for descriptions */}
-          <div className="md:col-span-2 text-left md:text-right flex flex-col md:items-end justify-between">
-            <div>
-              <h4 className="typography-label-sm text-ink font-semibold mb-2">{BRAND}</h4>
-              <p className="typography-body-sm text-mute max-w-xs leading-relaxed">
-                Building AI voice receptionists and custom static websites for local small businesses.
-              </p>
-            </div>
-          </div>
+          </nav>
         </div>
 
-        {/* Legal Row at Bottom */}
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-mute">
-          <div className="typography-body-sm">
-            Copyright © {new Date().getFullYear()} {BRAND}. All rights reserved.
-          </div>
-          
-          <div className="flex flex-wrap gap-x-6 gap-y-2 typography-body-sm">
-            <Link to="/privacy-policy" className="hover:text-ink transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-ink transition-colors">Terms & Conditions</Link>
+        {/* Bottom Legal Row */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/40">
+          <p>© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-6">
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-white transition-colors">
+              Terms & Conditions
+            </Link>
           </div>
         </div>
       </div>

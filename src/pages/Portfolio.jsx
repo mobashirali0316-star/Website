@@ -1,216 +1,187 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
+import { CALENDLY_URL } from '../constants.js'
+import { PROJECT_CATEGORIES, PROJECTS } from '../data/siteData.js'
+import { CaseStudyDrawer, RollButton } from '../components/MotionPrimitives.jsx'
 
-const projects = [
-  {
-    type: 'AI CAMPUS MANAGEMENT',
-    title: 'Campus360 AI',
-    description: 'An intelligent classroom and campus resource optimizer for B.Tech students. It helps users find suitable campus resources based on requirements such as classroom capacity, equipment, and availability.',
-    stack: ['AI', 'Campus Management', 'Resource Optimization'],
-    url: 'https://campus360-ai.vercel.app',
-    linkText: 'campus360-ai.vercel.app',
-    imageWebp: '/portfolio/campus360-optimizer.png',
-    imagePng: '/portfolio/campus360-optimizer.png',
-    category: 'AI / Campus Management'
-  },
-  {
-    type: 'LIVE SAAS APP',
-    title: 'RentDivider',
-    description: 'A roommate rent division application that solves the problem of splitting rent fairly. Roommates input details like room square footage, windows, private bathrooms, and walk-in closets, and the system runs an algorithm to compute a fair price distribution.',
-    stack: ['React', 'Tailwind CSS', 'Vite', 'Algorithm splitting'],
-    url: 'https://rentdivider.com',
-    linkText: 'rentdivider.com',
-    imageWebp: '/portfolio/rentdivider.webp',
-    imagePng: '/portfolio/rentdivider.png',
-    category: 'AI & SaaS'
-  },
-  {
-    type: 'UTILITY WEB APP',
-    title: 'Presento | Attendance Tracker',
-    description: 'A clean, intuitive student attendance tracker designed to streamline presence logging, analytics, and group tracking for class coordinators and organizations.',
-    stack: ['Next.js', 'React', 'Firebase', 'Tailwind CSS', 'Recharts'],
-    url: 'https://presentov2.vercel.app/',
-    linkText: 'presentov2.vercel.app',
-    imageWebp: '/portfolio/presento.png',
-    imagePng: '/portfolio/presento.png',
-    category: 'AI & SaaS'
-  },
-  {
-    type: 'DESKTOP AUTOMATION & OCR',
-    title: 'Smart Automated File Organizer',
-    description: 'A cross-platform Python desktop application that automatically monitors folders in real-time, organizes files into categorised directories, extracts rich metadata and OCR text from PDFs and images, and indexes records into a searchable SQLite database.',
-    stack: ['Python', 'Tkinter', 'Watchdog', 'PyMuPDF', 'Tesseract OCR', 'SQLite'],
-    url: 'https://github.com/mobashirali0316-star/smart-file-organizer',
-    linkText: 'github.com/mobashirali0316-star/smart-file-organizer',
-    imageWebp: '/portfolio/smart-file-organizer.png',
-    imagePng: '/portfolio/smart-file-organizer.png',
-    category: 'AI & SaaS'
-  },
-  {
-    type: 'CLIENT WEBSITE',
-    title: 'VK Dental Care',
-    description: 'A high-converting dental practice website optimized for Maxillofacial Surgery and Dental Implants in Bangalore, featuring clean booking call-to-actions, visual treatment cards, and full SEO.',
-    stack: ['React', 'Tailwind CSS', 'Framer Motion', 'SEO Optimization'],
-    url: 'https://vk-dental-blue.vercel.app/',
-    linkText: 'vk-dental-blue.vercel.app',
-    imageWebp: '/portfolio/vk-dental.png',
-    imagePng: '/portfolio/vk-dental.png',
-    category: 'Dental Clinics'
-  },
-  {
-    type: 'CLIENT WEBSITE',
-    title: 'Revive Dental Clinic',
-    description: 'A premium aesthetic dentistry portal for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru. Custom layout optimized for patient intake, smile design gallery, and reviews.',
-    stack: ['React', 'Tailwind CSS', 'Framer Motion', 'Aesthetic Branding'],
-    url: 'https://revive-dental-hazel.vercel.app/',
-    linkText: 'revive-dental-hazel.vercel.app',
-    imageWebp: '/portfolio/revive-dental.png',
-    imagePng: '/portfolio/revive-dental.png',
-    category: 'Dental Clinics'
-  },
-  {
-    type: 'CLIENT WEBSITE',
-    title: 'Kubek Family Dentistry',
-    description: 'Gentle family and cosmetic dentistry site for Downtown Louisville clinic. Optimized for local search discovery, emergency consultation inquiries, and interactive patient resources.',
-    stack: ['Astro', 'Tailwind CSS', 'Framer Motion', 'Markdown Articles'],
-    url: 'https://kubek-denral-care.vercel.app/',
-    linkText: 'kubek-denral-care.vercel.app',
-    imageWebp: '/portfolio/kubek-dental.jpg',
-    imagePng: '/portfolio/kubek-dental.jpg',
-    category: 'Dental Clinics'
-  },
-  {
-    type: 'E-COMMERCE CATALOG',
-    title: 'Good Day Sweets & Bakers',
-    description: 'A modern online catalog and ordering system for a premium sweets and artisan bakery in Gorakhpur. Promotes WhatsApp ordering and showcases visual product collections.',
-    stack: ['React', 'Tailwind CSS', 'WhatsApp API Integration', 'Framer Motion'],
-    url: 'https://goodday-v2-beige.vercel.app/',
-    linkText: 'goodday-v2-beige.vercel.app',
-    imageWebp: '/portfolio/goodday-v2.png',
-    imagePng: '/portfolio/goodday-v2.png',
-    category: 'E-commerce & Web'
-  },
-  {
-    type: 'CORPORATE WEBSITE',
-    title: 'HPGK Infra',
-    description: "Corporate portal for India's trusted infrastructure development and civil construction company, showcasing 250+ projects, machinery fleet specs, and safety audit charts.",
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'Precision Layouts'],
-    url: 'https://infra-script-studio.vercel.app/',
-    linkText: 'infra-script-studio.vercel.app',
-    imageWebp: '/portfolio/hpgk.png',
-    imagePng: '/portfolio/hpgk.png',
-    category: 'Corporate & Real Estate'
-  },
-  {
-    type: 'REAL ESTATE PORTAL',
-    title: 'Arbit Infratel',
-    description: 'A RERA-registered real estate developer portal in Gorakhpur. Displays commercial and residential property options with location maps, financial tools, and sales query pipelines.',
-    stack: ['React', 'Tailwind CSS', 'Google Maps API', 'Leads Sync'],
-    url: 'https://arbit-infratel-pvt-limited.vercel.app/',
-    linkText: 'arbit-infratel-pvt-limited.vercel.app',
-    imageWebp: '/portfolio/arbit-infratel.png',
-    imagePng: '/portfolio/arbit-infratel.png',
-    category: 'Corporate & Real Estate'
-  }
-]
-
-const categories = ['All', 'AI & SaaS', 'AI / Campus Management', 'Dental Clinics', 'Corporate & Real Estate', 'E-commerce & Web']
+const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
 export default function Portfolio() {
+  const reduce = useReducedMotion()
+  const [searchParams, setSearchParams] = useSearchParams()
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [hoveredIdx, setHoveredIdx] = useState(-1)
+  const [activeProject, setActiveProject] = useState(null)
 
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter(project => project.category === selectedCategory)
+  useEffect(() => {
+    const slug = searchParams.get('project')
+    if (!slug) return
+    const found = PROJECTS.find((p) => p.slug === slug)
+    if (found) setActiveProject(found)
+  }, [searchParams])
+
+  const closeCaseStudy = () => {
+    setActiveProject(null)
+    if (searchParams.has('project')) {
+      setSearchParams({}, { replace: true })
+    }
+  }
+
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === selectedCategory)
 
   return (
     <>
-      <SEO 
-        title="Portfolio & Case Studies" 
-        description="Browse the personal portfolio projects of Mobashir Ali. Including RentDivider, AI products, dental clinic web systems, and real estate portals."
+      <SEO
+        title="Portfolio & Case Studies"
+        description="Browse websites, AI systems, dental clinic portals, and SaaS applications designed and deployed by Mobashir Ali."
       />
 
-      <section className="bg-canvas py-24 px-6 md:px-8 border-b border-hairline flex flex-col items-center">
-        <div className="w-full max-w-5xl">
-          {/* Header */}
-          <div className="mb-12 text-left">
-            <p className="typography-mono-eyebrow text-mute mb-3">// Projects</p>
-            <h1 className="font-sans typography-heading-lg md:text-5xl text-ink font-semibold">
+      {/* Interactive Ruled Directory + Ambient Preview */}
+      <section className="relative min-h-[calc(100dvh-4rem)] overflow-hidden bg-[#030305] pt-14 pb-24 px-5 sm:px-8">
+        {/* Background hover scene */}
+        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+          {filteredProjects.map((proj, idx) => (
+            <div
+              key={proj.slug}
+              className={`absolute inset-0 transition-opacity duration-700 ease-cinema ${
+                hoveredIdx === idx ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <img
+                src={proj.imagePng}
+                alt=""
+                aria-hidden="true"
+                className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.34] saturate-[0.8] mmh-scene-img ${
+                  hoveredIdx === idx ? 'scale-100' : 'scale-[1.06]'
+                }`}
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-[1240px]">
+          <div className="max-w-[46ch] mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Work
+            </p>
+            <h1 className="display-section text-white text-balance">
               Real projects, built with purpose.
             </h1>
-            <p className="typography-body-lg text-body mt-4 max-w-2xl">
-              I believe in building software that is fast, accessible, and solves a real problem. Here are the projects I have designed, coded, and deployed.
+            <p className="mt-4 text-base md:text-lg text-white/65 leading-relaxed">
+              SaaS tools, dental practice portals, and automation pipelines designed, coded, and shipped to production.
             </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 md:gap-3 mb-10 pb-6 border-b border-hairline justify-start">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-sm transition-all duration-200 border ${
-                  selectedCategory === category
-                    ? 'bg-ink text-canvas border-ink shadow-sm'
-                    : 'bg-canvas text-mute border-hairline hover:text-ink hover:border-mute'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          {/* Category Pill Filters */}
+          <div className="flex flex-wrap gap-2 pb-8">
+            {PROJECT_CATEGORIES.map((category) => {
+              const active = selectedCategory === category
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(category)
+                    setHoveredIdx(-1)
+                  }}
+                  className={`h-9 px-4 rounded-full text-xs font-medium tracking-[-0.01em] transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-white text-black'
+                      : 'bg-white/[0.05] text-white/65 hover:text-white border border-white/12'
+                  }`}
+                >
+                  {category}
+                </button>
+              )
+            })}
           </div>
 
-          {/* Projects List Grid */}
-          <motion.div 
-            layout
-            className="grid gap-8 md:grid-cols-2"
+          {/* Interactive Ruled List */}
+          <ul
+            className="border-t border-white/12 mb-16"
+            onPointerLeave={() => setHoveredIdx(-1)}
           >
+            {filteredProjects.map((proj, idx) => (
+              <li key={proj.slug} className="border-b border-white/12">
+                <button
+                  type="button"
+                  onPointerEnter={() => setHoveredIdx(idx)}
+                  onFocus={() => setHoveredIdx(idx)}
+                  onClick={() => setActiveProject(proj)}
+                  className="group w-full py-4 md:py-5 flex items-baseline justify-between gap-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                >
+                  <span className="display-row text-white/85 group-hover:text-white group-hover:translate-x-2 transition-all duration-300 ease-cinema">
+                    {proj.name}
+                  </span>
+                  <span className="shrink-0 flex items-center gap-3">
+                    <span className="hidden sm:inline-block px-3 py-1 rounded-full border border-white/20 text-xs text-white/80">
+                      {proj.workTag}
+                    </span>
+                    <span className="text-xs sm:text-sm text-white/55 inline-flex items-center gap-1 tabular-nums">
+                      <span>{proj.metric}</span>
+                      <ArrowUpRight size={13} className="opacity-70 group-hover:opacity-100" />
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {/* Visual Cards Grid */}
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project, i) => (
-                <motion.div
-                  key={`${project.title}-${i}`}
+              {filteredProjects.map((project) => (
+                <motion.article
+                  key={project.slug}
                   layout
-                  initial={{ opacity: 0, scale: 0.96, y: 15 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: 15 }}
-                  transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-                  className="bg-canvas-elevated border border-hairline rounded-md p-6 md:p-8 whisper-shadow flex flex-col justify-between"
+                  initial={reduce ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduce ? undefined : { opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.35, ease: EASE_CINEMA }}
+                  className="group relative flex flex-col justify-between rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.1)] p-6 md:p-7 hover:bg-white/[0.06] transition-colors"
                 >
                   <div>
-                    <div className="flex justify-between items-center mb-6">
-                      <span className="typography-mono-eyebrow text-mute text-[10px]">
+                    <div className="flex items-center justify-between gap-3 mb-4">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
                         {project.type}
                       </span>
-                      <span className="w-2 h-2 rounded-full bg-link" />
+                      <span className="tabular-nums text-xs text-white/50">{project.metric}</span>
                     </div>
 
-                    {/* Card Preview Image */}
-                    <div className="w-full h-48 overflow-hidden rounded-sm border border-hairline mb-6 bg-canvas">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className="block w-full overflow-hidden rounded-[6px] border border-white/10 bg-black mb-5 text-left"
+                    >
                       <picture>
                         <source srcSet={project.imageWebp} />
                         <img
                           src={project.imagePng}
-                          alt={`${project.title} Screenshot`}
+                          alt={`${project.name} preview`}
                           loading="lazy"
-                          className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
+                          className="h-52 w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
                         />
                       </picture>
-                    </div>
+                    </button>
 
-                    <h2 className="typography-heading-md text-ink font-semibold mb-3">
-                      {project.title}
+                    <h2 className="text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
+                      {project.name}
                     </h2>
-                    <p className="typography-body-md text-body mb-6 leading-relaxed">
+                    <p className="mt-2.5 text-sm text-white/65 leading-relaxed">
                       {project.description}
                     </p>
 
-                    {/* Tech stack badges */}
-                    <div className="flex flex-wrap gap-1.5 mb-8">
+                    <div className="mt-5 flex flex-wrap gap-1.5">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[10px] text-mute bg-hairline-soft border border-hairline px-2 py-0.5 rounded-sm"
+                          className="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 font-mono text-[11px] text-white/70"
                         >
                           {tech}
                         </span>
@@ -218,40 +189,49 @@ export default function Portfolio() {
                     </div>
                   </div>
 
-                  {/* Live Link */}
-                  <div className="border-t border-hairline pt-4 mt-auto">
+                  <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setActiveProject(project)}
+                      className="text-sm font-medium text-white hover:text-accent transition-colors"
+                    >
+                      Read case study
+                    </button>
                     <a
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-link hover:text-link-deep transition-colors typography-body-md font-semibold inline-flex items-center gap-1.5"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-white/70 hover:text-white transition-colors truncate"
                     >
-                      <span className="truncate">{project.url.includes('github.com') ? 'GitHub: ' : 'Visit: '}{project.linkText}</span>
-                      <svg className="w-3.5 h-3.5 shrink-0 fill-none stroke-current" viewBox="0 0 24 24" strokeWidth="2">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                        <polyline points="15 3 21 3 21 9" />
-                        <line x1="10" y1="14" x2="21" y2="3" />
-                      </svg>
+                      <span className="truncate">{project.linkText}</span>
+                      <ArrowUpRight size={14} className="shrink-0" />
                     </a>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </AnimatePresence>
-
-            {/* Empty card slot for future work */}
-            <motion.div 
-              layout
-              className="bg-canvas-elevated/50 border border-dashed border-hairline rounded-md p-6 md:p-8 flex flex-col items-center justify-center text-center text-mute min-h-[220px]"
-            >
-              <span className="typography-mono-eyebrow">// FUTURE WORK</span>
-              <p className="typography-body-sm mt-3 max-w-xs leading-relaxed">
-                Currently building custom patient coordinator reception systems. New case studies will be posted here once live.
-              </p>
-            </motion.div>
           </motion.div>
+
+          {/* Bottom Call to Action */}
+          <div className="mt-20 pt-14 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-medium tracking-[-0.03em] text-white">
+                Need a system or site built like these?
+              </h2>
+              <p className="mt-2 text-sm md:text-base text-white/60">
+                Book a quick 20-minute call to review scope and turnaround.
+              </p>
+            </div>
+            <RollButton label="Book a call" href={CALENDLY_URL} />
+          </div>
         </div>
       </section>
+
+      <CaseStudyDrawer
+        project={activeProject}
+        onClose={closeCaseStudy}
+        backLabel="All work"
+      />
     </>
   )
 }
-
