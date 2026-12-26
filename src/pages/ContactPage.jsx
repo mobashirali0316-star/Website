@@ -2,7 +2,14 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
-import { CALENDLY_URL, EMAIL, FORMSPREE_ENDPOINT, GITHUB_URL, LINKEDIN_URL } from '../constants.js'
+import {
+  CALENDLY_URL,
+  EMAIL,
+  FORMSPREE_ENDPOINT,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  X_URL,
+} from '../constants.js'
 import { RollButton } from '../components/MotionPrimitives.jsx'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -22,7 +29,7 @@ export default function ContactPage() {
     const trimmedMessage = formData.message.trim()
 
     if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setError('Please complete your name, email address, and project details.')
+      setError('Please complete your name, email address, and website URL or details.')
       return
     }
     if (!EMAIL_PATTERN.test(trimmedEmail)) {
@@ -44,7 +51,7 @@ export default function ContactPage() {
           name: trimmedName,
           email: trimmedEmail,
           message: trimmedMessage,
-          _subject: `New inquiry from ${trimmedName}`,
+          _subject: `New SEO/GEO audit request from ${trimmedName}`,
         }),
       })
 
@@ -69,21 +76,21 @@ export default function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact Mobashir Ali"
-        description="Get in touch with Mobashir Ali about web development or practical AI solutions. Send a message or book a call."
+        title="Contact | Free 3-Point SEO & GEO Audit"
+        description="Send your website URL for a free 3-point Technical SEO, GEO, and AEO teardown or book a 15-minute call with Mobashir Ali."
       />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[1160px]">
-          <div className="mb-14 max-w-[48ch]">
+          <div className="mb-14 max-w-[52ch]">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
               Contact
             </p>
             <h1 className="display-section text-white text-balance">
-              Let&apos;s connect.
+              Get a free 3-point SEO &amp; GEO teardown.
             </h1>
             <p className="mt-4 text-base md:text-lg text-white/75 leading-relaxed">
-              Have a website build, workflow idea, or practical AI question? Send a note below or schedule a quick introductory call.
+              Founders and agencies: drop your website URL below and I will send back three concrete technical SEO, schema, or AI citation fixes. Or book a quick 15-minute call.
             </p>
           </div>
 
@@ -100,17 +107,17 @@ export default function ContactPage() {
                     <Check size={22} weight="bold" />
                   </div>
                   <h2 className="text-2xl font-medium tracking-[-0.03em] text-white">
-                    Message sent
+                    Request received
                   </h2>
-                  <p className="mt-2 text-sm text-white/75 max-w-[40ch] mx-auto">
-                    Thank you for reaching out. Your inquiry has been received and I will reply via email.
+                  <p className="mt-2 text-sm text-white/75 max-w-[42ch] mx-auto">
+                    Thanks for sending your site. I will review it and reply via email with three practical fixes.
                   </p>
                   <button
                     type="button"
                     onClick={() => setSuccess(false)}
                     className="mt-6 text-sm font-medium text-accent hover:underline"
                   >
-                    Send another message
+                    Send another site
                   </button>
                 </motion.div>
               ) : (
@@ -128,14 +135,14 @@ export default function ContactPage() {
                       disabled={submitting}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Your full name"
+                      placeholder="Your name"
                       className="w-full rounded-[6px] bg-black border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
-                      Email address
+                      Work email
                     </label>
                     <input
                       id="email"
@@ -146,14 +153,14 @@ export default function ContactPage() {
                       disabled={submitting}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="you@example.com"
+                      placeholder="you@company.com"
                       className="w-full rounded-[6px] bg-black border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
-                      Project details
+                      Website URL &amp; goals
                     </label>
                     <textarea
                       id="message"
@@ -163,7 +170,7 @@ export default function ContactPage() {
                       disabled={submitting}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell me about your website goals or practical AI workflow idea..."
+                      placeholder="Drop your website URL (e.g. https://yourproduct.com) and let me know if you want a 3-point SEO/GEO teardown or white-label agency support..."
                       className="w-full rounded-[6px] bg-black border border-white/20 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-accent transition-colors resize-none disabled:opacity-60"
                     />
                   </div>
@@ -180,7 +187,7 @@ export default function ContactPage() {
                   <RollButton
                     type="submit"
                     disabled={submitting}
-                    label={submitting ? 'Sending...' : 'Send message'}
+                    label={submitting ? 'Sending...' : 'Request Free 3-Point Audit'}
                     className="w-full"
                   />
                 </form>
@@ -194,12 +201,12 @@ export default function ContactPage() {
                   Direct scheduling
                 </span>
                 <h2 className="mt-3 text-xl font-medium tracking-[-0.025em] text-white">
-                  Book an intro call
+                  Book a 15-Min Call
                 </h2>
                 <p className="mt-2 mb-6 text-sm text-white/75 leading-relaxed">
-                  Pick a time on Calendly to walk through your website goals or explore a practical AI workflow.
+                  Pick a quick slot on Calendly to walk through your site, AI search visibility, or white-label agency needs.
                 </p>
-                <RollButton label="Book a call" href={CALENDLY_URL} className="w-full" />
+                <RollButton label="Book a 15-Min Call" href={CALENDLY_URL} className="w-full" />
               </div>
 
               <div className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-7">
@@ -214,6 +221,15 @@ export default function ContactPage() {
                 </a>
 
                 <div className="mt-5 pt-5 border-t border-white/10 flex flex-wrap gap-5 text-sm text-white/75">
+                  <a
+                    href={X_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                  >
+                    <span>X</span>
+                    <ArrowUpRight size={13} />
+                  </a>
                   <a
                     href={LINKEDIN_URL}
                     target="_blank"

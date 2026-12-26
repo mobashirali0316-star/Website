@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Play, X } from '@phosphor-icons/react'
+import { ArrowRight, ArrowUpRight, X } from '@phosphor-icons/react'
 import { BRAND, CALENDLY_URL } from '../constants.js'
 import { PROJECTS, SERVICES } from '../data/siteData.js'
-import { CaseStudyDrawer, LoomTheaterModal, RollButton } from './MotionPrimitives.jsx'
+import { CaseStudyDrawer, RollButton } from './MotionPrimitives.jsx'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
-const TYPED_LINE_1 = 'Modern web engineering.'
-const TYPED_LINE_2 = 'Practical AI workflows.'
+const TYPED_LINE_1 = 'Technical SEO & indexing.'
+const TYPED_LINE_2 = 'GEO & AEO for AI search.'
 
 export default function ExploreOverlay({
   open,
@@ -23,7 +23,6 @@ export default function ExploreOverlay({
   const [openService, setOpenService] = useState(initialServiceIndex)
   const [hotProject, setHotProject] = useState(-1)
   const [activeCaseStudy, setActiveCaseStudy] = useState(null)
-  const [videoOpen, setVideoOpen] = useState(false)
 
   const servicesTabRef = useRef(null)
   const workTabRef = useRef(null)
@@ -83,7 +82,6 @@ export default function ExploreOverlay({
     if (!open) return undefined
     const onKey = (e) => {
       if (e.key !== 'Escape') return
-      if (videoOpen) return
       if (activeCaseStudy) {
         setActiveCaseStudy(null)
         return
@@ -100,7 +98,7 @@ export default function ExploreOverlay({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open, videoOpen, activeCaseStudy, openService, showIntro, onClose])
+  }, [open, activeCaseStudy, openService, showIntro, onClose])
 
   if (!open) return null
 
@@ -319,16 +317,6 @@ export default function ExploreOverlay({
                 <span className="tabular-nums text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   {selectedService.index} / 03 &nbsp; {selectedService.ghost}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 px-4 py-2 text-sm font-medium text-white transition-colors"
-                >
-                  <span className="w-5 h-5 rounded-full bg-accent text-white inline-flex items-center justify-center">
-                    <Play size={10} weight="fill" />
-                  </span>
-                  <span>Watch walkthrough</span>
-                </button>
               </div>
 
               <h2 className="display-section text-white max-w-[18ch] text-balance">
@@ -405,7 +393,7 @@ export default function ExploreOverlay({
               onPointerLeave={() => setHotProject(-1)}
             >
               <p className="font-medium text-[clamp(1.4rem,2.4vw,2.4rem)] leading-[1.12] tracking-[-0.035em] max-w-[26ch] text-white mb-10 text-balance">
-                Websites, practical AI tools, and full-stack software projects.
+                Search visibility, technical structure, and local SEO builds.
               </p>
 
               <ul className="border-t border-white/12">
@@ -444,7 +432,6 @@ export default function ExploreOverlay({
         onClose={() => setActiveCaseStudy(null)}
         backLabel="All work"
       />
-      <LoomTheaterModal open={videoOpen} onClose={() => setVideoOpen(false)} />
     </div>
   )
 }

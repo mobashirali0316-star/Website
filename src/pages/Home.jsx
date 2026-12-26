@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Play } from '@phosphor-icons/react'
+import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { PROJECTS, SERVICES } from '../data/siteData.js'
@@ -9,13 +9,33 @@ import {
   AmbientFieldCanvas,
   CaseStudyDrawer,
   DitherGhostButton,
-  LoomTheaterModal,
   RollButton,
   SpiralRevealIntro,
 } from '../components/MotionPrimitives.jsx'
 import ExploreOverlay from '../components/ExploreOverlay.jsx'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
+
+const MONTH_ONE_STEPS = [
+  {
+    step: '01',
+    title: 'Baseline & Technical Audit',
+    detail:
+      'Full technical SEO and AI visibility baseline across Google, ChatGPT, and Perplexity so we know exactly what is blocked, missing, or uncited.',
+  },
+  {
+    step: '02',
+    title: 'Direct Code Implementation',
+    detail:
+      'Shipping technical fixes directly: crawlability, canonicals, sitemaps, JSON-LD schema, llms.txt, AI crawler rules, and internal linking.',
+  },
+  {
+    step: '03',
+    title: 'Answer-First Pages & Tracking',
+    detail:
+      'Rewriting key commercial pages for direct answers alongside monthly citation and ranking checks to measure what moves.',
+  },
+]
 
 export default function Home() {
   const reduce = useReducedMotion()
@@ -31,7 +51,6 @@ export default function Home() {
   const [activeCut, setActiveCut] = useState(0)
   const [hoveredWork, setHoveredWork] = useState(-1)
   const [activeCaseStudy, setActiveCaseStudy] = useState(null)
-  const [demoModalOpen, setDemoModalOpen] = useState(false)
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '')
@@ -54,20 +73,19 @@ export default function Home() {
     }
   }
 
-  const featuredWork = PROJECTS.slice(0, 7)
+  const rentDivider = PROJECTS[0]
 
   return (
     <>
       <SEO
-        title="Web Development & Practical AI Solutions"
-        description="I build modern websites and explore practical AI-powered solutions that help businesses improve their digital presence and workflows."
+        fullTitleOverride="Mobashir Ali | Technical SEO, GEO & AEO for SaaS and Agencies"
+        description="Technical SEO, GEO, and AEO implementation that helps B2B SaaS, AI tools, and agency clients rank in Google and get cited in ChatGPT, Perplexity, and Google AI Overviews."
       />
 
       {!introDone && <SpiralRevealIntro onComplete={finishIntro} />}
 
-      {/* 1. FIRST SCREEN: FULL-VIEWPORT HERO + PROJECT MARQUEE */}
+      {/* 1. HERO */}
       <div className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-black">
-        {/* Ambient Halftone Telemetry Canvas + Subtle Radial Atmospheric Grade */}
         <div className="pointer-events-none absolute inset-0 z-0">
           <AmbientFieldCanvas />
           <div
@@ -84,7 +102,6 @@ export default function Home() {
           />
         </div>
 
-        {/* Hero Center Stage */}
         <section
           aria-labelledby="hero-heading"
           className="relative z-10 mx-auto flex w-full min-w-0 max-w-[1240px] flex-1 flex-col items-center justify-center px-5 sm:px-8 pt-28 pb-10 text-center"
@@ -96,7 +113,7 @@ export default function Home() {
             className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-white/90"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            <span>BUILDING FOR THE DIGITAL WORLD</span>
+            <span>TECHNICAL SEO, GEO &amp; AEO SPECIALIST</span>
           </motion.p>
 
           <motion.h1
@@ -104,19 +121,19 @@ export default function Home() {
             initial={reduce ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: introDone ? 0.06 : 0.42, ease: EASE_CINEMA }}
-            className="font-medium text-white tracking-[-0.042em] leading-[1.04] text-[clamp(2.2rem,5.2vw,4.75rem)] text-balance max-w-[18ch]"
+            className="font-medium text-white tracking-[-0.042em] leading-[1.04] text-[clamp(2.2rem,5vw,4.6rem)] text-balance max-w-[19ch]"
           >
-            Building Digital Experiences That{' '}
-            <em className="not-italic text-accent">Move Businesses Forward.</em>
+            Get Found in Google and Cited in{' '}
+            <em className="not-italic text-accent">ChatGPT, Perplexity &amp; AI Overviews.</em>
           </motion.h1>
 
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: introDone ? 0.12 : 0.5, ease: EASE_CINEMA }}
-            className="mt-6 max-w-[54ch] text-base md:text-lg text-white/80 leading-relaxed text-pretty"
+            className="mt-6 max-w-[58ch] text-base md:text-lg text-white/80 leading-relaxed text-pretty"
           >
-            I build modern websites and explore practical AI-powered solutions that help businesses improve their digital presence and workflows.
+            Most SEO freelancers hand over a bloated audit PDF and disappear. I help B2B SaaS teams, AI tools, and white-label agencies find the technical, schema, and content gaps, and with a computer science and code background, I actually ship the fixes.
           </motion.p>
 
           <motion.div
@@ -125,22 +142,14 @@ export default function Home() {
             transition={{ duration: 0.6, delay: introDone ? 0.18 : 0.56, ease: EASE_CINEMA }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
           >
-            <RollButton
-              label="Explore My Work"
-              href="#work"
-              external={false}
-              onClick={(e) => {
-                e.preventDefault()
-                document.getElementById('work')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
-              }}
-            />
-            <DitherGhostButton label="Let's Connect" to="/contact" />
+            <RollButton label="Get a Free 3-Point Audit" to="/contact" />
+            <DitherGhostButton label="Book a 15-Min Call" href={CALENDLY_URL} />
           </motion.div>
         </section>
 
-        {/* Hero Bottom Marquee Belt (Selected Builds & Systems) */}
+        {/* Bottom Selected Builds Belt */}
         <section
-          aria-label="Featured projects marquee"
+          aria-label="Selected search and web builds"
           className="relative z-10 w-full min-w-0 shrink-0 overflow-hidden pb-7 pt-3"
         >
           <div className="mmh-marquee-mask w-full">
@@ -151,8 +160,8 @@ export default function Home() {
                   aria-hidden={dup === 1 ? 'true' : undefined}
                   className="flex items-center m-0 p-0 list-none"
                 >
-                  {PROJECTS.map((proj) => (
-                    <li key={`${dup}-${proj.slug}`} className="pr-10 md:pr-14">
+                  {[...PROJECTS, ...PROJECTS].map((proj, idx) => (
+                    <li key={`${dup}-${proj.slug}-${idx}`} className="pr-10 md:pr-14">
                       <button
                         type="button"
                         onClick={() => setActiveCaseStudy(proj)}
@@ -183,10 +192,80 @@ export default function Home() {
         </section>
       </div>
 
-      {/* 2. EXPANDING THREE-COLUMN SERVICE CUTS */}
+      {/* 2. WHAT I FIX (3-CARD SECTION) */}
+      <section aria-labelledby="what-i-fix-heading" className="relative bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="max-w-[44ch] mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              What I Fix
+            </p>
+            <h2 id="what-i-fix-heading" className="display-section text-white text-balance">
+              Technical clarity for search engines and AI answers.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                index: '01',
+                title: 'Technical SEO & Indexing',
+                detail:
+                  'Crawlability, canonicals, XML sitemaps, internal links, page speed, and metadata fixed directly inside your codebase.',
+                href: '/services#technical-seo',
+              },
+              {
+                index: '02',
+                title: 'GEO & AEO / AI Citations',
+                detail:
+                  'JSON-LD schema, llms.txt, AI crawler access, answer-first page structure, and entity clarity for ChatGPT, Perplexity, and AI Overviews.',
+                href: '/services#geo-aeo',
+              },
+              {
+                index: '03',
+                title: 'White-Label Agency Delivery',
+                detail:
+                  'Silent backend SEO, GEO, and AEO partner for web design, Webflow, and paid-ads agencies retaining clients after launch.',
+                href: '/services#white-label-agencies',
+              },
+            ].map((card, idx) => (
+              <motion.article
+                key={card.index}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE_CINEMA }}
+                className="flex flex-col justify-between rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-8"
+              >
+                <div>
+                  <span className="tabular-nums text-xs font-semibold tracking-[0.1em] text-accent">
+                    {card.index} / 03
+                  </span>
+                  <h3 className="mt-4 text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 text-sm md:text-[15px] text-white/75 leading-relaxed">
+                    {card.detail}
+                  </p>
+                </div>
+                <div className="mt-7 pt-5 border-t border-white/10">
+                  <Link
+                    to={card.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-accent transition-colors"
+                  >
+                    <span>See details</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. EXPANDING THREE-COLUMN SERVICE CUTS */}
       <section aria-label="Core capabilities" className="relative bg-[#030305] border-t border-white/10">
         <div
-          className={`mmh-cuts flex flex-col md:flex-row min-h-[620px] md:h-[78dvh] w-full ${
+          className={`mmh-cuts flex flex-col md:flex-row min-h-[600px] md:h-[72dvh] w-full ${
             activeCut >= 0 ? 'has-active' : ''
           }`}
         >
@@ -204,7 +283,7 @@ export default function Home() {
                   <source srcSet={svc.image} type="image/webp" />
                   <img
                     src={svc.imageFallback}
-                    alt={`${svc.shortTitle} architectural visualization`}
+                    alt={`${svc.shortTitle} service overview`}
                     loading="lazy"
                     className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
                   />
@@ -214,7 +293,7 @@ export default function Home() {
                   className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/15 to-black/95"
                 />
 
-                <div className="relative z-10 flex h-full min-h-[280px] flex-col justify-end p-6 sm:p-8 lg:p-11">
+                <div className="relative z-10 flex h-full min-h-[260px] flex-col justify-end p-6 sm:p-8 lg:p-11">
                   <div className="flex items-center gap-2.5 mb-2.5">
                     <span className="tabular-nums text-xs font-medium tracking-[0.08em] text-accent">
                       {svc.index} / 03
@@ -224,12 +303,12 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <h2 className="font-medium text-white tracking-[-0.045em] leading-[0.98] text-[clamp(1.85rem,3.4vw,3.6rem)]">
+                  <h2 className="font-medium text-white tracking-[-0.045em] leading-[0.98] text-[clamp(1.8rem,3.3vw,3.4rem)]">
                     {svc.shortTitle}
                   </h2>
 
                   <p
-                    className={`mt-3 max-w-[34ch] text-sm md:text-base text-white/80 leading-relaxed transition-all duration-500 ${
+                    className={`mt-3 max-w-[36ch] text-sm md:text-base text-white/80 leading-relaxed transition-all duration-500 ${
                       active ? 'opacity-100 translate-y-0' : 'md:opacity-75'
                     }`}
                   >
@@ -244,7 +323,7 @@ export default function Home() {
                       }
                       className="inline-flex items-center gap-2 rounded-full bg-white text-black px-4 py-2 text-xs font-semibold hover:bg-white/90 transition-colors whitespace-nowrap"
                     >
-                      <span>Open system</span>
+                      <span>Open details</span>
                       <ArrowRight size={13} weight="bold" />
                     </button>
                   </div>
@@ -255,122 +334,115 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. DEMO THEATER & AUTOMATION PIPELINE */}
+      {/* 4. PROOF OF WORK SPOTLIGHT: RENTDIVIDER */}
       <section className="relative bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px]">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.65, ease: EASE_CINEMA }}
-            className="max-w-[42ch]"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
-              Live walkthrough
-            </p>
-            <h2 className="display-section text-white text-balance">
-              See the receptionist <em className="not-italic text-accent">book a patient.</em>
-            </h2>
-            <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed max-w-[54ch]">
-              Watch a sample voice workflow from incoming ring to calendar availability check and SMS confirmation.
-            </p>
-          </motion.div>
-
-          {/* 4-Step Pipeline */}
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { step: '01', title: 'Patient dials practice', active: false },
-              { step: '02', title: 'AI answers in natural voice', active: false },
-              { step: '03', title: 'Checks live calendar slots', active: false },
-              { step: '04', title: 'Books slot + sends SMS', active: true },
-            ].map((item) => (
-              <div
-                key={item.step}
-                className={`rounded-[6px] p-5 min-h-[116px] flex flex-col justify-between transition-colors ${
-                  item.active
-                    ? 'bg-[#2947E6] text-white'
-                    : 'bg-white/[0.05] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] text-white'
-                }`}
-              >
-                <span
-                  className={`tabular-nums text-xs font-medium tracking-[0.08em] ${
-                    item.active ? 'text-white' : 'text-white/70'
-                  }`}
-                >
-                  {item.step}
-                </span>
-                <p className="text-lg md:text-xl font-medium tracking-[-0.025em] leading-snug">
-                  {item.title}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Embedded Cinema Loom Video Frame */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: EASE_CINEMA }}
-            className="mt-12 grid grid-cols-1 lg:grid-cols-[1.5fr_0.9fr] gap-8 lg:gap-12 items-center"
+            transition={{ duration: 0.65, ease: EASE_CINEMA }}
+            className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center"
           >
-            <div className="relative aspect-video w-full overflow-hidden rounded-[6px] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_28px_80px_rgba(0,0,0,0.65)]">
-              <iframe
-                src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789"
-                title="AI Voice Receptionist Walkthrough Demo"
-                allowFullScreen
-                loading="lazy"
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+                Proof of Work
+              </p>
+              <h2 className="display-section text-white text-balance">
+                RentDivider: built for search and AI answers from day one.
+              </h2>
+              <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed max-w-[54ch]">
+                RentDivider is my own live product, structured from scratch for high-intent roommate rent-splitting queries and AI answer engines with clean technical architecture, structured data, and fast static pages.
+              </p>
 
-            <div className="space-y-6">
-              <div>
-                <p className="text-2xl md:text-3xl font-medium tracking-[-0.035em] text-white">
-                  Voice to Calendar
-                </p>
-                <p className="mt-2 text-sm text-white/70 leading-relaxed">
-                  Captures caller intent, verifies open slots, and triggers follow-up confirmation in one flow.
-                </p>
-              </div>
-              <div className="border-t border-white/10 pt-6">
-                <p className="text-2xl md:text-3xl font-medium tracking-[-0.035em] text-white">
-                  Clean Web Builds
-                </p>
-                <p className="mt-2 text-sm text-white/70 leading-relaxed">
-                  Semantic React and modern web architecture shipped without heavy theme or builder bloat.
-                </p>
-              </div>
-              <div className="pt-2 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => setDemoModalOpen(true)}
-                  className="inline-flex items-center gap-2.5 h-11 px-5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/25 text-sm font-medium text-white transition-colors"
+              <ul className="mt-7 space-y-2.5 text-sm text-white/80">
+                <li>Clean semantic HTML and direct answer formatting for search intent</li>
+                <li>Fast static page delivery with zero bloated plugin overhead</li>
+                <li>Structured data and focused metadata built directly in code</li>
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <a
+                  href={rentDivider.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors"
                 >
-                  <Play size={13} weight="fill" className="text-accent" />
-                  <span>Expand player</span>
-                </button>
+                  <span>Visit rentdivider.com</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
                 <Link
-                  to="/services"
-                  className="inline-flex items-center gap-1.5 h-11 px-5 rounded-full border border-white/20 hover:border-white/55 text-sm font-medium text-white/85 hover:text-white transition-colors"
+                  to="/portfolio"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/25 hover:border-white text-sm font-medium text-white transition-colors"
                 >
-                  <span>Explore services</span>
-                  <ArrowRight size={13} />
+                  <span>View full portfolio</span>
+                  <ArrowRight size={14} />
                 </Link>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setActiveCaseStudy(rentDivider)}
+              aria-label="Inspect RentDivider case study"
+              className="group relative overflow-hidden rounded-[6px] border border-white/15 bg-[#030305] text-left shadow-[0_28px_80px_rgba(0,0,0,0.65)]"
+            >
+              <picture>
+                <source srcSet={rentDivider.imageWebp} type="image/webp" />
+                <img
+                  src={rentDivider.imagePng}
+                  alt="RentDivider live product interface built for SEO, GEO, and AEO"
+                  loading="lazy"
+                  className="w-full aspect-[16/10] object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
+                />
+              </picture>
+            </button>
           </motion.div>
         </div>
       </section>
 
-      {/* 4. SELECTED WORK RULED INDEX WITH BACKGROUND HOVER PREVIEW */}
+      {/* 5. HOW MONTH 1 WORKS */}
+      <section className="relative bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="max-w-[44ch] mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Process
+            </p>
+            <h2 className="display-section text-white text-balance">
+              How Month 1 works.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {MONTH_ONE_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-7 flex flex-col justify-between min-h-[190px]"
+              >
+                <span className="tabular-nums text-xs font-semibold tracking-[0.1em] text-accent">
+                  STEP {item.step}
+                </span>
+                <div className="mt-6">
+                  <h3 className="text-xl font-medium tracking-[-0.025em] text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm text-white/75 leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SELECTED WORK INDEX */}
       <section
         id="work"
-        className="relative overflow-hidden bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8 scroll-mt-20"
+        className="relative overflow-hidden bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8 scroll-mt-20"
       >
-        {/* Background scene image fading in from the right */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          {featuredWork.map((proj, idx) => (
+          {PROJECTS.map((proj, idx) => (
             <div
               key={proj.slug}
               className={`absolute inset-0 transition-opacity duration-700 ease-cinema ${
@@ -399,7 +471,7 @@ export default function Home() {
         >
           <div className="mb-12 max-w-[44ch]">
             <h2 className="display-section text-white text-balance">
-              Selected web and AI builds.
+              Selected search and technical builds.
             </h2>
             <p className="mt-4 text-base text-white/75 leading-relaxed">
               Hover any project to preview. Select a row to inspect the build details.
@@ -407,7 +479,7 @@ export default function Home() {
           </div>
 
           <ul className="border-t border-white/12">
-            {featuredWork.map((proj, idx) => (
+            {PROJECTS.map((proj, idx) => (
               <li key={proj.slug} className="border-b border-white/12">
                 <button
                   type="button"
@@ -445,18 +517,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. MINIMAL CLOSING CALL TO ACTION */}
-      <section className="relative bg-black border-t border-white/10 py-24 md:py-32 px-5 sm:px-8">
+      {/* 7. CLOSING CTA */}
+      <section className="relative bg-[#030305] border-t border-white/10 py-24 md:py-32 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] flex flex-col items-start">
-          <h2 className="display-section text-white max-w-[18ch] text-balance">
-            Let&apos;s build something practical.
+          <h2 className="display-section text-white max-w-[19ch] text-balance">
+            Want a quick teardown of your site?
           </h2>
-          <p className="mt-5 max-w-[52ch] text-base md:text-lg text-white/75 leading-relaxed">
-            Whether you need a modern business website or want to explore practical AI automation workflows, reach out to discuss your project.
+          <p className="mt-5 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed">
+            Send your URL and I will reply with three specific technical SEO, schema, or AI citation gaps you can fix right away.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <RollButton label="Let's Connect" to="/contact" />
-            <DitherGhostButton label="Book a call" href={CALENDLY_URL} />
+            <RollButton label="Get a Free 3-Point Audit" to="/contact" />
+            <DitherGhostButton label="Book a 15-Min Call" href={CALENDLY_URL} />
           </div>
         </div>
       </section>
@@ -472,7 +544,6 @@ export default function Home() {
         onClose={() => setActiveCaseStudy(null)}
         backLabel="Back home"
       />
-      <LoomTheaterModal open={demoModalOpen} onClose={() => setDemoModalOpen(false)} />
     </>
   )
 }

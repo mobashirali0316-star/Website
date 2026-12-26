@@ -16,21 +16,21 @@ export default function Terms() {
               Legal
             </p>
             <h1 className="display-section text-white">Terms &amp; Conditions</h1>
-            <p className="mt-3 font-mono text-xs text-white/70">Last updated: December 2, 2026</p>
+            <p className="mt-3 font-mono text-xs text-white/70">Last updated: December 26, 2026</p>
           </div>
 
           <div className="space-y-9 text-[15px] md:text-base text-white/75 leading-relaxed">
             <div>
               <h2 className="text-xl font-medium text-white mb-2.5">1. Acceptance of Terms</h2>
               <p>
-                By accessing {BRAND} (mobashirali.in) or contacting me regarding web development or practical AI solutions, you agree to comply with these Terms &amp; Conditions and applicable laws.
+                By accessing {BRAND} (mobashirali.in) or contacting me regarding Technical SEO, GEO, AEO, or white-label agency services, you agree to comply with these Terms &amp; Conditions and applicable laws.
               </p>
             </div>
 
             <div>
               <h2 className="text-xl font-medium text-white mb-2.5">2. Project Scope &amp; Deliverables</h2>
               <p>
-                All custom web development or AI workflow engagements are scoped individually. Exact deliverables, schedules, and payment terms are confirmed in writing before any work commences.
+                All Technical SEO, GEO, AEO, and white-label agency engagements are scoped individually. Exact deliverables, schedules, and payment terms are confirmed in writing before any work commences.
               </p>
             </div>
 
@@ -51,7 +51,7 @@ export default function Terms() {
             <div>
               <h2 className="text-xl font-medium text-white mb-2.5">5. External Links &amp; Third-Party Services</h2>
               <p>
-                This website integrates or links to third-party services including Vercel hosting, Formspree form handling, Calendly scheduling, Loom video embeds, and showcased project deployments. Third-party platforms operate under their own terms and availability guarantees.
+                This website integrates or links to third-party services including Vercel hosting, Formspree form handling, Calendly scheduling, and showcased project deployments. Third-party platforms operate under their own terms and availability guarantees.
               </p>
             </div>
 

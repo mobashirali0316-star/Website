@@ -1,31 +1,29 @@
-# Mobashir Ali - Web Development & Practical AI Solutions
+# Mobashir Ali - Technical SEO, GEO & AEO Specialist
 
-> Personal portfolio for Mobashir Ali, a developer building modern websites and exploring practical AI-powered solutions that help businesses improve their digital presence and workflows.
+> Personal portfolio and consulting site for Mobashir Ali, a Technical SEO, Generative Engine Optimization (GEO), and Answer Engine Optimization (AEO) specialist helping B2B SaaS, AI tools, and white-label digital agencies rank in Google and get cited in ChatGPT, Perplexity, Gemini, and Google AI Overviews.
 
 ## About
 - **Name:** Mobashir Ali
 - **Website:** https://www.mobashirali.in
-- **Email:** mobashirali0316@gmail.com
+- **Email:** ali@mobashirali.in
+- **X:** https://x.com/mobashir_ali_06
 - **LinkedIn:** https://www.linkedin.com/in/mobashir-ali-3ba4ba36a/
 - **GitHub:** https://github.com/mobashirali0316-star
-- **Core Focus:** Modern Web Development, React/Astro Interfaces, Practical AI Workflows, Python Automation Utilities.
+- **Core Focus:** Technical SEO, GEO, AEO, Structured Data and JSON-LD, AI Search Visibility, React and Static Web Architecture.
 
 ## Core Focus Areas
-1. **Practical AI Voice & Workflow Systems:**
-   - Conversational intake prototypes connecting calls and requests with structured calendar scheduling and confirmation workflows.
-2. **Modern Web Development:**
-   - Responsive, accessible web applications and sites built with React, Vite, Astro, and Tailwind CSS.
-3. **Automation & OCR Utilities:**
-   - Directory monitoring, file organization, PDF/Image OCR parsing, and SQLite indexing utilities.
+1. **Technical SEO & Crawl Architecture:**
+   - Crawlability, canonicals, XML sitemaps, internal linking, Core Web Vitals, metadata, and Search Console indexing fixes implemented directly in code.
+2. **GEO & AEO (AI Search Visibility):**
+   - Structuring pages, entities, JSON-LD schema, llms.txt, AI crawler access, and answer-first page copy for visibility and citations in ChatGPT, Perplexity, Gemini, and Google AI Overviews.
+3. **White-Label SEO, GEO & AEO for Design and Ads Agencies:**
+   - Quiet backend implementation partner for US, UK, and EU web design, Webflow, branding, and paid-ads agencies retaining clients after launch.
 
 ## Selected Projects
-- **RentDivider (https://rentdivider.com):** Algorithmic fair rent splitting web app based on room dimensions, amenities, and private facilities.
-- **Smart Automated File Organizer (https://github.com/mobashirali0316-star/smart-file-organizer):** Cross-platform Python utility with real-time watchdog monitoring, PyMuPDF text parsing, Tesseract OCR, and SQLite search indexing.
-- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Dental clinic portal with patient intake workflows and smile design showcase.
-- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Dental surgery web portal with service structure and appointment funnel.
-- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Cosmetic and family dentistry portal structured for local discovery and patient intake.
-- **Presento (https://presentov2.vercel.app/):** Student attendance tracking interface with interactive reporting.
-- **Campus360 AI (https://campus360-ai.vercel.app):** Resource scheduling and classroom capacity planner.
+- **RentDivider (https://rentdivider.com):** Live product built from scratch for high-intent roommate rent-splitting search queries and AI answer engines with clean semantic HTML, fast static pages, structured data, and direct answer formatting.
+- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Technical web and local SEO build for Maxillofacial Surgery and Dental Implants in Bangalore, with structured service pages, clean metadata, and React performance.
+- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Technical web and local SEO build for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru, built with structured service pages and clean metadata.
+- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Technical web and local SEO build for a Downtown Louisville clinic using Astro static performance, structured service pages, and Markdown patient guides.
 
 ## Important Links
 - Portfolio: https://www.mobashirali.in/portfolio

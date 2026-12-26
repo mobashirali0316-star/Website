@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { FAQS } from '../data/siteData.js'
@@ -7,11 +7,29 @@ import { DitherGhostButton, RollButton } from '../components/MotionPrimitives.js
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0)
 
+  const faqSchema = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    }),
+    []
+  )
+
   return (
     <>
       <SEO
-        title="Frequently Asked Questions"
-        description="Answers to common questions about web development, practical AI workflow integrations, and working with Mobashir Ali."
+        title="FAQ | SEO, GEO, AEO & Pricing"
+        description="Answers to common questions about Technical SEO, GEO, AEO, ChatGPT and Perplexity citation tracking, white-label agency partnerships, first 30 days, and pricing."
+        jsonLd={faqSchema}
+        jsonLdId="faq-page-jsonld"
       />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
@@ -21,14 +39,14 @@ export default function FAQ() {
               FAQ
             </p>
             <h1 className="display-section text-white max-w-[12ch] text-balance">
-              Questions before we <em className="not-italic text-accent">connect.</em>
+              Questions before we <em className="not-italic text-accent">start.</em>
             </h1>
             <p className="mt-5 max-w-[38ch] text-base text-white/75 leading-relaxed">
-              Clear answers about how web builds are delivered, how practical AI integrations work, and what collaboration looks like.
+              Direct answers on how Technical SEO, GEO, and AEO work, what happens in Month 1, and how pricing and agency partnerships are structured.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <RollButton label="Let's Connect" to="/contact" />
-              <DitherGhostButton label="Book a call" href={CALENDLY_URL} />
+              <RollButton label="Get a Free 3-Point Audit" to="/contact" />
+              <DitherGhostButton label="Book a 15-Min Call" href={CALENDLY_URL} />
             </div>
           </div>
 

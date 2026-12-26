@@ -17,7 +17,7 @@ export default function PrivacyPolicy() {
               Legal
             </p>
             <h1 className="display-section text-white">Privacy Policy</h1>
-            <p className="mt-3 font-mono text-xs text-white/70">Last updated: December 2, 2026</p>
+            <p className="mt-3 font-mono text-xs text-white/70">Last updated: December 26, 2026</p>
           </div>
 
           <div className="space-y-9 text-[15px] md:text-base text-white/75 leading-relaxed">

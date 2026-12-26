@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from '@phosphor-icons/react'
-import { BRAND, CALENDLY_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../constants.js'
+import {
+  BRAND,
+  CALENDLY_URL,
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  X_URL,
+} from '../constants.js'
 import { PROJECTS, SERVICES } from '../data/siteData.js'
 import { RollButton } from './MotionPrimitives.jsx'
 
 export default function Footer() {
-  const workShortcuts = PROJECTS.slice(0, 7)
-
   const openCookieSettings = () => {
     window.dispatchEvent(new Event('open-cookie-settings'))
   }
@@ -31,8 +36,8 @@ export default function Footer() {
               <span>{BRAND}</span>
             </Link>
             <div className="mt-4 space-y-1 text-[15px] text-white/70 leading-snug">
-              <p>Modern websites and practical AI workflows.</p>
-              <p>Built by Mobashir Ali.</p>
+              <p>Technical SEO, GEO &amp; AEO Specialist.</p>
+              <p>For B2B SaaS, AI tools, and agencies.</p>
               <p className="hidden md:block pt-2">
                 <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
                   {EMAIL}
@@ -40,7 +45,7 @@ export default function Footer() {
               </p>
             </div>
             <div className="mt-5 md:hidden">
-              <RollButton label="Book a call" href={CALENDLY_URL} className="w-full" />
+              <RollButton label="Book a 15-Min Call" href={CALENDLY_URL} className="w-full" />
             </div>
           </div>
 
@@ -65,8 +70,8 @@ export default function Footer() {
             <h3 className="text-xs md:text-[15px] font-semibold md:font-medium uppercase md:normal-case tracking-[0.14em] md:tracking-[-0.01em] text-white/65 md:text-white mb-4 md:mb-6">
               Selected Work
             </h3>
-            <ul className="flex flex-wrap gap-2 md:grid md:grid-flow-col md:grid-rows-4 md:gap-y-3 md:gap-x-10 text-[14px] md:text-[15px] text-white/80 md:text-white/70">
-              {workShortcuts.map((proj) => (
+            <ul className="flex flex-wrap gap-2 md:flex-col md:gap-3 text-[14px] md:text-[15px] text-white/80 md:text-white/70">
+              {PROJECTS.map((proj) => (
                 <li key={proj.slug}>
                   <Link
                     to={`/portfolio?project=${proj.slug}`}
@@ -81,7 +86,7 @@ export default function Footer() {
                   to="/portfolio"
                   className="inline-block px-3.5 py-1.5 rounded-full border border-white/20 md:border-0 md:p-0 md:rounded-none text-white hover:text-accent transition-colors"
                 >
-                  All projects
+                  All work
                 </Link>
               </li>
             </ul>
@@ -107,6 +112,17 @@ export default function Footer() {
               <li>
                 <a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors">
                   Email
+                </a>
+              </li>
+              <li>
+                <a
+                  href={X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  <span>X</span>
+                  <ArrowUpRight size={13} className="opacity-80" />
                 </a>
               </li>
               <li>
@@ -158,7 +174,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-white transition-colors">
-              Terms & Conditions
+              Terms &amp; Conditions
             </Link>
             <button
               type="button"

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Check, Play } from '@phosphor-icons/react'
+import { Check } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
-import { FAQS, SERVICES } from '../data/siteData.js'
-import { LoomTheaterModal, RollButton } from '../components/MotionPrimitives.jsx'
+import { ENGAGEMENT_OPTIONS, FAQS, SERVICES } from '../data/siteData.js'
+import { DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
@@ -13,7 +13,6 @@ export default function ServicesPage() {
   const reduce = useReducedMotion()
   const { hash } = useLocation()
   const [openFaq, setOpenFaq] = useState(0)
-  const [demoOpen, setDemoOpen] = useState(false)
 
   useEffect(() => {
     if (!hash) return
@@ -26,26 +25,26 @@ export default function ServicesPage() {
   return (
     <>
       <SEO
-        title="Services & Systems"
-        description="Web development and practical AI workflow solutions built by Mobashir Ali to support modern businesses."
+        title="Services | Technical SEO, GEO & AEO"
+        description="Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and white-label agency delivery for B2B SaaS and AI tools."
       />
 
       {/* Header */}
       <section className="bg-black pt-16 pb-14 md:pt-24 md:pb-20 px-5 sm:px-8 border-b border-white/10">
         <div className="mx-auto max-w-[1240px]">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
-            Systems
+            Services
           </p>
-          <h1 className="display-section text-white max-w-[16ch] text-balance">
-            Practical web systems, thoughtfully built.
+          <h1 className="display-section text-white max-w-[18ch] text-balance">
+            Technical SEO, GEO &amp; AEO shipped directly in code.
           </h1>
-          <p className="mt-5 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed">
-            Modern web development and practical AI-powered workflows focused on helping businesses improve their digital presence and day-to-day responsiveness.
+          <p className="mt-5 max-w-[56ch] text-base md:text-lg text-white/75 leading-relaxed">
+            Built for B2B SaaS teams, AI startups, and white-label agencies that want clean crawl architecture and real AI citation readiness without bloated slide decks.
           </p>
         </div>
       </section>
 
-      {/* Core Service Blocks */}
+      {/* 3 Core Offers */}
       <section className="bg-[#030305] px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] divide-y divide-white/10">
           {SERVICES.map((svc, idx) => (
@@ -71,7 +70,7 @@ export default function ServicesPage() {
                 <h2 className="text-3xl md:text-5xl font-medium tracking-[-0.04em] leading-[1.02] text-white">
                   {svc.title}
                 </h2>
-                <p className="mt-4 max-w-[52ch] text-base md:text-lg text-white/75 leading-relaxed">
+                <p className="mt-4 max-w-[54ch] text-base md:text-lg text-white/75 leading-relaxed">
                   {svc.heroSub}
                 </p>
 
@@ -104,7 +103,7 @@ export default function ServicesPage() {
                   <source srcSet={svc.image} type="image/webp" />
                   <img
                     src={svc.imageFallback}
-                    alt={`${svc.title} interface visual`}
+                    alt={`${svc.title} overview visual`}
                     loading="lazy"
                     className="h-full w-full object-cover opacity-90"
                   />
@@ -116,21 +115,11 @@ export default function ServicesPage() {
                 <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
                   <span className="font-mono text-xs text-white/80">
                     {idx === 0
-                      ? 'mode: voice-automation'
+                      ? 'focus: crawl-and-indexing'
                       : idx === 1
-                        ? 'stack: react-vite-static'
-                        : 'focus: workflow-ops'}
+                        ? 'focus: geo-aeo-citations'
+                        : 'mode: white-label-agency'}
                   </span>
-                  {idx === 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setDemoOpen(true)}
-                      className="inline-flex items-center gap-2 rounded-full bg-white text-black px-3.5 py-1.5 text-xs font-semibold hover:bg-white/90 transition-colors"
-                    >
-                      <Play size={11} weight="fill" />
-                      <span>Watch demo</span>
-                    </button>
-                  )}
                 </div>
               </div>
             </motion.article>
@@ -138,97 +127,61 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Embedded Video Walkthrough */}
+      {/* Engagement Options */}
       <section className="bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
-        <div className="mx-auto max-w-[1120px]">
-          <div className="max-w-[44ch] mb-10">
-            <h2 className="display-section text-white text-balance">
-              AI Receptionist Walkthrough
-            </h2>
-            <p className="mt-4 text-base text-white/75 leading-relaxed">
-              Watch how a voice agent answers calls, captures scheduling questions, and connects to a live booking flow.
-            </p>
-          </div>
-
-          <div className="relative aspect-video w-full overflow-hidden rounded-[6px] border border-white/15 bg-black shadow-[0_32px_96px_rgba(0,0,0,0.75)]">
-            <iframe
-              src="https://www.loom.com/embed/c50c653d691f40cf863b8737ea336789"
-              title="AI Receptionist Loom Walkthrough"
-              allowFullScreen
-              loading="lazy"
-              className="absolute inset-0 h-full w-full border-0"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Architecture Notes */}
-      <section className="bg-[#030305] border-t border-white/10 py-20 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px]">
-          <h2 className="text-2xl md:text-4xl font-medium tracking-[-0.035em] text-white max-w-[26ch] mb-12">
-            How modern web builds and AI workflows fit together
-          </h2>
+          <div className="max-w-[44ch] mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Engagement Options
+            </p>
+            <h2 className="display-section text-white text-balance">
+              Simple ways to work together.
+            </h2>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 text-[15px] text-white/75 leading-relaxed">
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-lg font-medium text-white mb-2">
-                  Handling inquiries outside business hours
-                </h3>
-                <p>
-                  When small teams or clinics are busy serving customers, unanswered calls often result in missed inquiries. An AI voice agent can greet callers promptly, answer routine service questions, and log follow-up details.
-                </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ENGAGEMENT_OPTIONS.map((option) => (
+              <div
+                key={option.name}
+                className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-7 md:p-9 flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-2xl font-medium tracking-[-0.03em] text-white">
+                    {option.name}
+                  </h3>
+                  <p className="mt-2 font-mono text-sm text-accent">{option.price}</p>
+                  <p className="mt-4 text-sm md:text-base text-white/75 leading-relaxed">
+                    {option.description}
+                  </p>
+                  <ul className="mt-6 space-y-2.5 text-sm text-white/80">
+                    {option.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <Check size={16} weight="bold" className="text-accent mt-0.5 shrink-0" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
+                  <RollButton label="Get a Free 3-Point Audit" to="/contact" />
+                  <DitherGhostButton label="Book a 15-Min Call" href={CALENDLY_URL} />
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-medium text-white mb-2">
-                  Direct scheduling and confirmation workflows
-                </h3>
-                <p>
-                  Automation pipelines can connect directly via webhooks and APIs into tools such as Calendly or CRM calendars, checking open slots and sending structured confirmation notifications.
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-lg font-medium text-white mb-2">
-                  Why custom React and Astro stay lightweight
-                </h3>
-                <p>
-                  Heavy page-builder templates often bundle unnecessary runtime scripts and plugins. Hand-coded static and modular frontend builds keep markup cleaner, improve perceived speed, and make technical SEO straightforward.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-lg font-medium text-white mb-2">
-                  Clean source ownership
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {[
-                    'Custom React, Astro, and Tailwind interfaces built for clarity',
-                    'Practical AI voice and workflow integrations tailored to real use cases',
-                    'Full source repository handover with no page-builder lock-in',
-                  ].map((pt) => (
-                    <li key={pt} className="flex items-start gap-2.5 text-white/75">
-                      <Check size={16} weight="bold" className="text-accent mt-1 shrink-0" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Sticky FAQ Block (MMH sp-faq-grid pattern) */}
-      <section className="bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+      {/* Sticky FAQ Block */}
+      <section className="bg-[#030305] border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] grid grid-cols-1 md:grid-cols-[0.8fr_1.2fr] gap-10 md:gap-16 items-start">
           <div className="md:sticky md:top-24">
             <h2 className="display-section text-white max-w-[12ch] text-balance">
-              Questions before we <em className="not-italic text-accent">connect.</em>
+              Questions before we <em className="not-italic text-accent">start.</em>
             </h2>
             <div className="mt-7 flex flex-wrap gap-3">
-              <RollButton label="Let's Connect" to="/contact" />
+              <RollButton label="Get a Free 3-Point Audit" to="/contact" />
+              <DitherGhostButton label="Book a 15-Min Call" href={CALENDLY_URL} />
             </div>
           </div>
 
@@ -289,8 +242,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-
-      <LoomTheaterModal open={demoOpen} onClose={() => setDemoOpen(false)} />
     </>
   )
 }

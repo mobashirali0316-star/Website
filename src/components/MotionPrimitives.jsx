@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Play, X } from '@phosphor-icons/react'
-import { CALENDLY_URL, LOOM_DEMO_EMBED } from '../constants.js'
+import { CALENDLY_URL } from '../constants.js'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
@@ -462,73 +462,6 @@ export function AmbientFieldCanvas({ className = '' }) {
   }, [reduce])
 
   return <canvas ref={canvasRef} aria-hidden="true" className={`block h-full w-full ${className}`} />
-}
-
-/* ---------- Live Loom Video Theater Modal ---------- */
-export function LoomTheaterModal({ open, onClose }) {
-  useEffect(() => {
-    if (!open) return undefined
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, onClose])
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="AI Voice Receptionist Walkthrough"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: EASE_CINEMA }}
-          onClick={onClose}
-          className="fixed inset-0 z-[80] grid place-items-center bg-black/92 backdrop-blur-md p-4 md:p-10"
-        >
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close video player"
-            className="fixed top-5 right-5 z-[85] inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/25 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-          >
-            <span>Close</span>
-            <X size={14} weight="bold" />
-          </button>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.35, ease: EASE_CINEMA }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[920px]"
-          >
-            <div className="relative w-full aspect-video rounded-[6px] overflow-hidden bg-black border border-white/15 shadow-[0_40px_120px_rgba(0,0,0,0.8)]">
-              <iframe
-                src={LOOM_DEMO_EMBED}
-                title="AI Voice Receptionist Walkthrough"
-                allowFullScreen
-                className="absolute inset-0 w-full h-full border-0"
-              />
-            </div>
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-base font-medium text-white">AI Voice Receptionist Walkthrough</p>
-                <p className="text-sm text-white/70">
-                  Demonstration of inbound call handling, FAQ answers, and calendar booking sync.
-                </p>
-              </div>
-              <RollButton label="Book a call" href={CALENDLY_URL} size="sm" />
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
 }
 
 /* ---------- Full-Screen Editorial Case Study Drawer ---------- */
