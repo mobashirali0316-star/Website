@@ -1,13 +1,12 @@
 import SEO from '../components/SEO.jsx'
 import { BRAND, EMAIL } from '../constants.js'
+import { getPageMeta } from '../seo/site.js'
 
 export default function Terms() {
+  const meta = getPageMeta('/terms')
   return (
     <>
-      <SEO
-        title="Terms & Conditions"
-        description="Terms and Conditions governing use of the Mobashir Ali portfolio website, project collaborations, intellectual property, and external services."
-      />
+      <SEO title={meta.title} description={meta.description} />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[760px]">

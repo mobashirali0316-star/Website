@@ -4,7 +4,7 @@
 
 ## About
 - **Name:** Mobashir Ali
-- **Website:** https://www.mobashirali.in
+- **Website:** https://www.mobashirali.in/
 - **Email:** ali@mobashirali.in
 - **X:** https://x.com/mobashir_ali_06
 - **LinkedIn:** https://www.linkedin.com/in/mobashir-ali-3ba4ba36a/
@@ -20,13 +20,15 @@
    - Quiet backend implementation partner for US, UK, and EU web design, Webflow, branding, and paid-ads agencies retaining clients after launch.
 
 ## Selected Projects
-- **RentDivider (https://rentdivider.com):** Live product built from scratch for high-intent roommate rent-splitting search queries and AI answer engines with clean semantic HTML, fast static pages, structured data, and direct answer formatting.
-- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Technical web and local SEO build for Maxillofacial Surgery and Dental Implants in Bangalore, with structured service pages, clean metadata, and React performance.
-- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Technical web and local SEO build for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru, built with structured service pages and clean metadata.
-- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Technical web and local SEO build for a Downtown Louisville clinic using Astro static performance, structured service pages, and Markdown patient guides.
+- **RentDivider (https://rentdivider.com):** Live product built from scratch for high-intent roommate rent-splitting search queries and AI answer engines with clean semantic HTML, fast static pages, structured data, and direct answer formatting. Case study: https://www.mobashirali.in/portfolio/rentdivider-case-study
+- **VK Dental Care (https://vk-dental-blue.vercel.app/):** Local SEO case study for Maxillofacial Surgery and Dental Implants in Bangalore, with structured service pages, clean metadata, and React performance.
+- **Revive Dental Clinic (https://revive-dental-hazel.vercel.app/):** Local SEO case study for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru, built with structured service pages and clean metadata.
+- **Kubek Family Dentistry (https://kubek-denral-care.vercel.app/):** Local SEO case study for a Downtown Louisville clinic using Astro static performance, structured service pages, and Markdown patient guides.
 
 ## Important Links
+- Home: https://www.mobashirali.in/
 - Portfolio: https://www.mobashirali.in/portfolio
+- RentDivider case study: https://www.mobashirali.in/portfolio/rentdivider-case-study
 - Services: https://www.mobashirali.in/services
 - About: https://www.mobashirali.in/about
 - FAQ: https://www.mobashirali.in/faq

@@ -1,14 +1,13 @@
 import SEO from '../components/SEO.jsx'
 import { BRAND, EMAIL } from '../constants.js'
 import { GA_MEASUREMENT_ID } from '../utils/analytics.js'
+import { getPageMeta } from '../seo/site.js'
 
 export default function PrivacyPolicy() {
+  const meta = getPageMeta('/privacy-policy')
   return (
     <>
-      <SEO
-        title="Privacy Policy"
-        description="Privacy Policy explaining how Mobashir Ali handles contact form inquiries, consent-gated analytics, cookies, and data requests."
-      />
+      <SEO title={meta.title} description={meta.description} />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[760px]">

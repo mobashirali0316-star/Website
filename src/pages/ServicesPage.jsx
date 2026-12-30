@@ -6,6 +6,7 @@ import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { ENGAGEMENT_OPTIONS, FAQS, SERVICES } from '../data/siteData.js'
 import { DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
+import { getPageMeta, servicesJsonLd } from '../seo/site.js'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
@@ -13,6 +14,7 @@ export default function ServicesPage() {
   const reduce = useReducedMotion()
   const { hash } = useLocation()
   const [openFaq, setOpenFaq] = useState(0)
+  const meta = getPageMeta('/services')
 
   useEffect(() => {
     if (!hash) return
@@ -25,8 +27,10 @@ export default function ServicesPage() {
   return (
     <>
       <SEO
-        title="Services | Technical SEO, GEO & AEO"
-        description="Technical SEO, Generative Engine Optimization (GEO), Answer Engine Optimization (AEO), and white-label agency delivery for B2B SaaS and AI tools."
+        fullTitleOverride={meta.fullTitleOverride}
+        description={meta.description}
+        jsonLd={servicesJsonLd()}
+        jsonLdId="services-jsonld"
       />
 
       {/* Header */}
@@ -105,6 +109,8 @@ export default function ServicesPage() {
                     src={svc.imageFallback}
                     alt={`${svc.title} overview visual`}
                     loading="lazy"
+                    width={svc.imageWidth}
+                    height={svc.imageHeight}
                     className="h-full w-full object-cover opacity-90"
                   />
                 </picture>
@@ -229,13 +235,17 @@ export default function ServicesPage() {
                       />
                     </span>
                   </button>
-                  {isOpen && (
-                    <div id={panelId} role="region" aria-labelledby={headingId} className="px-5 pb-5 pl-[52px]">
-                      <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-[58ch]">
-                        {item.answer}
-                      </p>
-                    </div>
-                  )}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headingId}
+                    hidden={!isOpen}
+                    className="px-5 pb-5 pl-[52px]"
+                  >
+                    <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-[58ch]">
+                      {item.answer}
+                    </p>
+                  </div>
                 </div>
               )
             })}

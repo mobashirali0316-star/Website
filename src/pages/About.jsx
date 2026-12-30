@@ -2,14 +2,13 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL, GITHUB_URL, LINKEDIN_URL, X_URL } from '../constants.js'
 import { RollButton, DitherGhostButton } from '../components/MotionPrimitives.jsx'
+import { getPageMeta } from '../seo/site.js'
 
 export default function About() {
+  const meta = getPageMeta('/about')
   return (
     <>
-      <SEO
-        title="About | Technical SEO, GEO & AEO Specialist"
-        description="Meet Mobashir Ali, a Computer Science student and hands-on Technical SEO, GEO, and AEO specialist working with international SaaS founders and digital agencies."
-      />
+      <SEO title={meta.title} description={meta.description} />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[960px]">

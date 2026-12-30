@@ -11,10 +11,12 @@ import {
   X_URL,
 } from '../constants.js'
 import { RollButton } from '../components/MotionPrimitives.jsx'
+import { getPageMeta } from '../seo/site.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function ContactPage() {
+  const meta = getPageMeta('/contact')
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -76,8 +78,8 @@ export default function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact | Free 3-Point SEO & GEO Audit"
-        description="Send your website URL for a free 3-point Technical SEO, GEO, and AEO teardown or book a 15-minute call with Mobashir Ali."
+        title={meta.title}
+        description={meta.description}
       />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white py-16 md:py-24 px-5 sm:px-8">

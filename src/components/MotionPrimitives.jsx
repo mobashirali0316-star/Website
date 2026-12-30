@@ -495,6 +495,8 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
                 src={project.imagePng}
                 alt=""
                 aria-hidden="true"
+                width={project.imageWidth}
+                height={project.imageHeight}
                 className="absolute top-0 right-0 h-full w-full md:w-[68%] object-cover object-top opacity-25 mmh-scene-img"
               />
             </picture>
@@ -508,25 +510,36 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
           </div>
 
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 sm:px-10 pb-24">
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 py-5 bg-gradient-to-b from-[#030305]/95 via-[#030305]/80 to-transparent">
+            <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 py-5 bg-gradient-to-b from-[#030305]/95 via-[#030305]/80 to-transparent">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md text-white text-sm font-medium border border-white/20 transition-colors"
+                className="inline-flex shrink-0 items-center gap-2 h-10 px-4 rounded-full bg-white/10 hover:bg-white/15 backdrop-blur-md text-white text-sm font-medium border border-white/20 transition-colors whitespace-nowrap"
               >
                 <ArrowLeft size={14} weight="regular" />
                 <span>{backLabel}</span>
               </button>
 
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors whitespace-nowrap"
-              >
-                <span>Visit live site</span>
-                <ArrowUpRight size={14} weight="bold" />
-              </a>
+              <div className="flex flex-wrap items-center gap-2">
+                {project.caseStudyPath && (
+                  <Link
+                    to={project.caseStudyPath}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-white/25 text-white text-sm font-medium hover:border-white transition-colors whitespace-nowrap"
+                  >
+                    <span>Read case study</span>
+                  </Link>
+                )}
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors whitespace-nowrap"
+                >
+                  <span>Visit live site</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+              </div>
             </div>
 
             <div className="pt-12 md:pt-20 pb-14 border-b border-white/12">
@@ -579,6 +592,8 @@ export function CaseStudyDrawer({ project, onClose, backLabel = 'All work' }) {
                     alt={`${project.name} website interface screenshot`}
                     loading="lazy"
                     decoding="async"
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     className="w-full max-h-[620px] object-cover object-top"
                   />
                 </picture>

@@ -8,6 +8,8 @@ export const SERVICES = [
     line: 'Fixing crawl blocks, broken canonicals, thin metadata, Core Web Vitals, internal linking, and Search Console indexing issues directly in code.',
     image: '/services/web-systems.webp',
     imageFallback: '/services/web-systems.jpg',
+    imageWidth: 896,
+    imageHeight: 1200,
     heroClaim: 'Clean crawl architecture, shipped in code.',
     heroSub:
       'Fixing crawl blocks, broken canonicals, thin metadata, Core Web Vitals, internal linking, and Search Console indexing issues directly in your codebase.',
@@ -46,6 +48,8 @@ export const SERVICES = [
     line: 'Structuring pages, entities, JSON-LD schema, llms.txt, and answer-first copy so ChatGPT, Perplexity, Gemini, and Google AI Overviews cite your product.',
     image: '/services/automation.webp',
     imageFallback: '/services/automation.jpg',
+    imageWidth: 896,
+    imageHeight: 1200,
     heroClaim: 'Structured so AI answer engines can cite you.',
     heroSub:
       'Structuring pages, entities, Organization/FAQ/Product JSON-LD schema, llms.txt, and answer-first copy so ChatGPT, Perplexity, Gemini, and Google AI Overviews cite your product instead of competitors.',
@@ -84,6 +88,8 @@ export const SERVICES = [
     line: 'Silent backend SEO, GEO, and AEO implementation for US, UK, and EU web design, Webflow, branding, and paid-ads agencies.',
     image: '/services/voice-ai.webp',
     imageFallback: '/services/voice-ai.jpg',
+    imageWidth: 896,
+    imageHeight: 1200,
     heroClaim: 'Keep clients after launch without hiring in-house.',
     heroSub:
       'Built for US, UK, and EU web design, branding, and paid-ads agencies that want to retain clients after launch with technical SEO, GEO, and AEO delivery under your own brand.',
@@ -163,12 +169,15 @@ export const PROJECTS = [
     linkText: 'rentdivider.com',
     imageWebp: '/portfolio/rentdivider.webp',
     imagePng: '/portfolio/rentdivider.png',
+    imageWidth: 1024,
+    imageHeight: 576,
+    caseStudyPath: '/portfolio/rentdivider-case-study',
     featured: true,
   },
   {
     slug: 'vk-dental',
     name: 'VK Dental Care',
-    type: 'TECHNICAL WEB & LOCAL SEO BUILD',
+    type: 'LOCAL SEO CASE STUDY',
     workTag: 'Local SEO Build',
     group: 'local-seo',
     focusLabel: 'Structured Pages',
@@ -179,18 +188,20 @@ export const PROJECTS = [
     solution:
       'Built a fast React and Tailwind site for Maxillofacial Surgery and Dental Implants in Bangalore with structured service sections, clean metadata, and direct appointment paths.',
     description:
-      'Local SEO web build for Maxillofacial Surgery and Dental Implants in Bangalore, featuring structured service pages, clean metadata, and clear appointment paths.',
+      'Local SEO case study for Maxillofacial Surgery and Dental Implants in Bangalore, featuring structured service pages, clean metadata, and clear appointment paths.',
     stack: ['React', 'Tailwind CSS', 'Local SEO', 'Clean Metadata'],
     url: 'https://vk-dental-blue.vercel.app/',
     linkText: 'vk-dental-blue.vercel.app',
     imageWebp: '/portfolio/vk-dental.webp',
     imagePng: '/portfolio/vk-dental.png',
+    imageWidth: 1024,
+    imageHeight: 576,
     featured: false,
   },
   {
     slug: 'revive-dental',
     name: 'Revive Dental Clinic',
-    type: 'TECHNICAL WEB & LOCAL SEO BUILD',
+    type: 'LOCAL SEO CASE STUDY',
     workTag: 'Local SEO Build',
     group: 'local-seo',
     focusLabel: 'Service Architecture',
@@ -201,18 +212,20 @@ export const PROJECTS = [
     solution:
       'Built a lightweight React portal for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru with clean heading structure, compressed WebP assets, and direct inquiry flows.',
     description:
-      'Technical web and local SEO build for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru, structured for clear service discovery and fast mobile load times.',
+      'Local SEO case study for Revive Dental & Facial Cosmetic Clinic in Rajajinagar, Bengaluru, structured for clear service discovery and fast mobile load times.',
     stack: ['React', 'Tailwind CSS', 'Local SEO', 'WebP Performance'],
     url: 'https://revive-dental-hazel.vercel.app/',
     linkText: 'revive-dental-hazel.vercel.app',
     imageWebp: '/portfolio/revive-dental.webp',
     imagePng: '/portfolio/revive-dental.png',
+    imageWidth: 1024,
+    imageHeight: 576,
     featured: false,
   },
   {
     slug: 'kubek-dental',
     name: 'Kubek Family Dentistry',
-    type: 'TECHNICAL WEB & LOCAL SEO BUILD',
+    type: 'LOCAL SEO CASE STUDY',
     workTag: 'Astro + Local SEO',
     group: 'local-seo',
     focusLabel: 'Static Astro Build',
@@ -229,7 +242,27 @@ export const PROJECTS = [
     linkText: 'kubek-denral-care.vercel.app',
     imageWebp: '/portfolio/kubek-dental.webp',
     imagePng: '/portfolio/kubek-dental.jpg',
+    imageWidth: 1264,
+    imageHeight: 848,
     featured: false,
+  },
+]
+
+export const HOME_QA = [
+  {
+    question: 'Who is Mobashir Ali?',
+    answer:
+      'Mobashir Ali is a Computer Science student in India who does Technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for B2B SaaS companies and digital agencies.',
+  },
+  {
+    question: 'What does a Technical SEO, GEO and AEO project include?',
+    answer:
+      'A Technical SEO, GEO and AEO project includes an audit, then technical fixes in the site\'s code, rewriting key pages to answer questions directly, and monthly checks of rankings and AI citations.',
+  },
+  {
+    question: 'How much do your SEO services cost?',
+    answer:
+      'SEO services cost $600 to $1,000 per month, and you can start with a free 3-point audit of your site.',
   },
 ]
 
