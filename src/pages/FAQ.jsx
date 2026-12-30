@@ -3,31 +3,19 @@ import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { FAQS } from '../data/siteData.js'
 import { DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
+import { faqRouteJsonLd, getPageMeta } from '../seo/site.js'
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0)
 
-  const faqSchema = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: FAQS.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    }),
-    []
-  )
+  const faqSchema = useMemo(() => faqRouteJsonLd(), [])
+  const meta = getPageMeta('/faq')
 
   return (
     <>
       <SEO
-        title="FAQ | SEO, GEO, AEO & Pricing"
-        description="Answers to common questions about Technical SEO, GEO, AEO, ChatGPT and Perplexity citation tracking, white-label agency partnerships, first 30 days, and pricing."
+        title={meta.title}
+        description={meta.description}
         jsonLd={faqSchema}
         jsonLdId="faq-page-jsonld"
       />
@@ -95,18 +83,17 @@ export default function FAQ() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      className="px-5 md:px-6 pb-6 pl-[52px] md:pl-[58px]"
-                    >
-                      <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-[60ch]">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  )}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    hidden={!isOpen}
+                    className="px-5 md:px-6 pb-6 pl-[52px] md:pl-[58px]"
+                  >
+                    <p className="text-sm md:text-base text-white/75 leading-relaxed max-w-[60ch]">
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
               )
             })}

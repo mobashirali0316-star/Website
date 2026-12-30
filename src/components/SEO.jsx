@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-
-const DEFAULT_OG_IMAGE = 'https://www.mobashirali.in/og-image.jpg'
-const DEFAULT_IMAGE_ALT =
-  'Mobashir Ali: Technical SEO, GEO, and AEO for B2B SaaS, AI tools, and agencies'
+import {
+  DEFAULT_IMAGE_ALT,
+  DEFAULT_OG_IMAGE,
+  canonicalFor,
+  fullTitleFor,
+} from '../seo/site.js'
 
 export default function SEO({
   title,
@@ -14,11 +16,10 @@ export default function SEO({
   jsonLdId = 'route-jsonld',
 }) {
   const location = useLocation()
-  const siteUrl = 'https://www.mobashirali.in'
-  const canonicalUrl = `${siteUrl}${location.pathname === '/' ? '' : location.pathname}`
+  const canonicalUrl = canonicalFor(location.pathname)
 
   useEffect(() => {
-    const fullTitle = fullTitleOverride || `${title} | Mobashir Ali`
+    const fullTitle = fullTitleFor({ title, fullTitleOverride })
     document.title = fullTitle
 
     const updateMetaTag = (property, value) => {

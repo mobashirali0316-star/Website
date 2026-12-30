@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
 import { PROJECTS } from '../data/siteData.js'
 import { CaseStudyDrawer, DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
+import { getPageMeta } from '../seo/site.js'
 
 const EASE_CINEMA = [0.2, 0.7, 0.1, 1]
 
@@ -30,13 +31,11 @@ export default function Portfolio() {
 
   const featured = PROJECTS.find((p) => p.slug === 'rentdivider')
   const localSeoBuilds = PROJECTS.filter((p) => p.group === 'local-seo')
+  const meta = getPageMeta('/portfolio')
 
   return (
     <>
-      <SEO
-        title="Portfolio | SEO, GEO & Technical Web Builds"
-        description="Selected work by Mobashir Ali focused on search visibility, structured data, static performance, and conversion, featuring RentDivider and local SEO web builds."
-      />
+      <SEO title={meta.title} description={meta.description} />
 
       <section className="relative min-h-[calc(100dvh-4rem)] bg-[#030305] pt-14 pb-24 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px]">
@@ -48,7 +47,7 @@ export default function Portfolio() {
               Built for search visibility, technical structure, and conversion.
             </h1>
             <p className="mt-4 text-base md:text-lg text-white/75 leading-relaxed">
-              Focused real builds only: product-led SEO and GEO on my own live product, plus technical web and local SEO builds for clinics.
+              Focused real work only: product-led SEO, GEO, and AEO on my own live product, plus local SEO case studies for clinics.
             </p>
           </div>
 
@@ -105,6 +104,12 @@ export default function Portfolio() {
                     <span>Visit {featured.linkText}</span>
                     <ArrowUpRight size={13} weight="bold" />
                   </a>
+                  <Link
+                    to="/portfolio/rentdivider-case-study"
+                    className="text-sm font-medium text-white/85 hover:text-accent transition-colors"
+                  >
+                    Read the case study
+                  </Link>
                   <button
                     type="button"
                     onClick={() => setActiveProject(featured)}
@@ -126,6 +131,8 @@ export default function Portfolio() {
                   <img
                     src={featured.imagePng}
                     alt={`${featured.name} product preview`}
+                    width={featured.imageWidth}
+                    height={featured.imageHeight}
                     className="w-full aspect-[16/10] object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
                   />
                 </picture>
@@ -133,14 +140,14 @@ export default function Portfolio() {
             </motion.article>
           )}
 
-          {/* Secondary Section: Technical Web & Local SEO Builds */}
+          {/* Secondary Section: Local SEO Case Studies */}
           <div>
             <div className="mb-8 pb-5 border-b border-white/12">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-2">
                 Local Search &amp; Performance
               </p>
               <h2 className="text-2xl md:text-3xl font-medium tracking-[-0.03em] text-white">
-                Technical Web &amp; Local SEO Builds
+                Local SEO Case Studies
               </h2>
               <p className="mt-2 text-sm md:text-base text-white/70 max-w-[60ch]">
                 Structured service pages, local search setup, fast Astro and React performance, and clean metadata across three dental clinic builds.
@@ -173,8 +180,10 @@ export default function Portfolio() {
                         <source srcSet={project.imageWebp} type="image/webp" />
                         <img
                           src={project.imagePng}
-                          alt={`${project.name} technical web build preview`}
+                          alt={`${project.name} local SEO case study preview`}
                           loading="lazy"
+                          width={project.imageWidth}
+                          height={project.imageHeight}
                           className="h-44 w-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
                         />
                       </picture>

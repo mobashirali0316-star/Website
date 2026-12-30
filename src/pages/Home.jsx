@@ -4,7 +4,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { CALENDLY_URL } from '../constants.js'
-import { PROJECTS, SERVICES } from '../data/siteData.js'
+import { HOME_QA, PROJECTS, SERVICES } from '../data/siteData.js'
+import { getPageMeta, homeFaqJsonLd } from '../seo/site.js'
 import {
   AmbientFieldCanvas,
   CaseStudyDrawer,
@@ -39,10 +40,7 @@ const MONTH_ONE_STEPS = [
 
 export default function Home() {
   const reduce = useReducedMotion()
-  const [introDone, setIntroDone] = useState(() => {
-    if (typeof window === 'undefined') return true
-    return Boolean(sessionStorage.getItem('mmh_intro_seen') || window.location.hash)
-  })
+  const [introDone, setIntroDone] = useState(true)
   const [exploreState, setExploreState] = useState({
     open: false,
     tab: 'services',
@@ -51,6 +49,17 @@ export default function Home() {
   const [activeCut, setActiveCut] = useState(0)
   const [hoveredWork, setHoveredWork] = useState(-1)
   const [activeCaseStudy, setActiveCaseStudy] = useState(null)
+
+  useEffect(() => {
+    try {
+      const seen = sessionStorage.getItem('mmh_intro_seen')
+      if (!seen && !window.location.hash) {
+        setIntroDone(false)
+      }
+    } catch {
+      // ignore storage failures
+    }
+  }, [])
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '')
@@ -74,12 +83,15 @@ export default function Home() {
   }
 
   const rentDivider = PROJECTS[0]
+  const meta = getPageMeta('/')
 
   return (
     <>
       <SEO
-        fullTitleOverride="Mobashir Ali | Technical SEO, GEO & AEO for SaaS and Agencies"
-        description="Technical SEO, GEO, and AEO implementation that helps B2B SaaS, AI tools, and agency clients rank in Google and get cited in ChatGPT, Perplexity, and Google AI Overviews."
+        fullTitleOverride={meta.fullTitleOverride}
+        description={meta.description}
+        jsonLd={homeFaqJsonLd()}
+        jsonLdId="home-faq-jsonld"
       />
 
       {!introDone && <SpiralRevealIntro onComplete={finishIntro} />}
@@ -149,7 +161,7 @@ export default function Home() {
 
         {/* Bottom Selected Builds Belt */}
         <section
-          aria-label="Selected search and web builds"
+          aria-label="Selected SEO, GEO, and AEO case studies"
           className="relative z-10 w-full min-w-0 shrink-0 overflow-hidden pb-7 pt-3"
         >
           <div className="mmh-marquee-mask w-full">
@@ -285,6 +297,8 @@ export default function Home() {
                     src={svc.imageFallback}
                     alt={`${svc.shortTitle} service overview`}
                     loading="lazy"
+                    width={svc.imageWidth}
+                    height={svc.imageHeight}
                     className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
                   />
                 </picture>
@@ -372,6 +386,13 @@ export default function Home() {
                   <ArrowUpRight size={14} weight="bold" />
                 </a>
                 <Link
+                  to="/portfolio/rentdivider-case-study"
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/25 hover:border-white text-sm font-medium text-white transition-colors"
+                >
+                  <span>Read the RentDivider case study</span>
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
                   to="/portfolio"
                   className="inline-flex items-center gap-2 h-11 px-6 rounded-full border border-white/25 hover:border-white text-sm font-medium text-white transition-colors"
                 >
@@ -393,6 +414,8 @@ export default function Home() {
                   src={rentDivider.imagePng}
                   alt="RentDivider live product interface built for SEO, GEO, and AEO"
                   loading="lazy"
+                  width={rentDivider.imageWidth}
+                  height={rentDivider.imageHeight}
                   className="w-full aspect-[16/10] object-cover object-top group-hover:scale-[1.03] transition-transform duration-500 ease-cinema"
                 />
               </picture>
@@ -456,6 +479,8 @@ export default function Home() {
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
+                  width={proj.imageWidth}
+                  height={proj.imageHeight}
                   className={`absolute top-0 right-0 h-full w-full md:w-[70%] object-cover object-top brightness-[0.38] saturate-[0.8] mmh-scene-img ${
                     hoveredWork === idx ? 'scale-100' : 'scale-[1.06]'
                   }`}
@@ -471,10 +496,14 @@ export default function Home() {
         >
           <div className="mb-12 max-w-[44ch]">
             <h2 className="display-section text-white text-balance">
-              Selected search and technical builds.
+              Selected SEO, GEO &amp; AEO case studies.
             </h2>
             <p className="mt-4 text-base text-white/75 leading-relaxed">
-              Hover any project to preview. Select a row to inspect the build details.
+              Hover any project to preview. Select a row to inspect the build details, or open the{' '}
+              <Link to="/portfolio/rentdivider-case-study" className="text-white underline decoration-white/30 hover:decoration-white">
+                RentDivider case study
+              </Link>
+              .
             </p>
           </div>
 
@@ -517,7 +546,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 7. CLOSING CTA */}
+      {/* 7. HOMEPAGE Q&A */}
+      <section aria-labelledby="home-qa-heading" className="relative bg-black border-t border-white/10 py-20 md:py-28 px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px]">
+          <div className="max-w-[44ch] mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent mb-4">
+              Questions
+            </p>
+            <h2 id="home-qa-heading" className="display-section text-white text-balance">
+              Direct answers before we start.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {HOME_QA.map((item) => (
+              <article
+                key={item.question}
+                className="rounded-[6px] bg-white/[0.04] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] p-6 md:p-8"
+              >
+                <h3 className="text-xl md:text-2xl font-medium tracking-[-0.03em] text-white">
+                  {item.question}
+                </h3>
+                <p className="mt-3 text-sm md:text-[15px] text-white/75 leading-relaxed">
+                  {item.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. CLOSING CTA */}
       <section className="relative bg-[#030305] border-t border-white/10 py-24 md:py-32 px-5 sm:px-8">
         <div className="mx-auto max-w-[1240px] flex flex-col items-start">
           <h2 className="display-section text-white max-w-[19ch] text-balance">

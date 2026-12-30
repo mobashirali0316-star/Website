@@ -256,6 +256,8 @@ export default function ExploreOverlay({
                       alt={svc.shortTitle}
                       loading="lazy"
                       decoding="async"
+                      width={svc.imageWidth}
+                      height={svc.imageHeight}
                       className="mmh-cut-img absolute inset-0 h-full w-full object-cover"
                     />
                   </picture>
@@ -306,6 +308,8 @@ export default function ExploreOverlay({
                   src={selectedService.imageFallback}
                   alt=""
                   aria-hidden="true"
+                  width={selectedService.imageWidth}
+                  height={selectedService.imageHeight}
                   className="h-full w-full object-cover"
                 />
               </picture>
@@ -379,6 +383,8 @@ export default function ExploreOverlay({
                       src={proj.imagePng}
                       alt=""
                       aria-hidden="true"
+                      width={proj.imageWidth}
+                      height={proj.imageHeight}
                       className={`absolute top-0 right-0 h-full w-full md:w-[72%] object-cover object-top brightness-50 saturate-[0.85] mmh-scene-img ${
                         hotProject === idx ? 'scale-100' : 'scale-[1.06]'
                       }`}

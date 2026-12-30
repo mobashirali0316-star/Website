@@ -1,15 +1,13 @@
 import { Warning } from '@phosphor-icons/react'
 import SEO from '../components/SEO.jsx'
 import { DitherGhostButton, RollButton } from '../components/MotionPrimitives.jsx'
+import { getPageMeta } from '../seo/site.js'
 
 export default function NotFound() {
+  const meta = getPageMeta('/404')
   return (
     <>
-      <SEO
-        title="404: Page Not Found"
-        description="The page you are looking for does not exist or has moved."
-        noIndex={true}
-      />
+      <SEO title={meta.title} description={meta.description} noIndex={true} />
 
       <section className="min-h-[calc(100dvh-4rem)] bg-black text-white flex items-center justify-center px-5 py-20 text-center">
         <div className="max-w-md w-full flex flex-col items-center">
